@@ -14,7 +14,7 @@ const districts = Object.values(DISTRICTS as Record<string, District>);
 const totalBuildings = districts.reduce((n, d) => n + d.condos.reduce((m, c) => m + c.split(';').length, 0), 0);
 const totalSchools = Object.values(SCHOOLS as Record<string, unknown[]>).reduce((n, l) => n + l.length, 0);
 
-// "Top condos to rent" lists under the map (Peter's picks for each campus). Only the street addresses are kept here:
+// "Popular Condos" lists under the map (Peter's shortlist of buildings to rent from, per campus). Only the street addresses are kept here:
 // each building's name is looked up in the map's own data, every list is sorted by street number, and the build stops
 // with a clear message if an address is not a building on the map (so a typo cannot reach the site).
 const nameAtAddress = new Map<string, string>();
@@ -27,7 +27,7 @@ const rentGroups: { id: string; short: string; full: string; picks: RentPick[] }
   { id: 'uoft', short: 'UofT', full: 'University of Toronto', picks: [
     '1080 Bay St', '65 St Mary St', '203 College St', '1 Bloor St E', '8 Cumberland St',
     { addresses: ['761 Bay St', '763 Bay St'], show: '761 & 763 Bay St', name: 'College Park, South & North Towers' },
-    '3 Gloucester St', '7 Grenville St', '57 St Joseph St', '15 Grenville St', '50 Charles St E', '42 Charles St E',
+    '3 Gloucester St', '7 Grenville St', '57 St Joseph St', '15 Grenville St', '50 Charles St E', '42 Charles St E', '825 Church St',
   ] },
   { id: 'tmu', short: 'TMU', full: 'Toronto Metropolitan University', picks: [
     '365 Church St', '89 McGill St', '85 Wood St', '308 Jarvis St', '386 Yonge St', '77 Mutual St', '252 Church St',
@@ -37,7 +37,7 @@ const rentLists = rentGroups.map((g) => ({
   ...g,
   items: g.picks.map((p) => {
     for (const a of typeof p === 'string' ? [p] : p.addresses) {
-      if (!nameAtAddress.has(a.toLowerCase())) throw new Error(`Neighborhood page, top condos to rent: "${a}" is not a building on the map`);
+      if (!nameAtAddress.has(a.toLowerCase())) throw new Error(`Neighborhood page, Popular Condos lists: "${a}" is not a building on the map`);
     }
     return typeof p === 'string' ? { address: p, name: nameAtAddress.get(p.toLowerCase()) as string } : { address: p.show, name: p.name };
   }).sort((a, b) => parseInt(a.address, 10) - parseInt(b.address, 10) || a.address.localeCompare(b.address)),
@@ -91,8 +91,8 @@ const jsonLd = {
 
   <section class="nb-rent" aria-labelledby="nb-rent-h">
     <div class="wrap">
-      <h2 id="nb-rent-h">Top condos to rent near campus</h2>
-      <p class="nb-rent-lead">My shortlist of condo buildings for renting close to campus. Tap a campus to open its list.</p>
+      <h2 id="nb-rent-h">Popular Condos<span class="nb-rent-emoji" aria-hidden="true">👇🏻</span></h2>
+      <p class="nb-rent-lead">Shortlist of Condominium Buildings to RENT from</p>
       <div class="nb-rent-grid">
         {rentLists.map((g) => (
           <details class="b60-section-toggle nb-rent-toggle" id={`rent-${g.id}`}>
@@ -138,9 +138,10 @@ const jsonLd = {
   .nb-fullscreen:focus-visible { outline: 3px solid #b8975a; outline-offset: 3px; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
-  /* Top condos to rent: two drop-downs under the map (the site's own drop-down style, .b60-section-toggle) */
+  /* Popular Condos: two drop-downs under the map (the site's own drop-down style, .b60-section-toggle) */
   .nb-rent { padding: 44px 0 72px; }
   .nb-rent h2 { font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .nb-rent-emoji { margin-left: 0.18em; font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-style: normal; }
   .nb-rent-lead { color: var(--ink-soft); font-size: 17px; margin-bottom: 22px; max-width: 640px; }
   .nb-rent-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
   .nb-rent-toggle { margin: 0; scroll-margin-top: 120px; }
