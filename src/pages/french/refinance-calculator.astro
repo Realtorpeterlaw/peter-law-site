@@ -148,7 +148,7 @@ const hreflangAlternates = [
       if (!isFinite(n) || isNaN(n)) return '$0';
       return n.toLocaleString('fr-CA', { style: 'currency', currency: 'CAD', maximumFractionDigits: 0, minimumFractionDigits: 0 });
     }
-    function parseN(v) { v = String(v || '').replace(/[\s\u00a0\u202f]/g, '').replace(/,(\d{1,2})$/, '.$1'); return Math.max(0, parseFloat(v.replace(/[^0-9.]/g, '')) || 0); }
+    function parseN(v) { v = String(v || '').replace(/[\s\u00a0\u202f$%]/g, '').replace(/,(\d{1,2})$/, '.$1'); return Math.max(0, parseFloat(v.replace(/[^0-9.]/g, '')) || 0); }
 
     // ============ Canadian mortgage math ============
     function periodicRate(annualRatePct, paymentsPerYear) {

@@ -380,7 +380,7 @@ const hreflangAlternates = [
     ids.forEach(k => el[k] = $('rvb-' + k));
 
     // Parse a value that may contain commas
-    function parseN(v) { v = String(v || '').replace(/[\s\u00a0\u202f]/g, '').replace(/,(\d{1,2})$/, '.$1'); return parseFloat(v.replace(/[^0-9.\-]/g, '')) || 0; }
+    function parseN(v) { v = String(v || '').replace(/[\s\u00a0\u202f$%]/g, '').replace(/,(\d{1,2})$/, '.$1'); return parseFloat(v.replace(/[^0-9.\-]/g, '')) || 0; }
     function num(k) { return parseN(el[k] ? el[k].value : ''); }
     function fmtCAD(n) {
       if (!isFinite(n)) return '0 $';
