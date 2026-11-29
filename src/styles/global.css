@@ -1040,6 +1040,7 @@ body.mobile-menu-open { overflow: hidden; }
   margin-left: -22px;
   margin-top: 8px;
 }
+html[data-theme="dark"] .prose-body .callout-warning { background: #2e1f14; }
 
 /* ===== Recent Deals carousel (minimal left-aligned card) ===== */
 .recent-deals { padding: 64px 0 64px; }
@@ -1560,7 +1561,7 @@ html[data-theme="dark"] {
   .callout { background: #201d17; }
 
   /* Verdict tiles — flip accent brightness */
-  .ac-verdict-green  { background: #142013; border-color: #2a4a2a; }
+  html[data-theme="dark"] .ac-verdict-green  { background: #142013; border-color: #2a4a2a; }
   html[data-theme="dark"] .ac-verdict-yellow{ background: #241f10; border-color: #4a3f18; }
   html[data-theme="dark"] .ac-verdict-red{ background: #2a1613; border-color: #4a2018; }
 
