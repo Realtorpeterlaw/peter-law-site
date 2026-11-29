@@ -1495,6 +1495,7 @@ details summary:focus-visible {
   border-bottom-right-radius: 4px;
 }
 .skip-link:focus { top: 0; outline: 2px solid var(--warm, #b8860b); outline-offset: 2px; }
+#main-content:focus { outline: none; } /* skip-link target: takes focus, shows no ring around the whole page */
 
 /* Brokerage awards photo on /past-deals (EN, ZH, FR) — sits below the intro
    disclaimer in the left column, above the property tabs/cards. */

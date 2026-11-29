@@ -13,6 +13,10 @@ const small=matchMedia("(max-width:720px)");
 if(small.matches)$("layers").open=false;
 
 const map=L.map("map",{zoomSnap:.5,minZoom:7,maxZoom:18,maxBounds:[[42.3,-82.4],[45.7,-76.3]],zoomControl:false});
+/* Keep the map's shapes out of the keyboard Tab order. Their tooltips make every district, community, region and
+   station focusable in Chrome and Edge, which put about 260 Tab stops ahead of the controls and, on the Neighborhood
+   page, ahead of everything below the map. Mouse and touch are unchanged; the Find box is the keyboard route to any area. */
+map.on("layeradd",e=>{const el=e.layer&&e.layer._path;if(el)el.setAttribute("tabindex","-1")});
 L.control.zoom({position:"bottomright"}).addTo(map);
 map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
 ["pReg","pDist","pComm","pSel","pSub"].forEach((p,i)=>{map.createPane(p).style.zIndex=410+i*10});map.createPane("pCondo").style.zIndex=640;map.getPane("pCondo").style.pointerEvents="none";["pHalo",425,"pRing",625].forEach((v,i,a)=>{if(i%2)return;const pn=map.createPane(v);pn.style.zIndex=a[i+1];pn.style.pointerEvents="none"});map.createPane("pGlow").style.zIndex=445;map.getPane("pGlow").style.pointerEvents="none";
