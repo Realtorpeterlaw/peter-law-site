@@ -349,8 +349,8 @@ const hreflangAlternates = [
       }
       const totalRebate = ontRebate + mlttRebate;
       const ltt = ont + mltt - totalRebate;
-      document.getElementById('mc-ltt-ont').textContent = fmtCAD(ont - ontRebate);
-      document.getElementById('mc-ltt-mltt').textContent = fmtCAD(mltt - mlttRebate);
+      document.getElementById('mc-ltt-ont').textContent = fmtCAD(ont);
+      document.getElementById('mc-ltt-mltt').textContent = fmtCAD(mltt);
       document.getElementById('mc-ltt-mltt-row').style.display = inToronto ? 'flex' : 'none';
       document.getElementById('mc-ltt-total').textContent = fmtCAD(ltt);
       document.getElementById('mc-ltt-rebate-row').style.display = isFTHB ? 'flex' : 'none';
