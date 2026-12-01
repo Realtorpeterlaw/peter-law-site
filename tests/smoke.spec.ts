@@ -115,7 +115,7 @@ test('homepage has canonical + og tags', async ({ page }) => {
 // ─── NEIGHBORHOOD MAP ──────────────────────────────────────
 test('Neighborhood is in the header and its page embeds the map', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('nav.primary a[href="/neighborhood"]')).toHaveText('Neighborhood');
+  await expect(page.locator('nav.primary a[href="/neighborhood"]')).toHaveText('Condo');
   await page.goto('/neighborhood');
   await expect(page.locator('h1')).toContainText(/Condo Map/i);
   await expect(page.locator('iframe#nb-map')).toHaveAttribute('src', '/neighborhood-map');
