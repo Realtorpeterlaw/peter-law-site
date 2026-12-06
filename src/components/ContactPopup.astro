@@ -72,6 +72,16 @@ const T = {
                font-weight: 500; color: var(--ink, #1a1a1a); text-decoration: none; background: var(--bg, #f6f4f0); }
   .cp-btns a:hover { border-color: var(--ink, #1a1a1a); }
   @media (max-width: 560px) { .cp { right: 10px; bottom: 10px; } }
+  /* Desktop: 2x size */
+  @media (min-width: 901px) {
+    .cp { width: 400px; padding: 20px; border-radius: 16px; }
+    .cp-x { top: 6px; right: 6px; width: 40px; height: 40px; font-size: 30px; }
+    .cp-title { font-size: 26px; margin: 4px 32px 6px; }
+    .cp-phone { font-size: 32px; margin-bottom: 4px; }
+    .cp-sub { font-size: 18px; margin: 0 0 14px; }
+    .cp-btns { gap: 10px; }
+    .cp-btns a { padding: 10px 8px; font-size: 20px; border-radius: 10px; }
+  }
   @media (prefers-reduced-motion: reduce) { .cp { transition: none; } }
   @media print { .cp { display: none !important; } }
 </style>
