@@ -1,0 +1,100 @@
+---
+// "Interested in a condo?" questionnaire under the condo map on /condo.
+// Building suggestions come from /condo-buildings.json (the map's own data), loaded the first time the field is used.
+---
+<form id="condo-interest" class="quiz-form ci-form" method="POST" action="https://formspree.io/f/xnjrzgda" style="scroll-margin-top:100px">
+  <div class="quiz-eyebrow">Condo Questionnaire</div>
+  <h2 class="quiz-heading">Interested in a condo?</h2>
+  <p class="quiz-sub">Tell me the building and I'll send you what's available there.</p>
+  <div class="quiz-fields">
+    <div class="quiz-field">
+      <label for="ci-first">First name*</label>
+      <input id="ci-first" name="first_name" type="text" required autocomplete="given-name" placeholder="e.g. Jacky">
+    </div>
+    <div class="quiz-field">
+      <label for="ci-last">Last name*</label>
+      <input id="ci-last" name="last_name" type="text" required autocomplete="family-name" placeholder="e.g. Chan">
+    </div>
+    <div class="quiz-field">
+      <label for="ci-phone">Cell number*</label>
+      <input id="ci-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="e.g. 647 888 8472" pattern="[0-9+\(\)\-\s.]{10,20}" title="10 digits, e.g. 647 888 8472">
+    </div>
+    <div class="quiz-field">
+      <label for="ci-email">Email*</label>
+      <input id="ci-email" name="email" type="email" required autocomplete="email" placeholder="your@email.com">
+    </div>
+    <div class="quiz-field">
+      <label for="ci-type">Transaction type*</label>
+      <select id="ci-type" name="transaction_type" required>
+        <option value="">Select…</option>
+        <option>Sale</option>
+        <option>Rent</option>
+      </select>
+    </div>
+    <div class="quiz-field">
+      <label for="ci-movein">Move-in date*</label>
+      <input id="ci-movein" name="move_in_date" type="date" required>
+    </div>
+    <div class="quiz-field quiz-field-full">
+      <label for="ci-building">Condo building* <span class="quiz-hint">(type a name or address, then pick from the list)</span></label>
+      <input id="ci-building" name="condo_building" type="text" required autocomplete="off" list="ci-buildings" placeholder="e.g. Sugar Wharf Condos or 55 Cooper St">
+      <datalist id="ci-buildings"></datalist>
+      <label class="quiz-check ci-missing-check"><input id="ci-missing" type="checkbox" name="condo_not_listed" value="Yes"> My condo does not appear in the list</label>
+    </div>
+    <div class="quiz-field quiz-field-full" id="ci-other-wrap" hidden>
+      <label for="ci-other">Condo name and/or address*</label>
+      <input id="ci-other" name="condo_building_not_listed" type="text" autocomplete="off" placeholder="e.g. The Example Condos, 123 Example St" disabled>
+    </div>
+  </div>
+  <div class="hp-field" aria-hidden="true">
+    <label for="ci-gotcha">Don't fill this</label>
+    <input id="ci-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
+  </div>
+  <input type="hidden" name="_subject" value="New Condo Map Questionnaire">
+  <input type="hidden" name="_next" value="https://www.realtorpeterlaw.com/contact/thanks">
+  <button type="submit" class="btn-primary quiz-cta">
+    SEND ME listings!
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  </button>
+</form>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById('condo-interest');
+    if (!form) return;
+    var b = document.getElementById('ci-building'), dl = document.getElementById('ci-buildings');
+    var miss = document.getElementById('ci-missing'), wrap = document.getElementById('ci-other-wrap'), other = document.getElementById('ci-other');
+    var known = null, loading = false;
+    function load() {
+      if (known || loading) return; loading = true;
+      fetch('/condo-buildings.json').then(function (r) { return r.json(); }).then(function (list) {
+        known = new Set(list);
+        var frag = document.createDocumentFragment();
+        list.forEach(function (v) { var o = document.createElement('option'); o.value = v; frag.appendChild(o); });
+        dl.appendChild(frag);
+      }).catch(function () { loading = false; });
+    }
+    b.addEventListener('focus', load); b.addEventListener('input', load);
+    miss.addEventListener('change', function () {
+      var on = miss.checked;
+      wrap.hidden = !on; other.disabled = !on; other.required = on;
+      b.required = !on; b.disabled = on;
+      b.setCustomValidity('');
+      if (on) other.focus();
+    });
+    b.addEventListener('input', function () { b.setCustomValidity(''); });
+    form.addEventListener('submit', function (e) {
+      if (!miss.checked && known && b.value && !known.has(b.value.trim())) {
+        b.setCustomValidity('Please pick your building from the list, or tick "My condo does not appear in the list".');
+        b.reportValidity(); e.preventDefault();
+      }
+    });
+  })();
+</script>
+
+<style>
+  .ci-form { max-width: 760px; margin: 28px auto 8px; }
+  .ci-missing-check { margin-top: 6px; }
+  #ci-other-wrap[hidden] { display: none; }
+  .ci-form input:disabled { opacity: .45; cursor: not-allowed; }
+</style>
