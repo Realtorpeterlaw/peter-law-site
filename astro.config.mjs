@@ -7,7 +7,7 @@ export default defineConfig({
   output: 'static',
   adapter: vercel(),
   trailingSlash: 'never',
-  build: { format: 'directory', inlineStylesheets: 'always' },
+  build: { format: 'directory', inlineStylesheets: 'auto' },
   vite: { build: { cssCodeSplit: true, assetsInlineLimit: 0 } },
   integrations: [
     sitemap({
