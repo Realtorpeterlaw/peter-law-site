@@ -1,0 +1,212 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import TopBar from '../../../components/FrenchTopBar.astro';
+import Header from '../../../components/FrenchHeader.astro';
+import Footer from '../../../components/FrenchFooter.astro';
+import LCTA from '../../../components/FrenchCTASection.astro';
+
+export const prerender = true;
+
+const publishedDate = '2026-12-06';
+const articleTitle = 'Certificat d’information (status certificate) en Ontario : ce que c’est et comment le lire';
+const articleDescription = 'Le certificat d’information d’un condo en Ontario présente les frais, le fonds de réserve et les risques juridiques. Ce qu’il contient et quoi vérifier avant d’acheter.';
+const articleUrl = 'https://www.realtorpeterlaw.com/french/blog/status-certificate-ontario';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: articleTitle,
+  description: articleDescription,
+  inLanguage: 'fr-CA',
+  author: { '@type': 'Person', name: 'Peter Law', url: 'https://www.realtorpeterlaw.com/french/about' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Peter Law, Immobilier Toronto',
+    logo: { '@type': 'ImageObject', url: 'https://www.realtorpeterlaw.com/photos/peter-cn-tower.jpg', width: 1500, height: 1887 },
+  },
+  datePublished: publishedDate,
+  dateModified: publishedDate,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+  keywords: 'certificat d’information Ontario, status certificate, condo, fonds de réserve, cotisation spéciale, dépenses communes, Office ontarien du secteur des condominiums, condo de revente Toronto',
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'fr-CA',
+  mainEntity: [
+    { '@type': 'Question', name: 'Combien coûte un certificat d’information en Ontario ?',
+      acceptedAnswer: { '@type': 'Answer', text: 'L’association condominiale peut facturer jusqu’à 100 $, taxes comprises. Un service accéléré peut coûter plus cher, mais l’option à 100 $ doit toujours être offerte.' } },
+    { '@type': 'Question', name: 'En combien de temps l’association doit-elle fournir le certificat d’information ?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Dans les 10 jours suivant la demande, pour les frais standard de 100 $.' } },
+    { '@type': 'Question', name: 'Que faut-il vérifier dans le certificat d’information d’un condo ?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Vérifiez les frais mensuels de la partie privative et les arriérés, les hausses de frais et leur motif, les cotisations spéciales, le solde du fonds de réserve et la dernière étude du fonds de réserve, les poursuites contre l’association, ainsi que les règles sur les animaux, les rénovations et la location. Faites examiner l’ensemble des documents par un avocat en droit immobilier de l’Ontario.' } },
+  ],
+};
+
+const hreflangAlternates = [
+  { hreflang: 'en-CA', href: 'https://www.realtorpeterlaw.com/blog/status-certificate-ontario' },
+  { hreflang: 'zh-CN', href: 'https://www.realtorpeterlaw.com/chinese/blog/status-certificate-ontario' },
+  { hreflang: 'fr-CA', href: 'https://www.realtorpeterlaw.com/french/blog/status-certificate-ontario' },
+  { hreflang: 'x-default', href: 'https://www.realtorpeterlaw.com/blog/status-certificate-ontario' },
+];
+---
+<BaseLayout
+  title={`${articleTitle} | Peter Law`}
+  description={articleDescription}
+  lang="fr"
+  bodyClass="fr guide-page article-page"
+  hreflangAlternates={hreflangAlternates}
+>
+  <TopBar />
+  <Header active="blog" />
+
+  <article>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="eyebrow"><a href="/french/blog" class="back-link"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" style="vertical-align:-1px;margin-right:5px;" aria-hidden="true"><path d="M13 7H1M6 12L1 7l5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Blogue</a> · Acheteurs de condos · Juridique</div>
+        <h1>{articleTitle}</h1>
+        <p class="article-lead">Les frais, les économies et les risques juridiques derrière le condo que vous voulez acheter, réunis dans un seul dossier.</p>
+        <div class="article-byline">
+          <span>Par <a href="/french/about">Peter Law</a></span>
+          <span class="dot">·</span>
+          <time datetime={publishedDate}>6 décembre 2026</time>
+          <span class="dot">·</span>
+          <span>4 min de lecture</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="major" style="padding-top:32px;">
+      <div class="wrap">
+        <div class="prose-grid">
+          <aside class="prose-side">
+            <h2 class="side-h">Sur cette page</h2>
+            <ul>
+              <li><a href="#what-is-it">De quoi s’agit-il ?</a></li>
+              <li><a href="#cost">Coût et délai</a></li>
+              <li><a href="#included">Ce qu’il contient</a></li>
+              <li><a href="#check-first">Quoi vérifier d’abord</a></li>
+              <li><a href="#renting">Vous comptez louer ?</a></li>
+              <li><a href="#missing">Pourquoi un oubli compte</a></li>
+              <li><a href="#next">Prochaines étapes</a></li>
+              <li><a href="#disclaimer">Avis de non-responsabilité</a></li>
+            </ul>
+          </aside>
+
+          <div class="prose-body">
+            <p class="sc-updated">Dernière mise à jour : décembre 2026</p>
+
+            <p>Le certificat d’information (en anglais, <em>status certificate</em>) est un dossier fourni par l’association condominiale. Il présente l’argent, les règles et les risques juridiques liés au condo que vous voulez acheter. En Ontario, vous devriez le lire avec un avocat en droit immobilier avant de rendre ferme une offre sur un condo de revente. Ce guide explique ce qu’il contient, ce qu’il coûte et ce qu’il faut vérifier en premier.</p>
+
+            <h2 id="what-is-it">Qu’est-ce qu’un certificat d’information en Ontario ?</h2>
+            <p>C’est un formulaire normalisé que l’association condominiale remplit au sujet d’une partie privative et de l’immeuble au complet. L’association condominiale est l’entité juridique qui gère l’immeuble et possède les parties communes, comme le hall d’entrée et le toit.</p>
+            <p>Des documents sont joints au formulaire, comme le budget et les règles de l’immeuble. Ensemble, ils montrent comment l’immeuble est géré et comment il paie ses réparations.</p>
+            <div class="callout"><strong>Pourquoi c’est important.</strong> Selon l’Office ontarien du secteur des condominiums (OOSC), tout ce que le certificat contient, ou omet, lie l’association. Vous pouvez vous fier à ce qu’il indique.</div>
+
+            <h2 id="cost">Combien coûte un certificat d’information, et quel est le délai ?</h2>
+            <p>Les règles sont fixées par la loi ontarienne. Dans une vente de revente, c’est habituellement le vendeur ou l’acheteur qui commande le certificat auprès du gestionnaire de l’immeuble.</p>
+            <h3 class="sc-table-h">Le certificat d’information en bref</h3>
+            <div class="sc-table-wrap">
+              <table class="oesp-table" tabindex="0">
+                <thead><tr><th scope="col">Question</th><th scope="col">Réponse</th></tr></thead>
+                <tbody>
+                  <tr><td>Qui peut le demander ?</td><td>Toute personne</td></tr>
+                  <tr><td>Coût maximal</td><td>100 $, taxes comprises</td></tr>
+                  <tr><td>Délai de remise</td><td>Dans les 10 jours</td></tr>
+                  <tr><td>Service accéléré</td><td>Peut coûter plus cher. L’option à 100 $ en 10 jours doit quand même être offerte.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sc-source">Source : Office ontarien du secteur des condominiums, <a href="https://www.condoauthorityontario.ca/fr/condo-living/corporate-records/status-certificates/" target="_blank" rel="noopener">« Certificat d’information »</a>, consulté en décembre 2026.</p>
+            <p>Demandez à votre agent et à votre avocat combien de temps d’examen prévoir dans votre offre. Un délai de remise de 10 jours laisse peu de marge si vous avez aussi besoin de temps pour le lire.</p>
+
+            <h2 id="included">Que contient un certificat d’information ?</h2>
+            <p>Le dossier peut comprendre les éléments ci-dessous. La colonne de droite indique ce que chacun vous apprend.</p>
+            <h3 class="sc-table-h">Ce que contient le dossier</h3>
+            <div class="sc-table-wrap">
+              <table class="oesp-table" tabindex="0">
+                <thead><tr><th scope="col">Élément</th><th scope="col">Ce qu’il vous apprend</th></tr></thead>
+                <tbody>
+                  <tr><td>Déclaration, règlements administratifs et règles</td><td>La structure juridique de l’immeuble et les règles que chaque propriétaire doit suivre</td></tr>
+                  <tr><td>Budget, états financiers audités, rapport de l’auditeur</td><td>D’où vient l’argent et où il va</td></tr>
+                  <tr><td>Fonds de réserve</td><td>Le montant mis de côté pour les grosses réparations, et la dernière étude</td></tr>
+                  <tr><td>Dépenses communes de la partie privative</td><td>Les frais mensuels de ce logement, et les frais impayés</td></tr>
+                  <tr><td>Hausse des dépenses communes</td><td>Toute hausse des frais, et son motif</td></tr>
+                  <tr><td>Cotisations spéciales</td><td>Les frais supplémentaires facturés au logement depuis le budget en cours, et pourquoi</td></tr>
+                  <tr><td>Administrateurs et dirigeants</td><td>Qui siège au conseil, et où envoyer les avis</td></tr>
+                  <tr><td>Certificat d’assurance</td><td>Les polices d’assurance en vigueur de l’immeuble</td></tr>
+                  <tr><td>Questions juridiques</td><td>Les jugements contre l’association et les poursuites en cours</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sc-source">Source : Office ontarien du secteur des condominiums, <a href="https://www.condoauthorityontario.ca/fr/condo-living/corporate-records/status-certificates/" target="_blank" rel="noopener">« Dossiers des associations : Certificat d’information »</a>, consulté en décembre 2026.</p>
+
+            <h2 id="check-first">Que vérifier en premier dans le certificat d’information d’un condo ?</h2>
+            <p>Votre avocat examine le dossier au complet. Voici les points à soulever nommément.</p>
+            <ul class="bullets">
+              <li><strong>Les frais et les arriérés du logement.</strong> Les dépenses communes sont votre part mensuelle des coûts de l’immeuble, aussi appelées frais de condo. Les arriérés sont des frais impayés encore dus pour le logement. Confirmez le montant des frais et confirmez que rien n’est dû.</li>
+              <li><strong>Les hausses de frais.</strong> Le certificat doit indiquer toute hausse et son motif. Une forte hausse peut signaler un problème financier.</li>
+              <li><strong>Les cotisations spéciales.</strong> Une cotisation spéciale est un montant ponctuel que les propriétaires paient en plus de leurs frais mensuels. Vérifiez si une cotisation a été facturée et demandez à quoi elle a servi.</li>
+              <li><strong>Le fonds de réserve.</strong> Le fonds de réserve est l’épargne de l’immeuble pour les grosses réparations, comme le toit ou les ascenseurs. Le certificat indique le solde à une date récente. Il nomme aussi la plus récente étude du fonds de réserve, un rapport qui planifie les coûts de réparation futurs, et la date à laquelle la prochaine est due.</li>
+              <li><strong>Les poursuites.</strong> Les litiges peuvent coûter de l’argent à l’association, et les propriétaires partagent ces coûts.</li>
+              <li><strong>Les règles qui touchent vos projets.</strong> Vérifiez les règles sur les animaux, les rénovations et la location avant de vous engager.</li>
+            </ul>
+            <p>Le solde seul ne dit pas si un fonds de réserve est en bonne santé. Votre avocat peut le comparer à l’étude et au plan de financement de l’immeuble.</p>
+
+            <h2 id="renting">Et si vous comptez louer le logement ?</h2>
+            <p>Lisez la déclaration, les règlements administratifs et les règles pour connaître les limites de location. Certains immeubles restreignent les locations de courte durée ou imposent une durée minimale de bail. Ces limites lient tous les propriétaires, vous compris.</p>
+            <p>La Ville de Toronto a des règles distinctes pour la location à court terme. Consultez la <a href="https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/short-term-rentals/" target="_blank" rel="noopener">page de la Ville sur la location à court terme</a> (en anglais) et demandez à votre avocat comment les deux ensembles de règles s’appliquent au logement.</p>
+
+            <h2 id="missing">Pourquoi un détail manquant compte-t-il ?</h2>
+            <p>Dans une affaire de 2023, un tribunal ontarien a jugé qu’un propriétaire de condo n’avait pas à payer sa part d’une cotisation spéciale, parce que le certificat d’information ne l’indiquait pas clairement (<a href="https://www.canlii.org/en/on/onsc/doc/2023/2023onsc2995/2023onsc2995.html" target="_blank" rel="noopener">2023 ONSC 2995</a>).</p>
+            <p>L’OOSC précise aussi qu’une association pourrait ne pas pouvoir percevoir une hausse de frais qui n’a pas été correctement divulguée. Le certificat est un engagement de l’immeuble : chaque ligne mérite une lecture attentive.</p>
+
+            <h2 id="next">Quelles sont les prochaines étapes ?</h2>
+            <p>Faites examiner le certificat d’information et toutes ses pièces jointes par un avocat en droit immobilier de l’Ontario avant de lever vos conditions. Demandez-lui de vous expliquer les frais, le fonds de réserve, les cotisations spéciales et les poursuites.</p>
+            <p>Si vous <a href="/french/blog/first-time-buyer-guide-condos">achetez un condo au centre-ville de Toronto</a>, je peux vous aider à commander le certificat d’information et à planifier votre offre pour que votre avocat ait le temps de l’examiner. <a href="tel:+16478888472">Appelez-moi au 647-888-8472</a> ou écrivez à <a href="mailto:Admin@RealtorPeterLaw.com">Admin@RealtorPeterLaw.com</a>.</p>
+
+            <div class="sc-disclaimer" id="disclaimer">
+              <h3>Avis de non-responsabilité</h3>
+              <p>Cet article est de l’information générale et ne constitue pas un conseil juridique, fiscal, hypothécaire ou de placement. Peter Law est courtier immobilier agréé (Broker) chez HomeLife Golconda Realty Inc., Brokerage, et non avocat.</p>
+              <p>Le certificat d’information est un document juridique. Faites-le examiner par un avocat en droit immobilier de l’Ontario qualifié, pour votre logement précis, avant de lever toute condition.</p>
+              <p>Sources : Office ontarien du secteur des condominiums; <a href="https://www.ontario.ca/fr/lois/loi/98c19" target="_blank" rel="noopener"><em>Loi de 1998 sur les condominiums</em></a>, art. 76; Cour supérieure de justice de l’Ontario, 2023 ONSC 2995. Information à jour en décembre 2026 et susceptible d’avoir changé depuis.</p>
+            </div>
+
+            <div class="seo-tags" role="group" aria-label="Mots-clés">
+              <h2 class="seo-tags-h">Mots-clés</h2>
+              <ul>
+                <li>Certificat d’information Ontario</li>
+                <li>Status certificate condo</li>
+                <li>Fonds de réserve</li>
+                <li>Cotisation spéciale</li>
+                <li>Dépenses communes</li>
+                <li>Office ontarien du secteur des condominiums</li>
+                <li>Condo de revente Toronto</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <LCTA heading="Vous achetez un condo de revente ?" lead="Je peux vous aider à commander le certificat d’information tôt et à prévoir assez de temps dans votre offre pour l’examen par votre avocat. Appel de quinze minutes, sans argumentaire de vente." />
+  <Footer />
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)} />
+</BaseLayout>
+
+<style>
+  .sc-updated { font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 18px; }
+  .sc-table-h { font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; font-weight: 500; font-size: 18px; margin: 18px 0 8px; color: var(--ink); }
+  .sc-table-wrap { max-width: 660px; margin: 0 0 8px; }
+  .sc-table-wrap table { max-width: 660px; }
+  .sc-table-wrap td { white-space: normal; line-height: 1.45; vertical-align: top; }
+  .sc-table-wrap td:first-child { width: 38%; }
+  .sc-source { font-size: 13px; font-style: italic; color: var(--ink-mute); margin: 0 0 18px; }
+  .sc-disclaimer { max-width: 660px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  .sc-disclaimer h3 { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); font-weight: 600; margin: 0 0 10px; font-family: inherit; }
+  .sc-disclaimer p { font-size: 13.5px; line-height: 1.6; color: var(--ink-mute); margin-bottom: 10px; }
+</style>
