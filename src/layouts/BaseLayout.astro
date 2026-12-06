@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
+import ContactPopup from '../components/ContactPopup.astro';
 // Google Search Console verification: set PUBLIC_GSC_VERIFICATION in Vercel env vars (Settings > Environment Variables) and redeploy.
 const gscVerification = import.meta.env.PUBLIC_GSC_VERIFICATION || '';
 interface HreflangAlt { hreflang: string; href: string; }
@@ -469,5 +470,6 @@ const _breadcrumbLd = _crumbs.length > 1 ? {
       });
     })();
   </script>
+  <ContactPopup lang={_crumbLang} />
 </body>
 </html>
