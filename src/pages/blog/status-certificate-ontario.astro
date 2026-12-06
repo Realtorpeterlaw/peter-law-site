@@ -1,0 +1,209 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopBar from '../../components/TopBar.astro';
+import Header from '../../components/Header.astro';
+import Footer from '../../components/Footer.astro';
+import CTASection from '../../components/CTASection.astro';
+
+export const prerender = true;
+
+const publishedDate = '2026-12-06';
+const articleTitle = 'Status Certificate in Ontario: What It Is and How to Read It';
+const articleDescription = "A status certificate in Ontario shows a condo's fees, reserve fund and legal risks. Learn what it includes and what to check before you buy.";
+const articleUrl = 'https://www.realtorpeterlaw.com/blog/status-certificate-ontario';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: articleTitle,
+  description: articleDescription,
+  author: { '@type': 'Person', name: 'Peter Law', url: 'https://www.realtorpeterlaw.com/about' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Peter Law, Toronto Real Estate',
+    logo: { '@type': 'ImageObject', url: 'https://www.realtorpeterlaw.com/photos/peter-cn-tower.jpg', width: 1500, height: 1887 },
+  },
+  datePublished: publishedDate,
+  dateModified: publishedDate,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+  keywords: 'status certificate Ontario, condo status certificate, reserve fund, special assessment, common expenses, Condominium Authority of Ontario, resale condo Toronto',
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: 'How much does a status certificate cost in Ontario?',
+      acceptedAnswer: { '@type': 'Answer', text: 'A condo corporation can charge up to $100, including taxes. Faster service may cost more, but the corporation must still offer the $100 option.' } },
+    { '@type': 'Question', name: 'How long does a condo corporation have to provide a status certificate?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Within 10 days of the request, for the standard $100 fee.' } },
+    { '@type': 'Question', name: 'What should I look for in a condo status certificate?',
+      acceptedAnswer: { '@type': 'Answer', text: "Check the unit's monthly fees and any arrears, fee increases and the reason for them, special assessments, the reserve fund balance and the latest reserve fund study, any lawsuits against the corporation, and the rules on pets, renovations and leasing. Have an Ontario real estate lawyer review the full package." } },
+  ],
+};
+
+const hreflangAlternates = [
+  { hreflang: 'en-CA', href: 'https://www.realtorpeterlaw.com/blog/status-certificate-ontario' },
+  { hreflang: 'zh-CN', href: 'https://www.realtorpeterlaw.com/chinese/blog/status-certificate-ontario' },
+  { hreflang: 'fr-CA', href: 'https://www.realtorpeterlaw.com/french/blog/status-certificate-ontario' },
+  { hreflang: 'x-default', href: 'https://www.realtorpeterlaw.com/blog/status-certificate-ontario' },
+];
+---
+<BaseLayout
+  title={`${articleTitle} | Peter Law`}
+  description={articleDescription}
+  bodyClass="guide-page article-page"
+  hreflangAlternates={hreflangAlternates}
+>
+  <TopBar />
+  <Header active="blog" />
+
+  <article>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="eyebrow"><a href="/blog" class="back-link"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" style="vertical-align:-1px;margin-right:5px;" aria-hidden="true"><path d="M13 7H1M6 12L1 7l5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Blog</a> · Condo Buyers · Legal</div>
+        <h1>{articleTitle}</h1>
+        <p class="article-lead">The fees, the savings and the legal risks behind the unit you want to buy, all in one package.</p>
+        <div class="article-byline">
+          <span>By <a href="/about">Peter Law</a></span>
+          <span class="dot">·</span>
+          <time datetime={publishedDate}>December 6, 2026</time>
+          <span class="dot">·</span>
+          <span>4 min read</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="major" style="padding-top:32px;">
+      <div class="wrap">
+        <div class="prose-grid">
+          <aside class="prose-side">
+            <h2 class="side-h">On this page</h2>
+            <ul>
+              <li><a href="#what-is-it">What is it?</a></li>
+              <li><a href="#cost">Cost and timing</a></li>
+              <li><a href="#included">What's included</a></li>
+              <li><a href="#check-first">What to check first</a></li>
+              <li><a href="#renting">Planning to rent it out?</a></li>
+              <li><a href="#missing">Why a missing detail matters</a></li>
+              <li><a href="#next">What to do next</a></li>
+              <li><a href="#disclaimer">Disclaimer</a></li>
+            </ul>
+          </aside>
+
+          <div class="prose-body">
+            <p class="sc-updated">Last updated: December 2026</p>
+
+            <p>A status certificate is a package from a condo corporation that shows the money, rules and legal risks behind the unit you want to buy. In Ontario, you should read it with a real estate lawyer before you firm up an offer on a resale condo. This guide explains what is in it, what it costs, and what to check first.</p>
+
+            <h2 id="what-is-it">What is a status certificate in Ontario?</h2>
+            <p>A status certificate is a set form that the condo corporation fills out about one unit and the whole building. The condo corporation is the legal body that runs the building and owns the shared spaces, like the lobby and the roof.</p>
+            <p>Documents come attached to the form, such as the budget and the building's rules. Together, they show how the building is run and how it pays for repairs.</p>
+            <div class="callout"><strong>Here is why it matters.</strong> Whatever the status certificate includes or leaves out binds the corporation, according to the Condominium Authority of Ontario (CAO). You can rely on what it says.</div>
+
+            <h2 id="cost">How much does a status certificate cost, and how long does it take?</h2>
+            <p>The rules are set by Ontario law. A resale deal usually starts with the seller or the buyer ordering the certificate from the condo manager.</p>
+            <h3 class="sc-table-h">Status certificate at a glance</h3>
+            <div class="sc-table-wrap">
+              <table class="oesp-table" tabindex="0">
+                <thead><tr><th scope="col">Question</th><th scope="col">Answer</th></tr></thead>
+                <tbody>
+                  <tr><td>Who can ask for one?</td><td>Anyone</td></tr>
+                  <tr><td>Most it can cost</td><td>$100, including taxes</td></tr>
+                  <tr><td>Deadline to deliver</td><td>Within 10 days</td></tr>
+                  <tr><td>Faster service</td><td>May cost more. The $100, 10-day option must still be offered.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sc-source">Source: Condominium Authority of Ontario, <a href="https://www.condoauthorityontario.ca/knowledge-base/what-is-a-status-certificate/" target="_blank" rel="noopener">"What is a status certificate and how much does it cost"</a>, accessed December 2026.</p>
+            <p>Ask your agent and lawyer how much review time to build into your offer. Ten days for delivery leaves little room if you also need time to read it.</p>
+
+            <h2 id="included">What is included in a status certificate?</h2>
+            <p>The package may include the items below. The right column shows what each one tells you.</p>
+            <h3 class="sc-table-h">What comes in the package</h3>
+            <div class="sc-table-wrap">
+              <table class="oesp-table" tabindex="0">
+                <thead><tr><th scope="col">Item</th><th scope="col">What it tells you</th></tr></thead>
+                <tbody>
+                  <tr><td>Declaration, by-laws and rules</td><td>The building's legal setup and the rules every owner must follow</td></tr>
+                  <tr><td>Budget, audited financial statements, auditor's report</td><td>Where the money comes from and where it goes</td></tr>
+                  <tr><td>Reserve fund details</td><td>How much is saved for major repairs, and the latest repair study</td></tr>
+                  <tr><td>Common expenses for the unit</td><td>The monthly fee for this unit, and any unpaid fees</td></tr>
+                  <tr><td>Increases in common expenses</td><td>Any fee increase, and the reason for it</td></tr>
+                  <tr><td>Special assessments</td><td>Extra charges to the unit since the current budget, and why</td></tr>
+                  <tr><td>Directors and officers</td><td>Who sits on the board, and where to send notices</td></tr>
+                  <tr><td>Certificate of insurance</td><td>The building's current insurance policies</td></tr>
+                  <tr><td>Legal matters</td><td>Court judgments against the corporation and lawsuits in progress</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sc-source">Source: Condominium Authority of Ontario, <a href="https://www.condoauthorityontario.ca/condo-living/corporate-records/status-certificates/" target="_blank" rel="noopener">"Corporate Records: Status certificate"</a>, accessed December 2026.</p>
+
+            <h2 id="check-first">What should you check first in a condo status certificate?</h2>
+            <p>Your lawyer reviews the full package. These are the items worth asking about by name.</p>
+            <ul class="bullets">
+              <li><strong>Your unit's fees and arrears.</strong> Common expenses are your monthly share of the building's costs, also called maintenance fees. Arrears are unpaid fees still owed on the unit. Confirm the fee and confirm the unit owes nothing.</li>
+              <li><strong>Fee increases.</strong> The certificate must show any increase and the reason. A large increase can point to a money problem.</li>
+              <li><strong>Special assessments.</strong> A special assessment is a one-time charge owners pay on top of their monthly fees. Find out if one has been charged, and ask what it was for.</li>
+              <li><strong>The reserve fund.</strong> The reserve fund is the building's savings for major repairs, such as a roof or elevators. The certificate states the balance as of a recent date. It also names the most recent reserve fund study, which is a report that plans future repair costs, and the date the next one is due.</li>
+              <li><strong>Lawsuits.</strong> Legal cases can cost the corporation money, and owners share those costs.</li>
+              <li><strong>Rules that affect your plans.</strong> Check the rules on pets, renovations and leasing before you commit.</li>
+            </ul>
+            <p>A balance on its own does not tell you if a reserve fund is healthy. Your lawyer can compare it with the study and the building's funding plan.</p>
+
+            <h2 id="renting">What if you plan to rent the unit out?</h2>
+            <p>Read the declaration, by-laws and rules for leasing limits. Some buildings restrict short or minimum lease terms. These limits bind every owner, including you.</p>
+            <p>The City of Toronto has separate rules for short-term rentals. Check the City's <a href="https://www.toronto.ca/community-people/housing-shelter/rental-housing-rights-information/short-term-rentals/" target="_blank" rel="noopener">short-term rental page</a> and ask your lawyer how both sets of rules apply to the unit.</p>
+
+            <h2 id="missing">Why does a missing detail matter?</h2>
+            <p>In a 2023 case, an Ontario court ruled that a condo owner did not have to pay their share of a special assessment. The reason was that the status certificate did not clearly disclose it (<a href="https://www.canlii.org/en/on/onsc/doc/2023/2023onsc2995/2023onsc2995.html" target="_blank" rel="noopener">2023 ONSC 2995</a>).</p>
+            <p>The CAO also says a corporation may not be able to collect a fee increase that was not properly disclosed. The certificate is a commitment by the building, so every line deserves a careful read.</p>
+
+            <h2 id="next">What should you do next?</h2>
+            <p>Have an Ontario real estate lawyer review the status certificate and every attachment before you remove your conditions. Ask them to walk you through the fees, the reserve fund, any special assessments, and any lawsuits.</p>
+            <p>If you are <a href="/blog/first-time-buyer-guide-condos">buying a condo in downtown Toronto</a>, I can help you order the status certificate and plan your offer so your lawyer has time to review it. <a href="tel:+16478888472">Call me at 647-888-8472</a> or email <a href="mailto:Admin@RealtorPeterLaw.com">Admin@RealtorPeterLaw.com</a>.</p>
+
+            <div class="sc-disclaimer" id="disclaimer">
+              <h3>Disclaimer</h3>
+              <p>This article is general information, not legal, tax, mortgage or investment advice. Peter Law is a licensed real estate Broker with HomeLife Golconda Realty Inc., Brokerage, not a lawyer.</p>
+              <p>A status certificate is a legal document. Have a qualified Ontario real estate lawyer review it for your specific unit before you remove any conditions.</p>
+              <p>Sources: Condominium Authority of Ontario; <a href="https://www.ontario.ca/laws/statute/98c19" target="_blank" rel="noopener"><em>Condominium Act, 1998</em></a>, s. 76; Ontario Superior Court of Justice, 2023 ONSC 2995. Information was current as of December 2026 and may have changed since.</p>
+            </div>
+
+            <div class="seo-tags" role="group" aria-label="Keywords">
+              <h2 class="seo-tags-h">Keywords</h2>
+              <ul>
+                <li>Status certificate Ontario</li>
+                <li>Condo status certificate</li>
+                <li>Reserve fund</li>
+                <li>Special assessment</li>
+                <li>Common expenses</li>
+                <li>Condominium Authority of Ontario</li>
+                <li>Resale condo Toronto</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <CTASection heading="Buying a resale condo?" lead="I can help you order the status certificate early and build enough review time into your offer for your lawyer. Fifteen-minute call, no pitch." />
+  <Footer />
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)} />
+</BaseLayout>
+
+<style>
+  .sc-updated { font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-mute); margin-bottom: 18px; }
+  .sc-table-h { font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; font-weight: 500; font-size: 18px; margin: 18px 0 8px; color: var(--ink); }
+  .sc-table-wrap { max-width: 660px; margin: 0 0 8px; }
+  .sc-table-wrap table { max-width: 660px; }
+  .sc-table-wrap td { white-space: normal; line-height: 1.45; vertical-align: top; }
+  .sc-table-wrap td:first-child { width: 38%; }
+  .sc-source { font-size: 13px; font-style: italic; color: var(--ink-mute); margin: 0 0 18px; }
+  .sc-disclaimer { max-width: 660px; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--rule); }
+  .sc-disclaimer h3 { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink-mute); font-weight: 600; margin: 0 0 10px; font-family: inherit; }
+  .sc-disclaimer p { font-size: 13.5px; line-height: 1.6; color: var(--ink-mute); margin-bottom: 10px; }
+</style>
