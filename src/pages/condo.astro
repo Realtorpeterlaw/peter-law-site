@@ -83,7 +83,7 @@ const keywords = [
 
 const title = 'Toronto Neighborhood Map: Districts, Condos & Schools | Peter Law';
 const description = `Interactive map of Toronto's real estate districts, W01 to E11: neighbourhoods, ${totalBuildings} condominium buildings, ${totalSchools} schools, subway stations, groceries and local highlights for each district.`;
-const pageUrl = 'https://www.realtorpeterlaw.com/neighborhood';
+const pageUrl = 'https://www.realtorpeterlaw.com/condo';
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
@@ -117,12 +117,12 @@ const jsonLd = {
   <section class="nb-map-section" aria-labelledby="nb-map-h">
     <div class="wrap">
       <h2 id="nb-map-h" class="visually-hidden">Interactive map</h2>
-      <a class="btn-primary nb-fullscreen" href="/neighborhood-map">
+      <a class="btn-primary nb-fullscreen" href="/condo-map">
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
         CLICK HERE to expand Map
       </a>
       <div class="nb-frame">
-        <iframe id="nb-map" src="/neighborhood-map" title="Interactive map of Toronto real estate districts" loading="eager"></iframe>
+        <iframe id="nb-map" src="/condo-map" title="Interactive map of Toronto real estate districts" loading="eager"></iframe>
       </div>
     </div>
   </section>

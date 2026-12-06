@@ -105,6 +105,21 @@
   ],
   "redirects": [
     {
+      "source": "/neighborhood",
+      "destination": "/condo",
+      "permanent": true
+    },
+    {
+      "source": "/neighborhood-map",
+      "destination": "/condo-map",
+      "permanent": true
+    },
+    {
+      "source": "/neighbourhood",
+      "destination": "/condo",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {
@@ -448,16 +463,6 @@
     {
       "source": "/feed.xml",
       "destination": "/blog",
-      "permanent": true
-    },
-    {
-      "source": "/condo",
-      "destination": "/buy-calculator",
-      "permanent": true
-    },
-    {
-      "source": "/condo/:path*",
-      "destination": "/buy-calculator",
       "permanent": true
     },
     {

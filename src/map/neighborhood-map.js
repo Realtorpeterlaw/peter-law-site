@@ -23,7 +23,7 @@ map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank
 const cityBounds=L.geoJSON(DIST).getBounds();
 /* Opening view: zoomed in on the Eaton Centre, the same view as the "Downtown Toronto" button. (The whole city at once
    showed every pin and was too much to take in; "ZOOM out" still gives the wide view.) A link to one district, such as
-   /neighborhood-map#C08, starts from the whole city as before and zooms in to that district. */
+   /condo-map#C08, starts from the whole city as before and zooms in to that district. */
 const HOME=[43.6544,-79.3807,16];
 function hashDistrict(){try{const h=decodeURIComponent(location.hash.slice(1)).trim().toUpperCase();return DISTRICTS[h]?h:null}catch(e){return null}}
 if(hashDistrict())map.fitBounds(cityBounds,{padding:[10,10]});else map.setView([HOME[0],HOME[1]],HOME[2]);
@@ -523,7 +523,7 @@ function find(){const q=$("find").value.trim().toLowerCase();if(!q)return;if(q==
   if(hit[1])setComm(true);pick(hit[0],hit[1],true);if(small.matches)$("layers").open=false}
 $("find").addEventListener("change",find);$("find").addEventListener("keydown",e=>{if(e.key==="Enter")find()});
 setComm(true);syncView();
-/* Deep link: /neighborhood-map#C08 opens that district (the guide on /neighborhood uses this). */
+/* Deep link: /condo-map#C08 opens that district (the guide on /condo uses this). */
 function fromHash(){const h=hashDistrict();if(h){pick(h,null,true);if(small.matches)$("layers").open=false}}
 window.addEventListener("hashchange",fromHash);fromHash();
 /* Inside a page, the mouse wheel scrolls the page until the visitor clicks the map; after that it zooms. */

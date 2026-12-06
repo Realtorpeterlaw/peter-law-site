@@ -1,5 +1,5 @@
 /* Toronto Neighbourhood Map: data.
-   Shared by the map itself (src/map/neighborhood-map.js) and the district guide on /neighborhood,
+   Shared by the map itself (src/map/neighborhood-map.js) and the district guide on /condo,
    so the page text and the map can never disagree.
    The DISTRICT DATA block below is the part to edit by hand; everything after "Generated map data" is generated. */
 /* ====================================================================

@@ -1,7 +1,7 @@
 ---
-// The interactive map as its own small document. /neighborhood shows it in a frame;
+// The interactive map as its own small document. /condo shows it in a frame;
 // opened directly (full screen) it gets a slim title bar with a way back to the site.
-// Not indexed: search engines get /neighborhood, which carries the same information as text.
+// Not indexed: search engines get /condo, which carries the same information as text.
 import mapCss from '../map/neighborhood-map.css?url';
 export const prerender = true;
 ---
@@ -20,7 +20,7 @@ export const prerender = true;
 <link rel="stylesheet" href={mapCss}>
 </head>
 <body>
-<div class="top"><b>Toronto Neighbourhood Map</b><a href="/neighborhood"><span aria-hidden="true">&larr; </span>Back<span class="top-long"> to RealtorPeterLaw.com</span></a></div>
+<div class="top"><b>Toronto Neighbourhood Map</b><a href="/condo"><span aria-hidden="true">&larr; </span>Back<span class="top-long"> to RealtorPeterLaw.com</span></a></div>
 <div class="stage">
   <div id="map" role="region" aria-label="Map of Toronto real estate districts"></div>
   <details class="layers" id="layers" open>
