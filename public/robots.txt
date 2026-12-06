@@ -9,12 +9,6 @@
 User-agent: GPTBot
 Disallow: /
 
-User-agent: ChatGPT-User
-Disallow: /
-
-User-agent: OAI-SearchBot
-Disallow: /
-
 User-agent: anthropic-ai
 Disallow: /
 
@@ -28,12 +22,6 @@ User-agent: CCBot
 Disallow: /
 
 User-agent: Google-Extended
-Disallow: /
-
-User-agent: PerplexityBot
-Disallow: /
-
-User-agent: Perplexity-User
 Disallow: /
 
 User-agent: Bytespider
@@ -66,11 +54,27 @@ Disallow: /
 User-agent: cohere-training-data-crawler
 Disallow: /
 
-User-agent: DuckAssistBot
-Disallow: /
-
 User-agent: YouBot
 Disallow: /
+
+# ---- AI search / answer crawlers: allowed ----
+# These fetch pages to answer a user's question and cite the page with a link
+# back (ChatGPT search, Perplexity, DuckDuckGo Assist). They are not training
+# crawlers; the training crawlers above stay blocked.
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Perplexity-User
+Allow: /
+
+User-agent: DuckAssistBot
+Allow: /
 
 # ---- General-purpose search crawlers: allowed (indexing, not training) ----
 User-agent: Googlebot
