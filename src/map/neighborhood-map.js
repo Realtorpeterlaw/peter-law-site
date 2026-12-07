@@ -3,8 +3,9 @@
    Built from the "Beta2" map of 24 Nov 2026. */
 import L from "leaflet";
 import {DISTRICTS,AGENT,DIST,COMM,DLABEL,STATIONS,PINS,REGIONS,STREETS,NEARBY,UNIS,GROCERY,SCHOOLS,MALLS} from "./neighborhood-data.js";
+import {T,ALIAS,ALIAS_OPTS} from "./map-i18n.js";
 
-const TYPE={park:"Parks & outdoors",shop:"Shopping",culture:"Arts & culture",food:"Food & drink",sport:"Sport & recreation",landmark:"Landmark"};
+const TYPE=T.types;
 const COL={W:["#e2a33a","#b97d16"],C:["#4b7fe3","#2a56b0"],E:["#31a59c","#167a72"]};
 const LINE={1:"#f2b600",2:"#1a9a50",4:"#a3238e"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -33,7 +34,7 @@ let tilesOk=0,tilesBad=0,hasBase=true;
 const base=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:'<a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">&copy; OpenStreetMap</a>'});
 base.on("tileload",()=>{tilesOk++});
 base.on("tileerror",()=>{tilesBad++;if(!tilesOk&&tilesBad>=4&&hasBase){$("l-base").checked=false;setBase(false);
-  note("The street background could not load just now. Districts and everything else still work. Try reloading the page.")}});
+  note(T.tilesFail)}});
 let noteT=0;function note(t){const n=$("note");n.textContent=t;n.style.display="block";clearTimeout(noteT);noteT=setTimeout(()=>n.style.display="none",9000)}
 function setBase(on){hasBase=on;on?base.addTo(map):map.removeLayer(base);restyle()}
 
@@ -43,7 +44,7 @@ function nearest(ll){let best=null,d=1e9;STATIONS.forEach(s=>{const k=km(ll,[s[1
 const walkCol=d=>d<.8?"#1a7f5a":d<1.5?"#7fc08a":d<3?"#f0c36a":"#d9825f";
 /* walk estimate: straight-line distance x 1.3 for real streets, at 80 m a minute; shown only up to 10 minutes and only for exactly placed pins */
 function walkTo(p){if(!p||!p[2])return null;const n=nearest([p[0],p[1]]),min=Math.max(1,Math.round(n.d*1.3/0.08));return min<=10?{min,st:n.s[0]}:null}
-const walkTxt=w=>w?'About '+w.min+' min walk to '+w.st+' station':'';
+const walkTxt=w=>w?T.walk(w.min,w.st):'';
 const fmt=d=>d<1?Math.round(d*100)*10+" m":d.toFixed(1)+" km";
 
 /* ---------- Map symbols and name labels: two canvases instead of one page element each ----------
@@ -158,7 +159,7 @@ const gDL=mkGroup({z:441,x:mkLX,on:()=>map.hasLayer(distLayer)&&mkZ>=9.5,spr:()=
 Object.keys(DLABEL).forEach(k=>mkAdd(gDL,DLABEL[k][0],DLABEL[k][1],null,{t:DLABEL[k][2]||k}));mkSort(gDL);
 const gCL=mkGroup({z:442,x:mkLX,on:()=>showComm&&mkZ>=13.5,spr:()=>lbSpr(LB.cl)});
 COMM.features.forEach(f=>mkAdd(gCL,f.properties.c[0],f.properties.c[1],null,{t:f.properties.n}));mkSort(gCL);
-const subLayer=L.layerGroup(STATIONS.map(s=>L.circleMarker([s[1],s[2]],{pane:"pSub",radius:5,color:"#fff",weight:1.5,fillColor:LINE[s[3]],fillOpacity:1,bubblingMouseEvents:false}).bindTooltip(s[0]+" station",{className:"tt",direction:"top"}).on("click",e=>{e.target.closeTooltip();zoomPop(e.target.getLatLng())}))).addTo(map);
+const subLayer=L.layerGroup(STATIONS.map(s=>L.circleMarker([s[1],s[2]],{pane:"pSub",radius:5,color:"#fff",weight:1.5,fillColor:LINE[s[3]],fillOpacity:1,bubblingMouseEvents:false}).bindTooltip(T.station(s[0]),{className:"tt",direction:"top"}).on("click",e=>{e.target.closeTooltip();zoomPop(e.target.getLatLng())}))).addTo(map);
 /* Yonge St and Bloor St: glowing main streets (halo that pulses, bright core, light that travels along the street) */
 const glowLayer=L.layerGroup();
 Object.keys(STREETS).forEach(n=>{const p=STREETS[n];
@@ -179,7 +180,7 @@ let dayOn=false,dayLoad=null;
 const gDay=mkGroup({z:615,on:()=>dayOn&&mkZ>=13,off:10,spr:()=>{const sp=sprSvg("day",PACI,20);return()=>sp},hit:mkBox(10),click:mkFly});
 function dayData(){return dayLoad||(dayLoad=fetch("/map/daycares.txt").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(tx=>{gDay.items.length=0;
   tx.split("\n").forEach(l=>{if(!l||l[0]==="#")return;const a=l.split("~");
-    mkAdd(gDay,(+a[0]+4360000)/1e5,(+a[1]-7940000)/1e5,"<b>"+esc(a[2])+"</b><br><span style=\"font-weight:400\">"+esc(a[3])+"</span><br><i>Licensed child care"+(a[4]?" \u00b7 "+esc(a[4]).replace(/\//g," \u00b7 "):"")+"</i>")});mkSort(gDay)}).catch(e=>{dayLoad=null;throw e}))}
+    mkAdd(gDay,(+a[0]+4360000)/1e5,(+a[1]-7940000)/1e5,"<b>"+esc(a[2])+"</b><br><span style=\"font-weight:400\">"+esc(a[3])+"</span><br><i>"+T.childcare+(a[4]?" \u00b7 "+esc(a[4]).replace(/\//g," \u00b7 "):"")+"</i>")});mkSort(gDay)}).catch(e=>{dayLoad=null;throw e}))}
 /* GTA schools (public/map/schools.txt): public incl. Catholic (green caps) and private (red caps), split K-8 / 9-12.
    All four layers are off by default; the file is only downloaded the first time one is switched on. */
 const SCAP=c=>'<svg viewBox="0 0 24 24" width="20" height="20" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="11.4" fill="#fff" fill-opacity=".92" stroke="'+c+'" stroke-width="1.2"/><path d="M12 5.2 3.4 9.4l8.6 4.2 8.6-4.2z" fill="'+c+'" stroke="'+c+'" stroke-width="1.2"/><path d="M7 11.6v3.9c0 1.4 2.2 2.5 5 2.5s5-1.1 5-2.5v-3.9" fill="'+c+'"/><path d="M5 10.2v4.4" stroke="'+c+'" stroke-width="1.3" fill="none"/></svg>';
@@ -211,7 +212,7 @@ const allBounds=L.latLngBounds(cityBounds.getSouthWest(),cityBounds.getNorthEast
 regLayer.addTo(map);
 let showReg=true;
 const JUMPS=[["Yorkville",43.6710,-79.3925,16],["King West",43.6440,-79.4010,15],["Water Front",43.6448,-79.3719,16.5],["UofT",43.6629,-79.3957,15],["TMU",43.6585,-79.3785,16],["Financial District",43.6480,-79.3810,16],["Downtown Toronto",...HOME]];
-$("jump").innerHTML=JUMPS.map((j,k)=>'<button data-k="'+k+'">'+j[0]+'</button>').join("");
+$("jump").innerHTML=JUMPS.map((j,k)=>'<button data-k="'+k+'">'+(T.jumps[k]||j[0])+'</button>').join("");
 /* view buttons: a button is highlighted only while the map is showing that button's view.
    Clicking highlights it at once; moving or zooming the map away clears it; coming back by any route lights it again. */
 const fitOf=b=>{const t=map._getBoundsCenterZoom(b,{padding:[10,10]});return[t.center,t.zoom]};
@@ -226,8 +227,8 @@ map.on("moveend",syncView);
 /* building type sets the pin colour: pre-construction (grey), loft (purple), condo (red).
    An entry is pre-construction when marked "|pre", a loft when marked "|loft" or named "... Loft(s)". */
 const kindOf=cs=>cs.some(c=>c[2]==="pre")?"pre":cs.some(c=>c[2]==="loft"||/\blofts?\b/i.test(c[0]))?"loft":"condo";
-const KIND={pre:"Pre-construction",loft:"Loft",condo:"Condo"},showKind={pre:$("l-pre").checked,condo:$("l-condo").checked,loft:$("l-loft").checked};
-const preWhen=x=>x&&x[3]?" \u00b7 "+x[3]:"";
+const KIND=T.kind,showKind={pre:$("l-pre").checked,condo:$("l-condo").checked,loft:$("l-loft").checked};
+const preWhen=x=>x&&x[3]?" \u00b7 "+((T.preStatus||{})[x[3]]||x[3]):"";
 const pinOf={};
 const PCOL={condo:"#e0245e",loft:"#7b3fbf",pre:"#aab1ba"};
 /* Pins keep one size up to the zoom that a click or a jump button brings you to (16.5). Zooming in further they grow:
@@ -250,7 +251,7 @@ const gPin=mkGroup({z:640,on:()=>mkZ>=9.5,ok:it=>showKind[it.k],off:()=>14*pinK(
   hit:(it,dx,dy)=>{const f=(it===hotPin?pinHot():1)*pinK(),far=mkZ<11,R=(far?5:6)*f,h=(far?8.5:10.5)*f;return dx*dx+(dy+h)*(dy+h)<=(R+3)*(R+3)||(Math.abs(dx)<=R*.6&&dy<=1&&dy>=-h)},
   click:it=>{if(sel!==it.id)pick(it.id,null);hot(it.id,it.i,false,true);mkTip(mkMouse?null:it);zoomPop(it.ll)}});   /* by touch there is no hover, so the tapped building keeps its name label */
 Object.keys(PINS).forEach(id=>PINS[id].forEach((p,i)=>{if(!p)return;const cs=DISTRICTS[id].condos[i].split(";").map(x=>x.split("|")),w=walkTo(p);
-  pinOf[id+"|"+i]=mkAdd(gPin,p[0],p[1],(cs.every(c=>c[0]===cs[0][0])?"<b>"+esc(cs[0][0])+"</b><br><span style=\"font-weight:400\">"+cs.map(c=>esc(c[1])).join(" \u00b7 ")+"</span>":cs.map(c=>"<b>"+esc(c[0])+"</b><br><span style=\"font-weight:400\">"+esc(c[1])+"</span>").join("<br>"))+(cs.some(c=>c[2]==="pre")?"<br><i>Pre-construction"+esc(preWhen(cs.find(c=>c[2]==="pre")))+"</i>":kindOf(cs)==="loft"?"<br><i>Loft</i>":"")+(p[2]?"":"<br><i>approximate spot</i>")+(w?"<br><span style=\"font-weight:400\">"+esc(walkTxt(w))+"</span>":""),{id,i,k:kindOf(cs)})}));
+  pinOf[id+"|"+i]=mkAdd(gPin,p[0],p[1],(cs.every(c=>c[0]===cs[0][0])?"<b>"+esc(cs[0][0])+"</b><br><span style=\"font-weight:400\">"+cs.map(c=>esc(c[1])).join(" \u00b7 ")+"</span>":cs.map(c=>"<b>"+esc(c[0])+"</b><br><span style=\"font-weight:400\">"+esc(c[1])+"</span>").join("<br>"))+(cs.some(c=>c[2]==="pre")?"<br><i>"+T.preCon+esc(preWhen(cs.find(c=>c[2]==="pre")))+"</i>":kindOf(cs)==="loft"?"<br><i>"+T.loft+"</i>":"")+(p[2]?"":"<br><i>"+T.approx+"</i>")+(w?"<br><span style=\"font-weight:400\">"+esc(walkTxt(w))+"</span>":""),{id,i,k:kindOf(cs)})}));
 mkSort(gPin);
 /* hit test for the symbols: hover shows the label (and, for a condo, lights its list entry); a click acts on it.
    The click is caught before it reaches the district underneath. */
@@ -293,7 +294,7 @@ if(touch){const zp=["markerPane","tooltipPane"].map(n=>map.getPane(n)).filter(Bo
 /* Inside the Neighborhood page on a phone, one finger should scroll the page, not get trapped moving the map:
    two fingers move and zoom the map; the full-screen map keeps normal one-finger dragging. */
 if(touch&&window.top!==window){map.dragging.disable();let hintT=0;
-  map.getContainer().addEventListener("touchmove",e=>{if(e.touches.length===1&&Date.now()-hintT>6000){hintT=Date.now();note("Use two fingers to move the map, or open it full screen.")}},{passive:true})}
+  map.getContainer().addEventListener("touchmove",e=>{if(e.touches.length===1&&Date.now()-hintT>6000){hintT=Date.now();note(T.twoFingers)}},{passive:true})}
 let stick=false;
 /* Hover labels (districts, communities, condos, groceries, stations, campuses): at most one on screen at a time,
    and never left behind. Browsers sometimes skip the "mouse left" signal (fast moves, page scrolling under a
@@ -335,9 +336,9 @@ map.on("zoomend",restyle);
 function setComm(on){showComm=true;commLayer.addTo(map);restyle()}
 $("l-dist").onchange=e=>{e.target.checked?distLayer.addTo(map):map.removeLayer(distLayer);mkDirty()};
 $("l-day").onchange=e=>{dayOn=e.target.checked;if(!dayOn){mkDirty();return}
-  dayData().then(()=>{mkDirty();if(map.getZoom()<13)note("Daycares show when you zoom in closer.")},()=>{e.target.checked=dayOn=false;note("Daycares could not be loaded just now. Please try again.")})};
+  dayData().then(()=>{mkDirty();if(map.getZoom()<13)note(T.dayZoom)},()=>{e.target.checked=dayOn=false;note(T.dayFail)})};
 [1,2,4,8].forEach(f=>{$("l-s"+f).onchange=e=>{schMask=e.target.checked?schMask|f:schMask&~f;mkDirty();if(!schMask)return;
-  schData().then(()=>{mkDirty();if(map.getZoom()<13)note("Schools show when you zoom in closer.")},()=>{e.target.checked=false;schMask&=~f;note("Schools could not be loaded just now. Please try again.")})}});
+  schData().then(()=>{mkDirty();if(map.getZoom()<13)note(T.schZoom)},()=>{e.target.checked=false;schMask&=~f;note(T.schFail)})}});
 ["pre","condo","loft"].forEach(k=>{$("l-"+k).onchange=e=>{showKind[k]=e.target.checked;mkDirty()}});
 $("l-base").onchange=e=>{tilesOk=tilesBad=0;setBase(e.target.checked)};
 base.addTo(map);
@@ -359,28 +360,28 @@ function pick(id,comm,fly){plStatic().catch(()=>{});
   const d=DISTRICTS[id],spots=d.spots.map(s=>s.split("|")),condos=d.condos.map(s=>s.split(";").map(x=>x.split("|"))),nb=condos.reduce((a,c)=>a+c.length,0);
   const comms=COMM.features.filter(f=>f.properties.d===id).map(f=>f.properties);
   let h='<div class="head"><div class="badge" style="background:'+COL[id[0]][1]+'">'+id+'</div><div><h2>'+esc(d.name)+'</h2></div></div>';
-  if(comm){const p=comms.find(c=>c.n===comm);if(p)h+='<div class="comm"><b>'+esc(comm)+'</b>Nearest subway: '+esc(p.near.s[0])+', about '+fmt(p.near.d)+' away</div>'}
-  const sch=SCHOOLS[id]||[],BOARD={P:"Public (TDSB)",C:"Catholic (TCDSB)",F:"French-language"};
-  h+='<details class="sec sch"><summary><h3>Schools <span>'+sch.length+' · <em>show</em></span></h3><p class="sum">'+(["P","C","F"].map(b=>[sch.filter(s=>s[1]===b).length,BOARD[b]]).filter(x=>x[0]).map(x=>x[0]+' '+x[1]).join(' · ')||'None listed for this district')+'</p></summary>'+["P","C","F"].map(b=>{const l=sch.filter(s=>s[1]===b);if(!l.length)return"";
-    return '<div class="sg b-'+b+'"><b><i></i>'+BOARD[b]+' · '+l.length+'</b><div class="chips">'+l.map(s=>'<span>'+esc(s[0])+(s[2]?' <u>Secondary</u>':'')+'</span>').join("")+'</div></div>'}).join("")+'</details>';
-  h+='<details class="sec sch"><summary><h3>Highlights <span>'+spots.length+' · <em>show</em></span></h3><p class="sum">'+esc(spots.slice(0,2).map(s=>s[0]).join(', '))+' and '+(spots.length-2)+' more</p></summary>'+spots.map((s,i)=>'<div class="spot t-'+s[1]+'"><div class="rank">'+(i+1)+'</div><div><b>'+esc(s[0])+'</b><small><span class="tag">'+TYPE[s[1]]+'</span>'+esc(s[2])+'</small></div></div>').join("")+'</details>';
-  h+='<details class="sec sch" id="nearby"'+(nbOpen?" open":"")+'><summary><h3>Nearby <span id="nbcount"><em>show</em></span></h3><p class="sum" id="nbsum">Caf\u00e9s, restaurants and drinks within a 5 minute walk. Click a condominium to see them.</p></summary><div id="nbbody"><p class="none">Click a condominium in the list below, or its pin on the map, to see what is within a 5 minute walk.</p></div></details>';
-  h+='<div class="sec"><h3>Condominiums <span>'+(nb?nb+(nb===1?' building':' buildings'):'')+'</span></h3>'+(condos.length?'<label class="sort">Sort by <select id="csort"><option value="az">A to Z</option><option value="za">Z to A</option><option value="walk">Walking distance to subway</option></select></label>'+(condos.length>12?'<input id="cfind" class="cfind" placeholder="Filter by building or street" autocomplete="off" aria-label="Filter condominiums">':'')+'<div id="clist"></div>':'<p class="none">Mostly houses and townhomes here. Ask about current condo options in '+id+'.</p>')+'</div>';
-  h+='<div class="beta"><p><b>Feedback, additions or improvements.</b> If a building is missing, a detail looks wrong, or you have an idea that would make this map more useful, please let us know at <a href="mailto:'+esc(AGENT.email)+'?subject='+encodeURIComponent("Map feedback – "+id)+'">'+esc(AGENT.email)+'</a> or '+esc(AGENT.phone)+'.</p>'
-   +'<p><b>Please verify before you rely on it.</b> This map is a general guide, not advice. Confirm every detail independently before making a decision, including district and community boundaries, condominium names and addresses, and school listings. Schools shown are those located in the district; the school a home is assigned to depends on its address, so confirm with the school board. Walking times are estimates. The buildings shown are a sample, not every condominium in the district, and are not live listings. This is not an official real estate board map, and no guarantee is given that the information is accurate, complete or current.</p>'
-   +'<p><b>Sources.</b> Contains information licensed under the <a href="https://open.toronto.ca/open-data-license/" target="_blank" rel="noopener">Open Government Licence – Toronto</a> (City of Toronto Open Data: neighbourhood boundaries and school locations). Regional boundaries adapted from Statistics Canada, 2021 Census – Boundary files (census divisions); this does not constitute an endorsement by Statistics Canada of this product. Street map &copy; OpenStreetMap contributors.</p></div>';
+  if(comm){const p=comms.find(c=>c.n===comm);if(p)h+='<div class="comm"><b>'+esc(comm)+'</b>'+esc(T.nearestSubway(p.near.s[0],fmt(p.near.d)))+'</div>'}
+  const sch=SCHOOLS[id]||[],BOARD=T.boards;
+  h+='<details class="sec sch"><summary><h3>'+T.schools+' <span>'+sch.length+' · <em>'+T.show+'</em></span></h3><p class="sum">'+(["P","C","F"].map(b=>[sch.filter(s=>s[1]===b).length,BOARD[b]]).filter(x=>x[0]).map(x=>x[0]+' '+x[1]).join(' · ')||T.noneListed)+'</p></summary>'+["P","C","F"].map(b=>{const l=sch.filter(s=>s[1]===b);if(!l.length)return"";
+    return '<div class="sg b-'+b+'"><b><i></i>'+BOARD[b]+' · '+l.length+'</b><div class="chips">'+l.map(s=>'<span>'+esc(s[0])+(s[2]?' <u>'+T.secondary+'</u>':'')+'</span>').join("")+'</div></div>'}).join("")+'</details>';
+  h+='<details class="sec sch"><summary><h3>'+T.highlights+' <span>'+spots.length+' · <em>'+T.show+'</em></span></h3><p class="sum">'+esc(T.andMore(spots.slice(0,2).map(s=>s[0]).join(T.sep||', '),spots.length-2))+'</p></summary>'+spots.map((s,i)=>'<div class="spot t-'+s[1]+'"><div class="rank">'+(i+1)+'</div><div><b>'+esc(s[0])+'</b><small><span class="tag">'+TYPE[s[1]]+'</span>'+esc(s[2])+'</small></div></div>').join("")+'</details>';
+  h+='<details class="sec sch" id="nearby"'+(nbOpen?" open":"")+'><summary><h3>'+T.nearbyH+' <span id="nbcount"><em>'+T.show+'</em></span></h3><p class="sum" id="nbsum">'+T.nearbySum+'</p></summary><div id="nbbody"><p class="none">'+T.nearbyEmpty+'</p></div></details>';
+  h+='<div class="sec"><h3>'+T.condosH+' <span>'+(nb?T.buildings(nb):'')+'</span></h3>'+(condos.length?'<label class="sort">'+T.sortBy+' <select id="csort"><option value="az">'+T.az+'</option><option value="za">'+T.za+'</option><option value="walk">'+T.walkSort+'</option></select></label>'+(condos.length>12?'<input id="cfind" class="cfind" placeholder="'+T.filterPh+'" autocomplete="off" aria-label="'+T.filterAria+'">':'')+'<div id="clist"></div>':'<p class="none">'+T.housesOnly(id)+'</p>')+'</div>';
+  h+='<div class="beta"><p>'+T.feedback('<a href="mailto:'+esc(AGENT.email)+'?subject='+encodeURIComponent(T.feedbackSubj(id))+'">'+esc(AGENT.email)+'</a>',esc(AGENT.phone))+'</p>'
+   +'<p>'+T.verify+'</p>'
+   +'<p>'+T.sources+'</p></div>';
   $("pbody").innerHTML=h;$("pbody").scrollTop=0;
   if($("nearby"))$("nearby").addEventListener("toggle",e=>{nbOpen=e.target.open});
   hot(null);cfilter="";if($("cfind"))$("cfind").oninput=e=>{cfilter=e.target.value;hot(null);fillCondos(id)};if($("csort")){$("csort").value=csort;$("csort").onchange=e=>{csort=e.target.value;hot(null);fillCondos(id)};fillCondos(id)}
-  $("cta").innerHTML='<b>For more information,</b><div>'+esc(AGENT.line)+'</div><p><a href="tel:+1'+AGENT.phone.replace(/\D/g,"")+'">'+esc(AGENT.phone)+'</a> \u00b7 <a href="mailto:'+esc(AGENT.email)+'?subject='+encodeURIComponent("Question about "+id+(comm?" – "+comm:""))+'">'+esc(AGENT.email)+'</a></p><div>'+esc(AGENT.extra||"")+'</div>';
+  $("cta").innerHTML='<b>'+T.moreInfo+'</b><div>'+esc(T.agentLine)+'</div><p><a href="tel:+1'+AGENT.phone.replace(/\D/g,"")+'">'+esc(AGENT.phone)+'</a> \u00b7 <a href="mailto:'+esc(AGENT.email)+'?subject='+encodeURIComponent(T.askSubj(id+(comm?" – "+comm:"")))+'">'+esc(AGENT.email)+'</a></p><div>'+esc(T.agentExtra)+'</div>';
   $("panel").classList.remove("mini");$("panel").classList.add("open");
-  $("pbar").innerHTML='<span class="pb-badge" style="background:'+COL[id[0]][1]+'">'+id+'</span><span class="pb-txt"><b>'+esc(comm||d.name)+'</b><small>'+(nb?nb+(nb===1?" building":" buildings")+" \u00b7 ":"")+'Show details</small></span><svg class="pb-up" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $("pbar").innerHTML='<span class="pb-badge" style="background:'+COL[id[0]][1]+'">'+id+'</span><span class="pb-txt"><b>'+esc(comm||d.name)+'</b><small>'+(nb?T.buildings(nb)+" \u00b7 ":"")+T.showDetails+'</small></span><svg class="pb-up" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   if(fly){let b=null;(comm?commLayer:distLayer).eachLayer(l=>{const p=l.feature.properties;if(p.d===id&&(!comm||p.n===comm))b=b?b.extend(l.getBounds()):L.latLngBounds(l.getBounds().getSouthWest(),l.getBounds().getNorthEast())});
     if(b)map.flyToBounds(b,{paddingTopLeft:small.matches?[20,20]:[400,30],paddingBottomRight:small.matches?[20,innerHeight*.5]:[30,30],maxZoom:14.5,duration:.6})}
 }
 /* Nearby: cafes, restaurants and drinks within a 5 minute walk of the chosen condominium.
    Built into the page (NEARBY) from OpenStreetMap, gathered 24 Nov 2026: per condominium, a count for each group and its nearest few places. */
-const NB_GROUPS=["Caf\u00e9s & coffee","Restaurants","Bars & drinks"],NB_CLS=["cafe","food","drink"],NB_SKIP=/parking|bed and breakfast/i;
+const NB_GROUPS=T.nbGroups,NB_CLS=["cafe","food","drink"],NB_SKIP=/parking|bed and breakfast/i;
 let nbOpen=false,nbShown=null;
 /* Nearby places are looked up on demand for the chosen condominium only (a small box around its pin),
    instead of downloading every cafe and restaurant in the city for every visitor in the background.
@@ -435,19 +436,19 @@ function nearbyDraw(id,i){
   const el=$("nearby");if(!el||sel!==id||!(PINS[id]||[])[i])return;nbShown=[id,i];plLoad(id,i);const st=(PL[id+"|"+i]||{}).s;
   const open={};el.querySelectorAll(".nbg").forEach(d=>{open[d.dataset.k]=d.open});const G=nbGroups(id,i);
   const c=DISTRICTS[id].condos[i].split(";")[0].split("|")[0],p=PINS[id][i];
-  if(!G){const ld=st==="loading";$("nbcount").innerHTML='<em>show</em>';$("nbsum").textContent="Near "+c+": "+(ld?"loading…":"not loaded yet");
-    $("nbbody").innerHTML='<p class="nbfor">Within a 5 minute walk of <b>'+esc(c)+'</b></p><p class="none">'+(ld?'Loading nearby places\u2026':'Nearby places could not be loaded just now. <button type="button" class="retry" id="plretry0">Try again</button>')+'</p>';
+  if(!G){const ld=st==="loading";$("nbcount").innerHTML='<em>'+T.show+'</em>';$("nbsum").textContent=T.near(c,ld?T.loadingS:T.notLoaded);
+    $("nbbody").innerHTML='<p class="nbfor">'+T.within(esc(c))+'</p><p class="none">'+(ld?T.loadingNb:T.nbFail+' <button type="button" class="retry" id="plretry0">'+T.tryAgain+'</button>')+'</p>';
     el.querySelectorAll('[id^="plretry"]').forEach(b=>b.onclick=()=>{plLoad(id,i,true);nearby(id,i)});return}
   const row=G.slice(0,3),total=row.reduce((a,g)=>a+g[0],0);
-  $("nbcount").innerHTML=total+' \u00b7 <em>show</em>';
-  $("nbsum").textContent="Near "+c+": "+(total?row.map((g,k)=>g[0]?g[0]+" "+(g[0]===1&&k===1?"restaurant":NB_GROUPS[k].toLowerCase()):"").filter(Boolean).join(" \u00b7 "):"nothing mapped within a 5 minute walk");
-  $("nbbody").innerHTML='<p class="nbfor">Within a 5 minute walk of <b>'+esc(c)+'</b>'+(p[2]?'':' (approximate location, so times are rough)')+'</p>'+(total?row.map((g,k)=>{if(!g[0])return"";const more=g[0]-g[1].length;
-    return '<details class="sg nbg nb-'+NB_CLS[k]+'"'+(open[k]?" open":"")+' data-k="'+k+'"><summary><b><i></i>'+NB_GROUPS[k]+' \u00b7 '+g[0]+' <em>show</em></b></summary><ul class="nb">'+g[1].map(x=>'<li><span>'+esc(x[0])+'</span><em>'+x[1]+' min</em></li>').join("")+'</ul>'+(more>0?'<p class="none">'+(st==="loading"?'Nearest shown. Loading the other '+more+'\u2026':'Nearest shown. '+more+' more within 5 minutes. <button type="button" class="retry" id="plretry'+k+'">Show all</button>')+'</p>':'')+'</details>'}).join(""):'<p class="none">Nothing mapped within a 5 minute walk.</p>')+'<p class="none nbsrc">Estimated walking times. Places from OpenStreetMap (November 2026); some may be missing, closed or renamed.</p>';
+  $("nbcount").innerHTML=total+' \u00b7 <em>'+T.show+'</em>';
+  $("nbsum").textContent=T.near(c,total?row.map((g,k)=>g[0]?T.nbCount(g[0],k,NB_GROUPS[k]):"").filter(Boolean).join(" \u00b7 "):T.nothingS);
+  $("nbbody").innerHTML='<p class="nbfor">'+T.within(esc(c))+(p[2]?'':T.approxLoc)+'</p>'+(total?row.map((g,k)=>{if(!g[0])return"";const more=g[0]-g[1].length;
+    return '<details class="sg nbg nb-'+NB_CLS[k]+'"'+(open[k]?" open":"")+' data-k="'+k+'"><summary><b><i></i>'+NB_GROUPS[k]+' \u00b7 '+g[0]+' <em>'+T.show+'</em></b></summary><ul class="nb">'+g[1].map(x=>'<li><span>'+esc(x[0])+'</span><em>'+T.min(x[1])+'</em></li>').join("")+'</ul>'+(more>0?'<p class="none">'+(st==="loading"?T.nearestLoading(more):T.nearestMore(more)+' <button type="button" class="retry" id="plretry'+k+'">'+T.showAll+'</button>')+'</p>':'')+'</details>'}).join(""):'<p class="none">'+T.nothing+'</p>')+'<p class="none nbsrc">'+T.nbSrc+'</p>';
   el.querySelectorAll('[id^="plretry"]').forEach(b=>b.onclick=()=>{plLoad(id,i,true);nearby(id,i)});
 }
 /* condominium list: sorted view of DISTRICTS[id].condos; data-i keeps the original index so pins still line up */
 let csort="az",cfilter="";
-const PRE=x=>'<u class="pre">Pre-construction'+esc(preWhen(x))+'</u>';
+const PRE=x=>'<u class="pre">'+T.preCon+esc(preWhen(x))+'</u>';
 /* a building with several addresses under one name is written once; true twins keep both names */
 function cHtml(c){const pre=c.some(x=>x[2]==="pre")?" "+PRE(c.find(x=>x[2]==="pre")):"";
   return c.every(x=>x[0]===c[0][0])?'<div>'+esc(c[0][0])+pre+'<small>'+c.map(x=>esc(x[1])).join(" \u00b7 ")+'</small></div>':c.map(x=>'<div>'+esc(x[0])+(x[2]==="pre"?" "+PRE(x):"")+'<small>'+esc(x[1])+'</small></div>').join("")}
@@ -460,7 +461,7 @@ function fillCondos(id){
   const az=(a,b)=>a.key.localeCompare(b.key,"en",{numeric:true});
   const f=cfilter.trim().toLowerCase(),all=rows.length;if(f)for(let k=rows.length-1;k>=0;k--){if(!rows[k].c.some(x=>(x[0]+" "+x[1]).toLowerCase().includes(f)))rows.splice(k,1)}
   rows.sort(csort==="za"?(a,b)=>az(b,a):csort==="walk"?(a,b)=>(a.w?a.w.min:99)-(b.w?b.w.min:99)||az(a,b):az);
-  $("clist").innerHTML=(f?'<p class="none cf">'+rows.length+' of '+all+' match</p>':'')+'<ul class="condos">'+rows.map(r=>'<li data-i="'+r.i+'"'+' class="k-'+kindOf(r.c)+(r.p?'" tabindex="0"':' nopin"')+'>'+cHtml(r.c)+(r.p?(r.p[2]?'':'<small><em>approximate spot</em></small>'):'<small><em>not on the map yet</em></small>')+(r.w?'<small class="wk">'+esc(walkTxt(r.w))+'</small>':(csort==="walk"?'<small class="nw">'+(r.p&&r.p[2]?'No subway within a 10 minute walk':'Walking time not available')+'</small>':''))+'</li>').join("")+'</ul>';
+  $("clist").innerHTML=(f?'<p class="none cf">'+T.match(rows.length,all)+'</p>':'')+'<ul class="condos">'+rows.map(r=>'<li data-i="'+r.i+'"'+' class="k-'+kindOf(r.c)+(r.p?'" tabindex="0"':' nopin"')+'>'+cHtml(r.c)+(r.p?(r.p[2]?'':'<small><em>'+T.approx+'</em></small>'):'<small><em>'+T.notOnMap+'</em></small>')+(r.w?'<small class="wk">'+esc(walkTxt(r.w))+'</small>':(csort==="walk"?'<small class="nw">'+(r.p&&r.p[2]?T.noSubway:T.noWalk)+'</small>':''))+'</li>').join("")+'</ul>';
   $("clist").querySelectorAll("li:not(.nopin)").forEach(li=>{const i=+li.dataset.i;
     li.addEventListener("mouseenter",()=>{clearTimeout(listHoverT);if(stick||listScrolling)return;listHoverT=setTimeout(()=>{if(!stick&&!listScrolling)hot(id,i,true,false)},110)});li.addEventListener("mouseleave",()=>{clearTimeout(listHoverT);if(!stick)hot(null)});
     li.addEventListener("focus",()=>hot(id,i,true,false));
@@ -489,16 +490,17 @@ const places={},placeOpts=[];
     if(places[k])return;places[k]=t;placeOpts.push([v,lab])};
   Object.keys(DISTRICTS).forEach(id=>{const d=DISTRICTS[id];
     d.condos.forEach((c,i)=>c.split(";").forEach(x=>add(x.split("|")[0],KIND[kindOf([x.split("|")])]+" · "+id,{t:"c",id,i})));
-    (SCHOOLS[id]||[]).forEach(sc=>add(sc[0],"School · "+id,{t:"s",id,n:sc[0]}));
-    d.spots.forEach(sp=>{const a=sp.split("|");if(a[1]==="park")add(a[0],"Park · "+id,{t:"p",id,n:a[0]})})});
-  MALLS.forEach(m=>add(m[0],"Shopping centre",{t:"m",ll:[m[1],m[2]]}));
-  UNIS.forEach(u=>add(u[0],"Campus",{t:"m",ll:[u[1],u[2]]}));
-  add("The Well","Shops & dining \u00b7 C01",{t:"m",ll:[43.6430,-79.3955]});
+    (SCHOOLS[id]||[]).forEach(sc=>add(sc[0],T.school+" · "+id,{t:"s",id,n:sc[0]}));
+    d.spots.forEach(sp=>{const a=sp.split("|");if(a[1]==="park")add(a[0],T.park+" · "+id,{t:"p",id,n:a[0]})})});
+  MALLS.forEach(m=>add(m[0],T.mall,{t:"m",ll:[m[1],m[2]]}));
+  UNIS.forEach(u=>add(u[0],T.campus,{t:"m",ll:[u[1],u[2]]}));
+  add("The Well",T.shopsDining+" \u00b7 C01",{t:"m",ll:[43.6430,-79.3955]});
   /* everyday short names people type */
   const al={"candy loft":"candy factory lofts","candy lofts":"candy factory lofts","uoft":"university of toronto, st. george","u of t":"university of toronto, st. george","tmu":"toronto metropolitan university","toy factory":"toy factory lofts"};Object.keys(al).forEach(k=>{if(places[al[k]]&&!places[k])places[k]=places[al[k]]})})();
 /* the long list goes into the search suggestions the first time the box is used, not while the map loads */
 let placesListed=false;
 function listPlaces(){if(placesListed)return;placesListed=true;
+  $("names").insertAdjacentHTML("beforeend",ALIAS_OPTS.map(k=>'<option value="'+esc(k)+'">').join(""));
   $("names").insertAdjacentHTML("beforeend",placeOpts.sort((a,b)=>a[0].localeCompare(b[0],"en")).map(o=>'<option value="'+esc(o[0])+'" label="'+esc(o[1])+'">').join(""))}
 $("find").addEventListener("focus",listPlaces,{once:true});
 /* open what was found: a condo zooms to its pin and is centred in the list; a school or park opens its
@@ -511,7 +513,7 @@ function goPlace(t){
       if(hit){hit.classList.add("found");panelScrollTo(hit,true)}}}
   if(small.matches)$("layers").open=false}
 let lastFind=["",0];
-function find(){const q=$("find").value.trim().toLowerCase();if(!q)return;if(q===lastFind[0]&&Date.now()-lastFind[1]<600)return;lastFind=[q,Date.now()];
+function find(){let q=$("find").value.trim().toLowerCase();q=ALIAS[q]||q;if(!q)return;if(q===lastFind[0]&&Date.now()-lastFind[1]<600)return;lastFind=[q,Date.now()];
   let hit=names[q]||names[q.replace(/^([cew])(\d)$/,(m,a,b)=>a+"0"+b)];
   const rp=regPoly[q]||regPoly[q.replace(/ (region|county)$/,"")]||(q==="grey"&&regPoly["grey county"]);
   if(rp&&!names[q]){glowShape([rp.getLatLngs()]);map.flyToBounds(rp.getBounds(),{padding:[30,30],duration:.6});return}
@@ -519,7 +521,7 @@ function find(){const q=$("find").value.trim().toLowerCase();if(!q)return;if(q==
   if(!hit){const k=Object.keys(names).find(k=>k.startsWith(q))||Object.keys(names).find(k=>k.includes(q));hit=k&&names[k]}
   if(!hit){const rk=Object.keys(regPoly).find(k=>k.startsWith(q));if(rk){glowShape([regPoly[rk].getLatLngs()]);map.flyToBounds(regPoly[rk].getBounds(),{padding:[30,30],duration:.6});return}}
   if(!hit&&q.length>=3){const pk=Object.keys(places).find(k=>k.startsWith(q))||Object.keys(places).find(k=>k.includes(q));if(pk){goPlace(places[pk]);return}}
-  if(!hit){note('Nothing found for "'+$("find").value+'". Try a district code like C01, a neighbourhood, a condo, a school or a park.');return}
+  if(!hit){note(T.notFound($("find").value));return}
   if(hit[1])setComm(true);pick(hit[0],hit[1],true);if(small.matches)$("layers").open=false}
 $("find").addEventListener("change",find);$("find").addEventListener("keydown",e=>{if(e.key==="Enter")find()});
 setComm(true);syncView();

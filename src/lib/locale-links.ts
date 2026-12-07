@@ -5,7 +5,7 @@ export type Locale = 'en' | 'zh' | 'fr';
 
 const PREFIX: Record<Locale, string> = { en: '', zh: '/chinese', fr: '/french' };
 // English-only pages (no Chinese or French version yet): the switcher sends those visitors to the locale homepage.
-const EN_ONLY = new Set(['/condo', '/condo-map']);
+const EN_ONLY = new Set<string>([]);
 export const HREFLANG: Record<Locale, string> = { en: 'en-CA', zh: 'zh-CN', fr: 'fr-CA' };
 export const LANG_ATTR: Record<Locale, string> = { en: 'en', zh: 'zh-CN', fr: 'fr' };
 

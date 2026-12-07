@@ -1,0 +1,76 @@
+---
+// The interactive map as its own small document, in English, Chinese or French.
+// /condo (and /chinese/condo, /french/condo) show it in a frame; opened directly (full screen) it gets a
+// slim title bar with a way back to the site. Not indexed: search engines get the condo pages instead.
+import mapCss from './neighborhood-map.css?url';
+interface Props { lang?: 'en' | 'zh' | 'fr' }
+const { lang = 'en' } = Astro.props;
+const S = {
+  en: { html: 'en-CA', title: 'Toronto Neighbourhood Map | Peter Law', top: 'Toronto Neighbourhood Map', back: '/condo', backTxt: 'Back', backLong: ' to RealtorPeterLaw.com',
+        min: 'CLICK HERE to minimize', exp: 'CLICK HERE to expand', dist: 'Districts', pre: 'Pre-Con', condos: 'Condos', lofts: 'Lofts', street: 'Street<br>Background',
+        day: 'Daycare', k8pub: 'K-8<br>(Public School)', hspub: '9-12<br>(Public School)', k8pri: 'K-8<br>(Private School)', hspri: '9-12<br>(Private School)',
+        zoom: 'ZOOM out', findL: 'Find a district, community, condo, school or park', findPh: 'Yorkville, UofT, Toy Factory...',
+        mapAria: 'Map of Toronto real estate districts', panelAria: 'District details', pmin: 'Minimize the district details', pminT: 'Minimize', close: 'Close', pbar: 'Show the district details again' },
+  zh: { html: 'zh-CN', title: '多伦多社区地图 | Peter Law', top: '多伦多社区地图', back: '/chinese/condo', backTxt: '返回', backLong: ' RealtorPeterLaw.com',
+        min: '点击这里收起', exp: '点击这里展开', dist: '区域', pre: '楼花', condos: '公寓', lofts: 'Loft', street: '街道<br>底图',
+        day: '托儿所', k8pub: 'K-8<br>（公立学校）', hspub: '9-12<br>（公立学校）', k8pri: 'K-8<br>（私立学校）', hspri: '9-12<br>（私立学校）',
+        zoom: '缩小查看全市', findL: '搜索区域、社区、公寓、学校或公园', findPh: '约克维尔、多伦多大学、Toy Factory…',
+        mapAria: '多伦多房地产区域地图', panelAria: '区域详情', pmin: '收起区域详情', pminT: '收起', close: '关闭', pbar: '重新显示区域详情' },
+  fr: { html: 'fr-CA', title: 'Carte des quartiers de Toronto | Peter Law', top: 'Carte des quartiers de Toronto', back: '/french/condo', backTxt: 'Retour', backLong: ' à RealtorPeterLaw.com',
+        min: 'CLIQUEZ ICI pour réduire', exp: 'CLIQUEZ ICI pour agrandir', dist: 'Secteurs', pre: 'Prévente', condos: 'Condos', lofts: 'Lofts', street: 'Fond de<br>carte',
+        day: 'Garderies', k8pub: 'M-8<br>(École publique)', hspub: '9-12<br>(École publique)', k8pri: 'M-8<br>(École privée)', hspri: '9-12<br>(École privée)',
+        zoom: 'Vue d’ensemble', findL: 'Trouver un secteur, un quartier, un condo, une école ou un parc', findPh: 'Yorkville, U de T, Toy Factory…',
+        mapAria: 'Carte des secteurs immobiliers de Toronto', panelAria: 'Détails du secteur', pmin: 'Réduire les détails du secteur', pminT: 'Réduire', close: 'Fermer', pbar: 'Afficher de nouveau les détails du secteur' },
+}[lang];
+---
+<!DOCTYPE html>
+<html lang={S.html}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{S.title}</title>
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#16202b">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://tile.openstreetmap.org">
+<script is:inline>if (window.top === window) document.documentElement.className += ' standalone';</script>
+<link rel="stylesheet" href={mapCss}>
+</head>
+<body>
+<div class="top"><b>{S.top}</b><a href={S.back}><span aria-hidden="true">&larr; </span>{S.backTxt}<span class="top-long">{S.backLong}</span></a></div>
+<div class="stage">
+  <div id="map" role="region" aria-label={S.mapAria}></div>
+  <details class="layers" id="layers" open>
+    <summary><span class="lt-open">{S.min}</span><span class="lt-closed">{S.exp}</span></summary>
+    <div class="lbody">
+      <div class="lcols">
+        <div class="lcol">
+          <label><input type="checkbox" id="l-dist" checked><span>{S.dist}</span></label>
+          <label><input type="checkbox" id="l-pre"><span><i class="sw sw-pre" aria-hidden="true"></i>{S.pre}</span></label>
+          <label><input type="checkbox" id="l-condo" checked><span><i class="sw sw-condo" aria-hidden="true"></i>{S.condos}</span></label>
+          <label><input type="checkbox" id="l-loft" checked><span><i class="sw sw-loft" aria-hidden="true"></i>{S.lofts}</span></label>
+          <label><input type="checkbox" id="l-base" checked><span set:html={S.street}></span></label>
+        </div>
+        <div class="lcol">
+          <label><input type="checkbox" id="l-day"><span><i class="sw-day" aria-hidden="true"></i>{S.day}</span></label>
+          <label><input type="checkbox" id="l-s1" data-f="1"><span><i class="sw-cap sw-pub" aria-hidden="true"></i><Fragment set:html={S.k8pub} /></span></label>
+          <label><input type="checkbox" id="l-s2" data-f="2"><span><i class="sw-cap sw-pub" aria-hidden="true"></i><Fragment set:html={S.hspub} /></span></label>
+          <label><input type="checkbox" id="l-s4" data-f="4"><span><i class="sw-cap sw-pri" aria-hidden="true"></i><Fragment set:html={S.k8pri} /></span></label>
+          <label><input type="checkbox" id="l-s8" data-f="8"><span><i class="sw-cap sw-pri" aria-hidden="true"></i><Fragment set:html={S.hspri} /></span></label>
+        </div>
+      </div>
+      <div class="views"><button type="button" id="v-all">{S.zoom}</button></div>
+      <div class="views jump" id="jump"></div>
+      <div class="find"><label for="find" class="find-label">{S.findL}</label>
+        <input id="find" list="names" placeholder={S.findPh} autocomplete="off"><datalist id="names"></datalist></div>
+    </div>
+  </details>
+  <div class="note" id="note" role="status"></div>
+  <aside class="panel" id="panel" aria-live="polite" aria-label={S.panelAria}><button type="button" class="pmin" id="pmin" aria-label={S.pmin} title={S.pminT}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" class="x" id="close" aria-label={S.close}>&times;</button><button type="button" class="pbar" id="pbar" aria-label={S.pbar}></button><div class="scroll" id="pbody"></div><div class="cta" id="cta"></div></aside>
+</div>
+<script>
+  import './neighborhood-map.js';
+</script>
+</body>
+</html>

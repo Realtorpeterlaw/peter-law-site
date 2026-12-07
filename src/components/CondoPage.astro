@@ -1,0 +1,298 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopBar from './TopBar.astro';
+import Header from './Header.astro';
+import Footer from './Footer.astro';
+import CTASection from './CTASection.astro';
+import ChineseTopBar from './ChineseTopBar.astro';
+import ChineseHeader from './ChineseHeader.astro';
+import ChineseFooter from './ChineseFooter.astro';
+import ChineseCTASection from './ChineseCTASection.astro';
+import FrenchTopBar from './FrenchTopBar.astro';
+import FrenchHeader from './FrenchHeader.astro';
+import FrenchFooter from './FrenchFooter.astro';
+import FrenchCTASection from './FrenchCTASection.astro';
+import { DISTRICTS, SCHOOLS } from '../map/neighborhood-data.js';
+import CondoInterestForm from './CondoInterestForm.astro';
+
+// The condo page (map, questionnaire, Popular Condos) in English, Chinese or French.
+// /condo, /chinese/condo and /french/condo all use this one file, so the three stay aligned.
+interface Props { lang?: 'en' | 'zh' | 'fr' }
+const { lang = 'en' } = Astro.props;
+const P = { en: '', zh: '/chinese', fr: '/french' }[lang];
+
+// Figures for the page description come from the map's own data, so they always match the map.
+type District = { condos: string[] };
+const districts = Object.values(DISTRICTS as Record<string, District>);
+const totalBuildings = districts.reduce((n, d) => n + d.condos.reduce((m, c) => m + c.split(';').length, 0), 0);
+const totalSchools = Object.values(SCHOOLS as Record<string, unknown[]>).reduce((n, l) => n + l.length, 0);
+
+const TEXT = {
+  en: {
+    eyebrow: 'Neighborhood · Toronto districts', h1: "Toronto's Condo Map", legendAria: 'Map legend',
+    lgCondo: 'Condo', lgLoft: 'Loft', lgPre: 'Pre-Con', lgSubway: 'Subway Station', lgGrocery: 'Grocery Store', lgUni: 'University / College', lgDay: 'Daycare',
+    mapH: 'Interactive map', expand: 'CLICK HERE to expand Map', iframeT: 'Interactive map of Toronto real estate districts',
+    popular: 'Popular Condos', popularLead: 'Shortlist of Condominium Buildings to RENT from', nBuildings: (n: number) => `${n} buildings`,
+    uoftT: 'UofT', uoftN: 'University of Toronto', tmuT: 'TMU', tmuN: 'Toronto Metropolitan University', loftsT: 'Top 10 Lofts', luxT: 'Top Luxury Condo',
+    kwH: 'Keywords',
+    keywords: [
+      'Toronto condo map', 'Toronto neighbourhood map', 'Toronto real estate districts', 'Popular Toronto condos',
+      'Toronto condos for rent', 'Condos for rent near UofT', 'Condos for rent near TMU', 'Student condo rentals Toronto',
+      'Top 10 Toronto lofts', 'Toronto lofts for rent', 'Toronto luxury condos', 'Yorkville luxury condos',
+      'Downtown Toronto condo buildings',
+    ],
+    title: 'Toronto Neighborhood Map: Districts, Condos & Schools | Peter Law',
+    description: (b: number, s: number) => `Interactive map of Toronto's real estate districts, W01 to E11: neighbourhoods, ${b} condominium buildings, ${s} schools, subway stations, groceries and local highlights for each district.`,
+    ldName: 'Toronto Neighborhood Map',
+    ctaH: 'Looking at a particular neighbourhood?', ctaL: 'Tell me which districts you are weighing and I will walk you through the buildings, prices and trade-offs in each. Fifteen-minute call, no pitch.',
+  },
+  zh: {
+    eyebrow: '社区 · 多伦多区域', h1: '多伦多公寓地图', legendAria: '地图图例',
+    lgCondo: '公寓', lgLoft: 'Loft', lgPre: '楼花', lgSubway: '地铁站', lgGrocery: '超市', lgUni: '大学 / 学院', lgDay: '托儿所',
+    mapH: '互动地图', expand: '点击这里全屏查看地图', iframeT: '多伦多房地产区域互动地图',
+    popular: '热门公寓', popularLead: '适合租住的公寓楼精选', nBuildings: (n: number) => `${n} 栋`,
+    uoftT: '多伦多大学', uoftN: 'UofT', tmuT: '都会大学', tmuN: 'TMU', loftsT: '十大 Loft', luxT: '顶级豪华公寓',
+    kwH: '关键词',
+    keywords: [
+      '多伦多公寓地图', '多伦多社区地图', '多伦多房地产区域', '多伦多热门公寓', '多伦多公寓出租', '多伦多大学附近公寓出租',
+      '都会大学附近公寓出租', '多伦多学生公寓', '多伦多十大 Loft', '多伦多 Loft 出租', '多伦多豪华公寓', '约克维尔豪华公寓', '多伦多市中心公寓楼',
+    ],
+    title: '多伦多公寓地图：区域、公寓与学校 | Peter Law',
+    description: (b: number, s: number) => `多伦多房地产区域互动地图（W01 至 E11）：各区的社区、${b} 栋公寓楼、${s} 所学校、地铁站、超市和当地亮点。`,
+    ldName: '多伦多公寓地图',
+    ctaH: '在考虑某个社区吗？', ctaL: '告诉我您正在比较哪些区域，我会逐一为您介绍各区的楼盘、价格和利弊。15 分钟通话，不推销。',
+  },
+  fr: {
+    eyebrow: 'Quartiers · Secteurs de Toronto', h1: 'Carte des condos de Toronto', legendAria: 'Légende de la carte',
+    lgCondo: 'Condo', lgLoft: 'Loft', lgPre: 'Prévente', lgSubway: 'Station de métro', lgGrocery: 'Épicerie', lgUni: 'Université / Collège', lgDay: 'Garderie',
+    mapH: 'Carte interactive', expand: 'CLIQUEZ ICI pour agrandir la carte', iframeT: 'Carte interactive des secteurs immobiliers de Toronto',
+    popular: 'Condos populaires', popularLead: 'Sélection d’immeubles en copropriété où LOUER', nBuildings: (n: number) => `${n} immeubles`,
+    uoftT: 'U de T', uoftN: 'Université de Toronto', tmuT: 'TMU', tmuN: 'Université métropolitaine de Toronto', loftsT: 'Top 10 des lofts', luxT: 'Condos de luxe',
+    kwH: 'Mots-clés',
+    keywords: [
+      'Carte des condos de Toronto', 'Carte des quartiers de Toronto', 'Secteurs immobiliers de Toronto', 'Condos populaires à Toronto',
+      'Condos à louer à Toronto', 'Condos à louer près de l’U de T', 'Condos à louer près de TMU', 'Logement étudiant à Toronto',
+      'Top 10 des lofts à Toronto', 'Lofts à louer à Toronto', 'Condos de luxe à Toronto', 'Condos de luxe à Yorkville', 'Immeubles en copropriété du centre-ville de Toronto',
+    ],
+    title: 'Carte des condos de Toronto : secteurs, condos et écoles | Peter Law',
+    description: (b: number, s: number) => `Carte interactive des secteurs immobiliers de Toronto, de W01 à E11 : quartiers, ${b} immeubles en copropriété, ${s} écoles, stations de métro, épiceries et incontournables de chaque secteur.`,
+    ldName: 'Carte des condos de Toronto',
+    ctaH: 'Un quartier vous intéresse ?', ctaL: 'Dites-moi quels secteurs vous comparez et je vous présenterai les immeubles, les prix et les compromis de chacun. Appel de quinze minutes, sans argumentaire de vente.',
+  },
+};
+const L = TEXT[lang];
+
+// "Popular Condos" lists under the map. There are two kinds:
+//   - a campus list (UofT, TMU): only street addresses are typed here; each building's name is looked up in the map's own
+//     data, and the rows are sorted by street number, smallest first;
+//   - a ranked list (Top 10 Lofts, Top Luxury Condo): building name and address as given, kept in the order given (1 to 10).
+// In both kinds every address must be a building on the map: the build stops with a clear message if one is not, so a
+// typo cannot reach the site.
+const nameAtAddress = new Map<string, string>();
+for (const d of districts) for (const pin of d.condos) for (const c of pin.split(';')) {
+  const [name, address] = c.split('|');
+  if (address) nameAtAddress.set(address.trim().toLowerCase(), name.trim());
+}
+type RentPick = string | { name: string; show: string; addresses: string[] };
+type RentGroup = { id: string; title: string; note?: string; ranked?: boolean; picks: RentPick[] };
+const at = (name: string, address: string): RentPick => ({ name, show: address, addresses: [address] });
+const rentGroups: RentGroup[] = [
+  { id: 'uoft', title: L.uoftT, note: L.uoftN, picks: [
+    '1080 Bay St', '65 St Mary St', '203 College St', '1 Bloor St E', '8 Cumberland St',
+    { name: 'College Park, South & North Towers', show: '761 & 763 Bay St', addresses: ['761 Bay St', '763 Bay St'] },
+    '3 Gloucester St', '57 St Joseph St', '15 Grenville St', '825 Church St',
+  ] },
+  { id: 'tmu', title: L.tmuT, note: L.tmuN, picks: [
+    '365 Church St', '89 McGill St', '85 Wood St', '308 Jarvis St', '386 Yonge St', '77 Mutual St', '252 Church St',
+  ] },
+  { id: 'lofts', title: L.loftsT, ranked: true, picks: [
+    at('Candy Factory Lofts', '993 Queen St W'),
+    at('Toy Factory Lofts', '43 Hanna Ave'),
+    at('The Merchandise Lofts', '155 Dalhousie St'),
+    at('Tip Top Lofts', '637 Lake Shore Blvd W'),
+    at('Wrigley Lofts', '245 Carlaw Ave'),
+    at('Broadview Lofts', '68 Broadview Ave'),
+    at('Chocolate Company Lofts', '955 Queen St W'),
+    at('Imperial Lofts', '90 Sherbourne St'),
+    at('Feather Factory Lofts', '2154 Dundas St W'),
+    { name: 'Robert Watson Lofts', show: '363 & 369 Sorauren Ave', addresses: ['363 & 369 Sorauren Ave'] },
+  ] },
+  { id: 'luxury', title: L.luxT, ranked: true, picks: [
+    { name: 'Four Seasons Private Residences', show: '50 Yorkville Ave / 55 Scollard St', addresses: ['50 Yorkville Ave', '55 Scollard St'] },
+    at('The Residences at the Ritz-Carlton', '183 Wellington St W'),
+    at('The St. Regis Residences', '311 Bay St'),
+    at('Shangri-La Toronto', '180 University Ave'),
+    at('The Hazelton', '118 Yorkville Ave'),
+    at('One St. Thomas Residences', '1 St Thomas St'),
+    at('155 Cumberland', '155 Cumberland St'),
+    at('Museum House', '206 Bloor St W'),
+    at('36 Hazelton', '36 Hazelton Ave'),
+    at('133 Hazelton Residences', '133 Hazelton Ave'),
+  ] },
+];
+const rentLists = rentGroups.map((g) => {
+  const items = g.picks.map((p) => {
+    for (const a of typeof p === 'string' ? [p] : p.addresses) {
+      if (!nameAtAddress.has(a.toLowerCase())) throw new Error(`Neighborhood page, Popular Condos lists: "${a}" is not a building on the map`);
+    }
+    return typeof p === 'string' ? { address: p, name: nameAtAddress.get(p.toLowerCase()) as string } : { address: p.show, name: p.name };
+  });
+  if (!g.ranked) items.sort((a, b) => parseInt(a.address, 10) - parseInt(b.address, 10) || a.address.localeCompare(b.address));
+  return { ...g, items };
+});
+
+// Keywords shown at the foot of the section, in the same "Keywords" block the blog posts end with.
+const keywords = L.keywords;
+
+const title = L.title;
+const description = L.description(totalBuildings, totalSchools);
+const pageUrl = 'https://www.realtorpeterlaw.com' + P + '/condo';
+const hreflangAlternates = [
+  { hreflang: 'en-CA', href: 'https://www.realtorpeterlaw.com/condo' },
+  { hreflang: 'zh-CN', href: 'https://www.realtorpeterlaw.com/chinese/condo' },
+  { hreflang: 'fr-CA', href: 'https://www.realtorpeterlaw.com/french/condo' },
+  { hreflang: 'x-default', href: 'https://www.realtorpeterlaw.com/condo' },
+];
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebPage',
+  name: L.ldName,
+  description,
+  url: pageUrl,
+  inLanguage: { en: 'en-CA', zh: 'zh-CN', fr: 'fr-CA' }[lang],
+  author: { '@type': 'Person', name: 'Peter Law', url: 'https://www.realtorpeterlaw.com' + P + '/about' },
+};
+---
+<BaseLayout title={title} description={description} bodyClass={(lang === 'fr' ? 'fr ' : '') + 'guide-page nb-page'} zh={lang === 'zh'} lang={lang === 'fr' ? 'fr' : undefined} hreflangAlternates={hreflangAlternates}>
+  {lang === 'zh' ? <ChineseTopBar /> : lang === 'fr' ? <FrenchTopBar /> : <TopBar />}
+  {lang === 'zh' ? <ChineseHeader active="neighborhood" /> : lang === 'fr' ? <FrenchHeader active="neighborhood" /> : <Header active="neighborhood" />}
+
+  <section class="page-hero nb-hero">
+    <div class="wrap">
+      <div class="eyebrow">{L.eyebrow}</div>
+      <h1>{L.h1}</h1>
+      <ul class="nb-legend" aria-label={L.legendAria}>
+        <li><svg class="nb-legend-pin" width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 0.8C4.1 0.8 1 3.9 1 7.8c0 5.2 7 13.4 7 13.4s7-8.2 7-13.4C15 3.9 11.9 0.8 8 0.8z" fill="#e0245e" stroke="#9f1239" stroke-width="1"/><circle cx="8" cy="7.8" r="2.6" fill="#fff"/></svg>{L.lgCondo}</li>
+        <li><svg class="nb-legend-pin" width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 0.8C4.1 0.8 1 3.9 1 7.8c0 5.2 7 13.4 7 13.4s7-8.2 7-13.4C15 3.9 11.9 0.8 8 0.8z" fill="#7b3fbf" stroke="#55288a" stroke-width="1"/><circle cx="8" cy="7.8" r="2.6" fill="#fff"/></svg>{L.lgLoft}</li>
+        <li><svg class="nb-legend-pin" width="16" height="22" viewBox="0 0 16 22" aria-hidden="true"><path d="M8 0.8C4.1 0.8 1 3.9 1 7.8c0 5.2 7 13.4 7 13.4s7-8.2 7-13.4C15 3.9 11.9 0.8 8 0.8z" fill="#aab1ba" stroke="#6b737d" stroke-width="1"/><circle cx="8" cy="7.8" r="2.6" fill="#fff"/></svg>{L.lgPre}</li>
+        <li><span class="nb-legend-dots" aria-hidden="true"><i style="background:#f2b600"></i><i style="background:#1a9a50"></i><i style="background:#a3238e"></i></span>{L.lgSubway}</li>
+        <li><svg class="nb-legend-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12.5" r="11.5" fill="#fff" stroke="#c3cad3"/><path d="M2.2 3.4h3.1l2.3 10.2h10.3l2-7.4H6.2" fill="#fff" stroke="#16202b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 9.3h10.2M12.9 6.4v7M9.3 6.4l.9 7M16.6 6.4l-.6 7" stroke="#16202b" stroke-width="1.1" fill="none"/><circle cx="9.3" cy="18.6" r="1.9" fill="#16202b"/><circle cx="16.6" cy="18.6" r="1.9" fill="#16202b"/></svg>{L.lgGrocery}</li>
+        <li><svg class="nb-legend-icon" width="24" height="24" viewBox="0 0 24 24" fill="#fff" stroke="#16202b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="11.4" stroke="#c3cad3" stroke-width="1"/><path d="M12 4.2 2.2 9l9.8 4.8L21.8 9z"/><path d="M6.2 11.2v4.6c0 1.6 2.6 2.9 5.8 2.9s5.8-1.3 5.8-2.9v-4.6" fill="none"/><path d="M3.4 9.9v4.9"/><rect x="2.5" y="14.8" width="1.8" height="2.6" rx=".6"/></svg>{L.lgUni}</li>
+        <li><svg class="nb-legend-icon" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11.4" fill="#fff" stroke="#c3cad3"/><circle cx="12" cy="7.1" r="2.9" fill="none" stroke="#16202b" stroke-width="1.8"/><path d="M5.4 12.3c0-1.4 3-2.4 6.6-2.4s6.6 1 6.6 2.4-3 2.4-6.6 2.4-6.6-1-6.6-2.4z" fill="#16202b"/><path d="M10.2 14.4h3.6v2.5a1.8 1.8 0 0 1-3.6 0z" fill="#fff" stroke="#16202b" stroke-width="1.4"/></svg>{L.lgDay}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="nb-map-section" aria-labelledby="nb-map-h">
+    <div class="wrap">
+      <h2 id="nb-map-h" class="visually-hidden">{L.mapH}</h2>
+      <a class="btn-primary nb-fullscreen" href={P + '/condo-map'}>
+        <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M1.5 5.5v-4h4M10.5 1.5h4v4M14.5 10.5v4h-4M5.5 14.5h-4v-4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        {L.expand}
+      </a>
+      <div class="nb-frame">
+        <iframe id="nb-map" src={P + '/condo-map'} title={L.iframeT} loading="eager"></iframe>
+      </div>
+      <CondoInterestForm lang={lang} />
+    </div>
+  </section>
+
+  <section class="nb-rent" aria-labelledby="nb-rent-h">
+    <div class="wrap">
+      <h2 id="nb-rent-h">{L.popular}<span class="nb-rent-emoji" aria-hidden="true">👇🏻</span></h2>
+      <p class="nb-rent-lead">{L.popularLead}</p>
+      <div class="nb-rent-grid">
+        {rentLists.map((g) => (
+          <details class="b60-section-toggle nb-rent-toggle" id={`rent-${g.id}`}>
+            <summary class="b60-section-toggle-summary">
+              <span class="nb-rent-title">{g.title}<small>{g.note ? `${g.note} · ` : ''}{L.nBuildings(g.items.length)}</small></span>
+            </summary>
+            <div class="b60-section-body">
+              {g.ranked ? (
+                <ol class="nb-rent-list nb-rent-ranked">
+                  {g.items.map((it, i) => (<li><b aria-hidden="true">{i + 1}</b><strong>{it.address}</strong><span>{it.name}</span></li>))}
+                </ol>
+              ) : (
+                <ul class="nb-rent-list">
+                  {g.items.map((it) => (<li><strong>{it.address}</strong><span>{it.name}</span></li>))}
+                </ul>
+              )}
+            </div>
+          </details>
+        ))}
+      </div>
+      <div class="seo-tags" role="group" aria-label={L.kwH}>
+        <h2 class="seo-tags-h">{L.kwH}</h2>
+        <ul>
+          {keywords.map((k) => (<li>{k}</li>))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  {lang === 'zh' ? <ChineseCTASection heading={L.ctaH} lead={L.ctaL} /> : lang === 'fr' ? <FrenchCTASection heading={L.ctaH} lead={L.ctaL} /> : <CTASection heading={L.ctaH} lead={L.ctaL} />}
+  {lang === 'zh' ? <ChineseFooter /> : lang === 'fr' ? <FrenchFooter /> : <Footer />}
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+</BaseLayout>
+
+<style>
+  .nb-hero { padding-bottom: 28px; }
+  .nb-legend { list-style: none; margin: 4px 0 0; display: inline-grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 10px 28px; font-size: 17px; color: var(--ink-soft); padding: 12px 20px; border: 3px solid #1f3a2d; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px #b8975a; }
+  .nb-legend-icon { flex: none; }
+  .nb-legend li:nth-child(-n+3) { grid-column: 1; }
+  .nb-legend li:nth-child(n+4) { grid-column: 2; }
+  .nb-legend li:nth-child(1), .nb-legend li:nth-child(4) { grid-row: 1; }
+  .nb-legend li:nth-child(2), .nb-legend li:nth-child(5) { grid-row: 2; }
+  .nb-legend li:nth-child(3), .nb-legend li:nth-child(6) { grid-row: 3; }
+  .nb-legend li:nth-child(7) { grid-row: 4; }
+  .nb-legend li { display: inline-flex; align-items: center; gap: 10px; }
+  .nb-legend-pin { flex: none; }
+  .nb-legend-dots { display: inline-flex; gap: 4px; }
+  .nb-legend-dots i { display: block; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
+  .nb-map-section { padding: 0 0 8px; }
+  .nb-frame { position: relative; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #cfe3ee; box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.35); }
+  .nb-frame iframe { display: block; width: 100%; height: min(78vh, 820px); min-height: 520px; border: 0; }
+  .nb-fullscreen { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; font-weight: 700; background: #1f3a2d; color: #f4ecd8; border: 1.5px solid #b8975a; border-radius: 14px; letter-spacing: 0.02em; box-shadow: 0 6px 16px -10px rgba(31, 58, 45, 0.7); transition: background 0.15s, border-color 0.15s; }
+  .nb-fullscreen:hover { background: #16291f; border-color: #cdb07a; color: #fbf5e6; }
+  .nb-fullscreen:focus-visible { outline: 3px solid #b8975a; outline-offset: 3px; }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Popular Condos: two drop-downs under the map (the site's own drop-down style, .b60-section-toggle) */
+  .nb-rent { padding: 44px 0 72px; }
+  #nb-rent-h { font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; font-weight: 400; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; letter-spacing: -0.01em; margin-bottom: 8px; }
+  .nb-rent-emoji { margin-left: 0.18em; font-family: 'Segoe UI Emoji', 'Apple Color Emoji', 'Noto Color Emoji', sans-serif; font-style: normal; }
+  .nb-rent-lead { color: var(--ink-soft); font-size: 17px; margin-bottom: 22px; max-width: 640px; }
+  .nb-rent-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: start; }
+  .nb-rent-toggle { margin: 0; scroll-margin-top: 120px; }
+  .nb-rent-title { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .nb-rent-title small { font-family: 'Inter', 'Inter Fallback', -apple-system, BlinkMacSystemFont, sans-serif; font-size: 14px; line-height: 1.4; color: var(--ink-mute); letter-spacing: 0; }
+  .nb-rent-list { list-style: none; }
+  .nb-rent-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 18px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+  .nb-rent-list li:first-child { padding-top: 0; }
+  .nb-rent-list li:last-child { border-bottom: 0; padding-bottom: 0; }
+  .nb-rent-list strong { flex: none; font-weight: 600; color: var(--ink); white-space: nowrap; }
+  .nb-rent-list span { min-width: 0; color: var(--ink-mute); font-size: 15px; text-align: right; }
+  /* ranked lists: place number, building name, then the address */
+  .nb-rent-ranked li { display: grid; grid-template-columns: 1.5em minmax(0, 1fr) minmax(0, auto); gap: 0 10px; }
+  .nb-rent-ranked b { color: var(--ink-mute); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .nb-rent-ranked strong { white-space: normal; }
+  .nb-rent-ranked span { max-width: 26ch; }
+
+  @media (max-width: 720px) {
+    .nb-legend { gap: 10px 18px; font-size: 15px; padding: 10px 14px; }
+    .nb-frame { border-radius: 8px; }
+    .nb-frame iframe { height: 72vh; min-height: 440px; }
+    .nb-rent { padding: 32px 0 52px; }
+    .nb-rent-lead { font-size: 16px; }
+  }
+  /* the drop-downs sit two across on wide screens, one per row on tablets and phones */
+  @media (max-width: 900px) {
+    .nb-rent-grid { grid-template-columns: 1fr; gap: 12px; }
+  }
+  /* phones: in a ranked list the address goes on its own line under the building name */
+  @media (max-width: 560px) {
+    .nb-rent-ranked li { grid-template-columns: 1.5em minmax(0, 1fr); gap: 2px 10px; }
+    .nb-rent-ranked span { grid-column: 2; max-width: none; text-align: left; }
+  }
+</style>

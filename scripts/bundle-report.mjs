@@ -9,7 +9,7 @@ const IMG_LIMIT_KB = 500;
 const JS_LIMIT_KB = 100;
 const CSS_LIMIT_KB = 150;
 // The neighbourhood map ships Leaflet plus its district data in one cached file (about 95 KB over the wire).
-const JS_EXCEPTIONS = [[/^_astro\/condo-map\.astro_astro_type_script/, 600]];
+const JS_EXCEPTIONS = [[/^_astro\/(condo-map|MapDoc)\.astro_astro_type_script/, 600]];
 
 const files = [];
 async function walk(dir) {

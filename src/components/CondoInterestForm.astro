@@ -1,59 +1,85 @@
 ---
 // "Interested in a condo?" questionnaire under the condo map on /condo.
 // Building suggestions come from /condo-buildings.json (the map's own data), loaded the first time the field is used.
+// Shown in English, Chinese or French; what is sent to Formspree keeps the same field names and values in all three.
+interface Props { lang?: 'en' | 'zh' | 'fr' }
+const { lang = 'en' } = Astro.props;
+const T = {
+  en: { eyebrow: 'Condo Questionnaire', h: 'Interested in a condo?', sub: "Tell me the building and I'll send you what's available there.",
+        first: 'First name*', firstPh: 'e.g. Jacky', last: 'Last name*', lastPh: 'e.g. Chan', cell: 'Cell number*', cellPh: 'e.g. 647 888 8472', cellT: '10 digits, e.g. 647 888 8472', email: 'Email*',
+        type: 'Transaction type*', select: 'Select…', sale: 'Sale', rent: 'Rent', move: 'Move-in date*',
+        bld: 'Condo building*', bldHint: '(type a name or address, then pick from the list)', bldPh: 'e.g. Sugar Wharf Condos or 55 Cooper St',
+        missing: 'My condo does not appear in the list', other: 'Condo name and/or address*', otherPh: 'e.g. The Example Condos, 123 Example St',
+        btn: 'SEND ME listings!', pick: 'Please pick your building from the list, or tick "My condo does not appear in the list".',
+        subject: 'New Condo Map Questionnaire', next: 'https://www.realtorpeterlaw.com/contact/thanks' },
+  zh: { eyebrow: '公寓问卷', h: '对某栋公寓感兴趣？', sub: '告诉我是哪栋楼，我会把那里目前的房源发给您。',
+        first: '名字*', firstPh: '例如 Jacky', last: '姓氏*', lastPh: '例如 Chan', cell: '手机号码*', cellPh: '例如 647 888 8472', cellT: '10 位数字，例如 647 888 8472', email: '电邮*',
+        type: '交易类型*', select: '请选择…', sale: '购买', rent: '租赁', move: '入住日期*',
+        bld: '公寓楼*', bldHint: '（输入楼名或地址，再从列表中选择）', bldPh: '例如 Sugar Wharf Condos 或 55 Cooper St',
+        missing: '列表中找不到我的公寓', other: '公寓名称和/或地址*', otherPh: '例如 The Example Condos, 123 Example St',
+        btn: '把房源发给我！', pick: '请从列表中选择您的公寓楼，或勾选"列表中找不到我的公寓"。',
+        subject: '新公寓地图问卷 (中文版)', next: 'https://www.realtorpeterlaw.com/chinese/contact/thanks' },
+  fr: { eyebrow: 'Questionnaire condo', h: 'Un condo vous intéresse ?', sub: 'Indiquez-moi l’immeuble et je vous enverrai ce qui y est offert.',
+        first: 'Prénom*', firstPh: 'p. ex. Jacky', last: 'Nom*', lastPh: 'p. ex. Chan', cell: 'Cellulaire*', cellPh: 'p. ex. 647 888 8472', cellT: '10 chiffres, p. ex. 647 888 8472', email: 'Courriel*',
+        type: 'Type de transaction*', select: 'Choisir…', sale: 'Achat', rent: 'Location', move: 'Date d’emménagement*',
+        bld: 'Immeuble*', bldHint: '(tapez un nom ou une adresse, puis choisissez dans la liste)', bldPh: 'p. ex. Sugar Wharf Condos ou 55 Cooper St',
+        missing: 'Mon condo ne figure pas dans la liste', other: 'Nom et/ou adresse du condo*', otherPh: 'p. ex. The Example Condos, 123 Example St',
+        btn: 'ENVOYEZ-MOI les inscriptions !', pick: 'Veuillez choisir votre immeuble dans la liste, ou cocher « Mon condo ne figure pas dans la liste ».',
+        subject: 'New Condo Map Questionnaire (French)', next: 'https://www.realtorpeterlaw.com/french/contact/thanks' },
+}[lang];
 ---
-<form id="condo-interest" class="quiz-form ci-form" method="POST" action="https://formspree.io/f/xnjrzgda" style="scroll-margin-top:100px">
-  <div class="quiz-eyebrow">Condo Questionnaire</div>
-  <h2 class="quiz-heading">Interested in a condo?</h2>
-  <p class="quiz-sub">Tell me the building and I'll send you what's available there.</p>
+<form id="condo-interest" class="quiz-form ci-form" method="POST" action="https://formspree.io/f/xnjrzgda" style="scroll-margin-top:100px" data-pick={T.pick}>
+  <div class="quiz-eyebrow">{T.eyebrow}</div>
+  <h2 class="quiz-heading">{T.h}</h2>
+  <p class="quiz-sub">{T.sub}</p>
   <div class="quiz-fields">
     <div class="quiz-field">
-      <label for="ci-first">First name*</label>
-      <input id="ci-first" name="first_name" type="text" required autocomplete="given-name" placeholder="e.g. Jacky">
+      <label for="ci-first">{T.first}</label>
+      <input id="ci-first" name="first_name" type="text" required autocomplete="given-name" placeholder={T.firstPh}>
     </div>
     <div class="quiz-field">
-      <label for="ci-last">Last name*</label>
-      <input id="ci-last" name="last_name" type="text" required autocomplete="family-name" placeholder="e.g. Chan">
+      <label for="ci-last">{T.last}</label>
+      <input id="ci-last" name="last_name" type="text" required autocomplete="family-name" placeholder={T.lastPh}>
     </div>
     <div class="quiz-field">
-      <label for="ci-phone">Cell number*</label>
-      <input id="ci-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder="e.g. 647 888 8472" pattern="[0-9+\(\)\-\s.]{10,20}" title="10 digits, e.g. 647 888 8472">
+      <label for="ci-phone">{T.cell}</label>
+      <input id="ci-phone" name="phone" type="tel" required autocomplete="tel" inputmode="tel" placeholder={T.cellPh} pattern="[0-9+\(\)\-\s.]{10,20}" title={T.cellT}>
     </div>
     <div class="quiz-field">
-      <label for="ci-email">Email*</label>
+      <label for="ci-email">{T.email}</label>
       <input id="ci-email" name="email" type="email" required autocomplete="email" placeholder="your@email.com">
     </div>
     <div class="quiz-field">
-      <label for="ci-type">Transaction type*</label>
+      <label for="ci-type">{T.type}</label>
       <select id="ci-type" name="transaction_type" required>
-        <option value="">Select…</option>
-        <option>Sale</option>
-        <option>Rent</option>
+        <option value="">{T.select}</option>
+        <option value="Sale">{T.sale}</option>
+        <option value="Rent">{T.rent}</option>
       </select>
     </div>
     <div class="quiz-field">
-      <label for="ci-movein">Move-in date*</label>
+      <label for="ci-movein">{T.move}</label>
       <input id="ci-movein" name="move_in_date" type="date" required>
     </div>
     <div class="quiz-field quiz-field-full">
-      <label for="ci-building">Condo building* <span class="quiz-hint">(type a name or address, then pick from the list)</span></label>
-      <input id="ci-building" name="condo_building" type="text" required autocomplete="off" list="ci-buildings" placeholder="e.g. Sugar Wharf Condos or 55 Cooper St">
+      <label for="ci-building">{T.bld} <span class="quiz-hint">{T.bldHint}</span></label>
+      <input id="ci-building" name="condo_building" type="text" required autocomplete="off" list="ci-buildings" placeholder={T.bldPh}>
       <datalist id="ci-buildings"></datalist>
-      <label class="quiz-check ci-missing-check"><input id="ci-missing" type="checkbox" name="condo_not_listed" value="Yes"> My condo does not appear in the list</label>
+      <label class="quiz-check ci-missing-check"><input id="ci-missing" type="checkbox" name="condo_not_listed" value="Yes"> {T.missing}</label>
     </div>
     <div class="quiz-field quiz-field-full" id="ci-other-wrap" hidden>
-      <label for="ci-other">Condo name and/or address*</label>
-      <input id="ci-other" name="condo_building_not_listed" type="text" autocomplete="off" placeholder="e.g. The Example Condos, 123 Example St" disabled>
+      <label for="ci-other">{T.other}</label>
+      <input id="ci-other" name="condo_building_not_listed" type="text" autocomplete="off" placeholder={T.otherPh} disabled>
     </div>
   </div>
   <div class="hp-field" aria-hidden="true">
     <label for="ci-gotcha">Don't fill this</label>
     <input id="ci-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
   </div>
-  <input type="hidden" name="_subject" value="New Condo Map Questionnaire">
-  <input type="hidden" name="_next" value="https://www.realtorpeterlaw.com/contact/thanks">
+  <input type="hidden" name="_subject" value={T.subject}>
+  <input type="hidden" name="_next" value={T.next}>
   <button type="submit" class="btn-primary quiz-cta">
-    SEND ME listings!
+    {T.btn}
     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
   </button>
 </form>
@@ -85,7 +111,7 @@
     b.addEventListener('input', function () { b.setCustomValidity(''); });
     form.addEventListener('submit', function (e) {
       if (!miss.checked && known && b.value && !known.has(b.value.trim())) {
-        b.setCustomValidity('Please pick your building from the list, or tick "My condo does not appear in the list".');
+        b.setCustomValidity(form.dataset.pick);
         b.reportValidity(); e.preventDefault();
       }
     });

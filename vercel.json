@@ -466,26 +466,6 @@
       "permanent": true
     },
     {
-      "source": "/chinese/condo",
-      "destination": "/chinese/buy-condo-calculator",
-      "permanent": false
-    },
-    {
-      "source": "/chinese/condo-map",
-      "destination": "/condo-map",
-      "permanent": false
-    },
-    {
-      "source": "/french/condo",
-      "destination": "/french/buy-condo-calculator",
-      "permanent": false
-    },
-    {
-      "source": "/french/condo-map",
-      "destination": "/condo-map",
-      "permanent": false
-    },
-    {
       "source": "/upload-documents",
       "destination": "/contact",
       "permanent": true
