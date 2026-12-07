@@ -92,7 +92,7 @@ export const dealsRaw: DealRaw[] = [
     rent: '$1,750',
     note_en: "Another one… Fastest search ever. Secured a unit less than 72 hours! Thank you for the REFERRAL, Nav!",
     note_zh: '又一单……史上最快找房 · 72 小时内锁定房源 · 感谢您的推荐，Nav!',
-    note_fr: "Encore une… La recherche la plus rapide à ce jour. Unité sécurisée en moins de 72 heures ! Merci pour la RÉFÉRENCE, Nav !",
+    note_fr: "Encore une… La recherche la plus rapide à ce jour. Unité sécurisée en moins de 72 heures! Merci pour la RÉFÉRENCE, Nav!",
   },
   {
     date: '2026-09-05',
