@@ -3,7 +3,7 @@
    Built from the "Beta2" map of 24 Nov 2026. */
 import L from "leaflet";
 import {DISTRICTS,AGENT,DIST,COMM,DLABEL,STATIONS,PINS,REGIONS,STREETS,NEARBY,UNIS,GROCERY,SCHOOLS,MALLS} from "./neighborhood-data.js";
-import {T,ALIAS,ALIAS_OPTS} from "./map-i18n.js";
+import {T,ALIAS,ALIAS_OPTS,dName,spotLine} from "./map-i18n.js";
 
 const TYPE=T.types;
 const COL={W:["#e2a33a","#b97d16"],C:["#4b7fe3","#2a56b0"],E:["#31a59c","#167a72"]};
@@ -147,7 +147,7 @@ function mkTip(it){if(!it){if(mkTipIt){mkTipIt=null;map.closeTooltip(mkTT)}retur
 /* layers */
 let sel=null,selComm=null,showComm=true;const walk=false;
 const distLayer=L.geoJSON(DIST,{pane:"pDist",style:f=>dStyle(f.properties.d),onEachFeature:(f,l)=>{
-  const id=f.properties.d;l.bindTooltip(id+" · "+DISTRICTS[id].name,{sticky:true,className:"tt",direction:"top"});
+  const id=f.properties.d;l.bindTooltip(id+" · "+dName(id,DISTRICTS[id].name),{sticky:true,className:"tt",direction:"top"});
   l.on({mouseover:()=>{if(id!==sel)l.setStyle({fillOpacity:hasBase?.34:.8})},mouseout:()=>distLayer.resetStyle(l),click:()=>{if(sel===id)unpick();else{pick(id,null);l.bringToFront()}}});}}).addTo(map);
 function dStyle(id){const c=COL[id[0]],on=id===sel;return{color:on?"#16202b":c[1],weight:on?6:1.8,fillColor:on?c[1]:c[0],fillOpacity:walk?0:(hasBase?(on?.42:.16):(on?.95:.62)),interactive:!showComm}}
 COMM.features.forEach(f=>{const c=L.geoJSON(f).getBounds().getCenter();f.properties.c=[c.lat,c.lng];f.properties.near=nearest([c.lat,c.lng])});
@@ -359,12 +359,12 @@ function pick(id,comm,fly){plStatic().catch(()=>{});
   {const ll=comm?glowLayersOf(commLayer,p=>p.d===id&&p.n===comm):glowLayersOf(distLayer,p=>p.d===id);if(ll.length)glowShape(ll)}
   const d=DISTRICTS[id],spots=d.spots.map(s=>s.split("|")),condos=d.condos.map(s=>s.split(";").map(x=>x.split("|"))),nb=condos.reduce((a,c)=>a+c.length,0);
   const comms=COMM.features.filter(f=>f.properties.d===id).map(f=>f.properties);
-  let h='<div class="head"><div class="badge" style="background:'+COL[id[0]][1]+'">'+id+'</div><div><h2>'+esc(d.name)+'</h2></div></div>';
+  let h='<div class="head"><div class="badge" style="background:'+COL[id[0]][1]+'">'+id+'</div><div><h2>'+esc(dName(id,d.name))+'</h2></div></div>';
   if(comm){const p=comms.find(c=>c.n===comm);if(p)h+='<div class="comm"><b>'+esc(comm)+'</b>'+esc(T.nearestSubway(p.near.s[0],fmt(p.near.d)))+'</div>'}
   const sch=SCHOOLS[id]||[],BOARD=T.boards;
   h+='<details class="sec sch"><summary><h3>'+T.schools+' <span>'+sch.length+' · <em>'+T.show+'</em></span></h3><p class="sum">'+(["P","C","F"].map(b=>[sch.filter(s=>s[1]===b).length,BOARD[b]]).filter(x=>x[0]).map(x=>x[0]+' '+x[1]).join(' · ')||T.noneListed)+'</p></summary>'+["P","C","F"].map(b=>{const l=sch.filter(s=>s[1]===b);if(!l.length)return"";
     return '<div class="sg b-'+b+'"><b><i></i>'+BOARD[b]+' · '+l.length+'</b><div class="chips">'+l.map(s=>'<span>'+esc(s[0])+(s[2]?' <u>'+T.secondary+'</u>':'')+'</span>').join("")+'</div></div>'}).join("")+'</details>';
-  h+='<details class="sec sch"><summary><h3>'+T.highlights+' <span>'+spots.length+' · <em>'+T.show+'</em></span></h3><p class="sum">'+esc(T.andMore(spots.slice(0,2).map(s=>s[0]).join(T.sep||', '),spots.length-2))+'</p></summary>'+spots.map((s,i)=>'<div class="spot t-'+s[1]+'"><div class="rank">'+(i+1)+'</div><div><b>'+esc(s[0])+'</b><small><span class="tag">'+TYPE[s[1]]+'</span>'+esc(s[2])+'</small></div></div>').join("")+'</details>';
+  h+='<details class="sec sch"><summary><h3>'+T.highlights+' <span>'+spots.length+' · <em>'+T.show+'</em></span></h3><p class="sum">'+esc(T.andMore(spots.slice(0,2).map(s=>s[0]).join(T.sep||', '),spots.length-2))+'</p></summary>'+spots.map((s,i)=>'<div class="spot t-'+s[1]+'"><div class="rank">'+(i+1)+'</div><div><b>'+esc(s[0])+'</b><small><span class="tag">'+TYPE[s[1]]+'</span>'+esc(spotLine(s[0],s[2]))+'</small></div></div>').join("")+'</details>';
   h+='<details class="sec sch" id="nearby"'+(nbOpen?" open":"")+'><summary><h3>'+T.nearbyH+' <span id="nbcount"><em>'+T.show+'</em></span></h3><p class="sum" id="nbsum">'+T.nearbySum+'</p></summary><div id="nbbody"><p class="none">'+T.nearbyEmpty+'</p></div></details>';
   h+='<div class="sec"><h3>'+T.condosH+' <span>'+(nb?T.buildings(nb):'')+'</span></h3>'+(condos.length?'<label class="sort">'+T.sortBy+' <select id="csort"><option value="az">'+T.az+'</option><option value="za">'+T.za+'</option><option value="walk">'+T.walkSort+'</option></select></label>'+(condos.length>12?'<input id="cfind" class="cfind" placeholder="'+T.filterPh+'" autocomplete="off" aria-label="'+T.filterAria+'">':'')+'<div id="clist"></div>':'<p class="none">'+T.housesOnly(id)+'</p>')+'</div>';
   h+='<div class="beta"><p>'+T.feedback('<a href="mailto:'+esc(AGENT.email)+'?subject='+encodeURIComponent(T.feedbackSubj(id))+'">'+esc(AGENT.email)+'</a>',esc(AGENT.phone))+'</p>'
@@ -375,7 +375,7 @@ function pick(id,comm,fly){plStatic().catch(()=>{});
   hot(null);cfilter="";if($("cfind"))$("cfind").oninput=e=>{cfilter=e.target.value;hot(null);fillCondos(id)};if($("csort")){$("csort").value=csort;$("csort").onchange=e=>{csort=e.target.value;hot(null);fillCondos(id)};fillCondos(id)}
   $("cta").innerHTML='<b>'+T.moreInfo+'</b><div>'+esc(T.agentLine)+'</div><p><a href="tel:+1'+AGENT.phone.replace(/\D/g,"")+'">'+esc(AGENT.phone)+'</a> \u00b7 <a href="mailto:'+esc(AGENT.email)+'?subject='+encodeURIComponent(T.askSubj(id+(comm?" – "+comm:"")))+'">'+esc(AGENT.email)+'</a></p><div>'+esc(T.agentExtra)+'</div>';
   $("panel").classList.remove("mini");$("panel").classList.add("open");
-  $("pbar").innerHTML='<span class="pb-badge" style="background:'+COL[id[0]][1]+'">'+id+'</span><span class="pb-txt"><b>'+esc(comm||d.name)+'</b><small>'+(nb?T.buildings(nb)+" \u00b7 ":"")+T.showDetails+'</small></span><svg class="pb-up" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $("pbar").innerHTML='<span class="pb-badge" style="background:'+COL[id[0]][1]+'">'+id+'</span><span class="pb-txt"><b>'+esc(comm||dName(id,d.name))+'</b><small>'+(nb?T.buildings(nb)+" \u00b7 ":"")+T.showDetails+'</small></span><svg class="pb-up" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   if(fly){let b=null;(comm?commLayer:distLayer).eachLayer(l=>{const p=l.feature.properties;if(p.d===id&&(!comm||p.n===comm))b=b?b.extend(l.getBounds()):L.latLngBounds(l.getBounds().getSouthWest(),l.getBounds().getNorthEast())});
     if(b)map.flyToBounds(b,{paddingTopLeft:small.matches?[20,20]:[400,30],paddingBottomRight:small.matches?[20,innerHeight*.5]:[30,30],maxZoom:14.5,duration:.6})}
 }
