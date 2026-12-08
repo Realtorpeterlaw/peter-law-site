@@ -311,8 +311,7 @@ body.mobile-menu-open .mobile-menu-toggle span, html[data-theme="dark"] body.mob
 .hero-photo { box-shadow: none !important; border-color: var(--rule) !important; }
 
 /* Blog list: category dots and the featured card */
-.blog-card-dot-sale, .blog-filter-chip-sale .blog-filter-dot { background: var(--indigo) !important; }
-.blog-card-dot-rent, .blog-filter-chip-rent .blog-filter-dot { background: var(--peri) !important; }
+/* Sales/Rent dots keep their original green/red (page CSS) so they are easy to tell apart */
 .blog-card-dot { box-shadow: none !important; border-color: var(--rule) !important; }
 .blog-card-glow { border-color: var(--peri) !important; box-shadow: none !important; animation: none !important; }
 
