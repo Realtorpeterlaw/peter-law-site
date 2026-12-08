@@ -434,10 +434,13 @@ header .logo:hover .logo-home-hint { color: var(--ink); }
    Outer frames match each other (3px periwinkle); the questionnaire's
    inner field lines are stronger than before but lighter than the frame (2px). */
 .hero-video, html[data-theme="dark"] .hero-video { border: 3px solid var(--peri) !important; }
-.rental-quiz, html[data-theme="dark"] .rental-quiz { border: 3px solid var(--peri) !important; }
+.rental-quiz, html[data-theme="dark"] .rental-quiz, .ci-form, html[data-theme="dark"] .ci-form { border: 3px solid var(--peri) !important; }
 /* "html .rental-quiz .quiz-field" outranks the older dark-mode quiz rules in global.css */
-html .rental-quiz .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
-html .rental-quiz .quiz-field select, html .rental-quiz .quiz-field textarea, html .rental-quiz .quiz-checkboxes { border-width: 2px !important; border-color: var(--dim) !important; }
-html .rental-quiz .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus,
-html .rental-quiz .quiz-field select:focus, html .rental-quiz .quiz-field textarea:focus { border-color: var(--indigo) !important; }
-html .rental-quiz .quiz-field .is-invalid, html .rental-quiz .quiz-field input:user-invalid, html .rental-quiz .quiz-field select:user-invalid, html .rental-quiz .quiz-field textarea:user-invalid { border-color: var(--negative) !important; }
+html .rental-quiz .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), html .ci-form .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+html .rental-quiz .quiz-field select, html .rental-quiz .quiz-field textarea, html .rental-quiz .quiz-checkboxes, html .ci-form .quiz-field select, html .ci-form .quiz-field textarea { border-width: 2px !important; border-color: var(--dim) !important; }
+html .rental-quiz .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus, html .ci-form .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus,
+html .rental-quiz .quiz-field select:focus, html .rental-quiz .quiz-field textarea:focus, html .ci-form .quiz-field select:focus, html .ci-form .quiz-field textarea:focus { border-color: var(--indigo) !important; }
+html .rental-quiz .quiz-field .is-invalid, html .rental-quiz .quiz-field input:user-invalid, html .rental-quiz .quiz-field select:user-invalid, html .rental-quiz .quiz-field textarea:user-invalid, html .ci-form .quiz-field .is-invalid, html .ci-form .quiz-field input:user-invalid, html .ci-form .quiz-field select:user-invalid, html .ci-form .quiz-field textarea:user-invalid { border-color: var(--negative) !important; }
+/* Text and date boxes: the error border must outrank the 2px field rule above */
+html .rental-quiz .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]).is-invalid, html .rental-quiz .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):user-invalid,
+html .ci-form .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]).is-invalid, html .ci-form .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):user-invalid { border-color: var(--negative) !important; }
