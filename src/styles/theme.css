@@ -11,7 +11,7 @@
 /* 1. Light palette: the bare :root block */
 :root {
   --paper:    #F4F4F2;   /* page background, grey-leaning (not cream, not white) */
-  --surface:  #EBEBE8;   /* raised or alternating sections, cards, callouts */
+  --surface:  #E7E7E3;   /* raised or alternating sections, cards, callouts */
   --ink:      #242845;   /* headings, UI text, primary button background */
   --ink-body: #343854;   /* running body text */
   --dim:      #5E6070;   /* secondary text, captions, labels */
@@ -298,3 +298,109 @@ body.mobile-menu-open .mobile-menu-toggle span, html[data-theme="dark"] body.mob
 .fh-cost-bar { background: var(--peri); }
 .fh-cost-bar-hot { background: var(--negative); }
 .fh-program-tag, .fh-formula-result .fh-formula-value { color: var(--indigo); }
+
+
+/* ============================================================
+   Page-specific colours (phase 2). Page styles are scoped by Astro,
+   which makes them more specific than this file, so these use
+   !important to make the tokens win.
+   ============================================================ */
+/* Home: photo/video frame, no amber glow */
+.hero-photo { box-shadow: none !important; border-color: var(--rule) !important; }
+
+/* Blog list: category dots and the featured card */
+.blog-card-dot-sale, .blog-filter-chip-sale .blog-filter-dot { background: var(--indigo) !important; }
+.blog-card-dot-rent, .blog-filter-chip-rent .blog-filter-dot { background: var(--peri) !important; }
+.blog-card-dot { box-shadow: none !important; border-color: var(--rule) !important; }
+.blog-card-glow { border-color: var(--peri) !important; box-shadow: none !important; animation: none !important; }
+
+/* Condo page: map key and the expand-map button */
+.nb-legend { border: 1px solid var(--rule) !important; box-shadow: none !important; background: var(--surface) !important; border-radius: 2px !important; }
+.nb-legend-dots i { box-shadow: none !important; border-color: var(--paper) !important; }
+.nb-fullscreen, .nb-fullscreen:hover { background: var(--btn-bg) !important; color: var(--btn-fg) !important; border: 1px solid var(--btn-bg) !important; border-radius: 2px !important; box-shadow: none !important; }
+.nb-fullscreen:hover { background: var(--indigo) !important; border-color: var(--indigo) !important; }
+.nb-fullscreen:focus-visible { outline: 2px solid var(--peri) !important; outline-offset: 3px; }
+.nb-frame { background: var(--surface) !important; box-shadow: none !important; border-radius: 2px !important; border-color: var(--rule) !important; }
+
+/* Property-tax post: flat bars */
+.bar-chart, .qf-card, .means-collapse { background: var(--paper) !important; border-color: var(--rule) !important; }
+.bar-track { background: var(--surface) !important; }
+.bar-fill { background-image: none !important; }
+.bar-fill-red { background: var(--negative) !important; }
+.bar-fill-green { background: var(--indigo) !important; }
+.bar-fill-blue { background: var(--indigo) !important; }
+.bar-fill-tan { background: var(--peri) !important; }
+.qf-label { color: var(--dim) !important; }
+.qf-val { color: var(--ink) !important; }
+.prose-body hr, .rm-section-divider { border-color: var(--rule) !important; }
+
+/* Buyer guide: PITI chart */
+.piti-seg-interest { stroke: var(--indigo) !important; color: var(--indigo) !important; }
+.piti-seg-principal { stroke: var(--ink) !important; color: var(--ink) !important; }
+.piti-seg-taxes { stroke: var(--peri) !important; color: var(--peri) !important; }
+.piti-seg-insurance { stroke: var(--dim) !important; color: var(--dim) !important; }
+
+/* Interest-deductibility examples: works / does not work / messy */
+.id-ex-yes { border-left-color: var(--positive) !important; }
+.id-ex-yes .id-example-tag, .id-do li::before { color: var(--positive) !important; }
+.id-ex-no { border-left-color: var(--negative) !important; }
+.id-ex-no .id-example-tag, .id-dont li::before { color: var(--negative) !important; }
+.id-ex-messy { border-left-color: var(--dim) !important; }
+.id-ex-messy .id-example-tag { color: var(--dim) !important; }
+
+/* First-time buyer guides: program cards */
+.fh-program-card { border-left-color: var(--indigo) !important; }
+.fh-program-tag[style*="b8002e"], html[data-theme="dark"] .fh-program-tag[style*="b8002e"] { color: var(--negative) !important; }
+
+/* Time-of-use post: price tiers */
+.tou-tier, .tou-strip-seg, .tou-tier-mid, .tou-strip-mid { background: var(--surface) !important; color: var(--ink) !important; }
+.tou-tier-on, .tou-strip-on { background: var(--ink) !important; color: var(--btn-fg) !important; }
+.tou-tier-on .tou-tier-sub, .tou-tier-on .tou-cents, .tou-tier-on .tou-tier-label { color: var(--btn-fg) !important; opacity: .8; }
+.tou-tier-label, .tou-tier-sub { color: var(--dim); }
+
+/* Formula boxes (HELOC, FHSA…): dark result band */
+.heloc-formula-result { background: var(--band-bg) !important; color: var(--band-fg) !important; }
+.heloc-formula-result .heloc-formula-label, .heloc-formula-result .heloc-formula-sub { color: var(--band-dim) !important; }
+
+/* Mortgage, refinance and rent-vs-buy calculators: payment band */
+.mc-row.mc-payment { background: var(--band-bg) !important; color: var(--band-fg) !important; }
+.mc-row.mc-payment label, .mc-row.mc-payment .freq, .mc-stress-cell.base .rate, .mc-stress-cell.base .delta { color: var(--band-dim) !important; }
+.mc-collapsible { background: var(--paper) !important; border-color: var(--rule) !important; }
+.mc-explainer-cta { border-color: var(--rule) !important; }
+.mc-explainer-cta a { color: var(--indigo) !important; }
+
+/* Rent-vs-buy: verdict and chart key */
+.rvb-verdict, .rvb-verdict-buy, .rvb-verdict-rent { background: var(--surface) !important; color: var(--ink) !important; border-color: var(--rule) !important; }
+.rvb-verdict-buy { border-left: 3px solid var(--indigo) !important; }
+.rvb-verdict-rent { border-left: 3px solid var(--peri) !important; }
+.rvb-chart-swatch { border-radius: 2px !important; }
+.rvb-chart-swatch-buy { background: var(--indigo) !important; }
+.rvb-chart-swatch-rent { background: var(--peri) !important; }
+.rvb-chart-swatch-equity { background: var(--peri) !important; opacity: .35; }
+
+/* Rental and buy calculators: verdicts and affordability meter */
+.rc-verdict, .rc-verdict-green, .rc-verdict-yellow, .rc-verdict-red,
+.ac-verdict-yellow { background: var(--surface) !important; border-color: var(--rule) !important; color: var(--ink) !important; }
+.rc-verdict-green { border-left: 3px solid var(--positive) !important; }
+.rc-verdict-red { border-left: 3px solid var(--negative) !important; }
+.rc-verdict-yellow, .ac-verdict-yellow { border-left: 3px solid var(--peri) !important; }
+.rc-verdict-green .rc-verdict-icon { color: var(--positive) !important; }
+.rc-verdict-red .rc-verdict-icon { color: var(--negative) !important; }
+.rc-verdict-yellow .rc-verdict-icon, .rc-verdict .rc-verdict-icon { color: var(--peri) !important; }
+.ac-verdict-yellow .ac-verdict-dot { background: var(--peri) !important; }
+.rc-meter-fill.tier-yellow { background: var(--peri) !important; }
+.rc-meter-tiers .tier-tight, .tier-tight { color: var(--peri) !important; }
+.rc-meter-tick { background: var(--dim) !important; }
+.rc-hint-note { border-left-color: var(--peri) !important; }
+
+/* Rent-control calculator */
+.rcc, .rcc-out-card, .rcc-input-prefix { background: var(--paper) !important; background-image: none !important; border-color: var(--rule) !important; }
+.rcc-out-primary, html[data-theme="dark"] .rcc-out-primary { background: var(--surface) !important; background-image: none !important; }
+.rcc-fine { border-color: var(--rule) !important; }
+
+/* Rental tour videos: frames stay black (video), text and play button from tokens */
+.tour-play-hint { color: var(--band-dim) !important; }
+.tour-play-icon { background: var(--btn-fg) !important; color: var(--btn-bg) !important; box-shadow: none !important; }
+
+/* Theme switch icon colour */
+.theme-toggle { color: var(--band-fg) !important; }
