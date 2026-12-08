@@ -47,7 +47,7 @@ const hreflangAlternates = [
         <div class="agent-byline">
           <div class="agent-name">Peter Law</div>
           <div class="agent-title">经纪</div>
-          <div class="agent-brokerage">HomeLife Golconda Realty Inc., Brokerage.</div>
+          <div class="agent-brokerage"><span class="nw">HomeLife Golconda Realty Inc.,</span> <span class="nw">Brokerage.</span></div>
           <div class="agent-phones">
             <div><span class="lbl">直线：</span> <a href="tel:+16478888472">(647) 888 - 8472</a></div>
             <div><span class="lbl">办公室：</span> <a href="tel:+19058888819">(905) 888 - 8819</a></div>
@@ -104,9 +104,10 @@ const hreflangAlternates = [
     margin-top: 4px;
     letter-spacing: 0.01em;
   }
+  .agent-brokerage .nw { white-space: nowrap; }
   .agent-brokerage {
     font-family: 'Fraunces', Georgia, serif;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
     color: var(--ink);
     margin-top: 12px;
