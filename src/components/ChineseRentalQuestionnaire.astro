@@ -3,7 +3,7 @@
 interface Props { id?: string; subject?: string; }
 const { id = 'rental-questionnaire', subject = '新租房问卷 (中文版)' } = Astro.props;
 ---
-<form id={id} class="quiz-form" method="POST" action="https://formspree.io/f/xnjrzgda" style="scroll-margin-top:100px">
+<form id={id} class="quiz-form rental-quiz" method="POST" action="https://formspree.io/f/xnjrzgda" style="scroll-margin-top:100px">
           <div class="quiz-eyebrow">租房问卷</div>
           <h2 class="quiz-heading">您在找什么样的房子？</h2>
           <p class="quiz-sub">（最短租期 1 年）</p>

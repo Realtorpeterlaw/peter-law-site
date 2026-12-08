@@ -429,3 +429,15 @@ header .logo:hover .logo-home-hint { color: var(--ink); }
   header .logo-home-hint { padding-left: 44px; font-size: 9px; }
 }
 @media (max-width: 340px) { header .logo svg { width: 104px; } }
+
+/* Homepage: "7-Step Guide Rental" video and Rental Questionnaire.
+   Outer frames match each other (3px periwinkle); the questionnaire's
+   inner field lines are stronger than before but lighter than the frame (2px). */
+.hero-video, html[data-theme="dark"] .hero-video { border: 3px solid var(--peri) !important; }
+.rental-quiz, html[data-theme="dark"] .rental-quiz { border: 3px solid var(--peri) !important; }
+/* "html .rental-quiz .quiz-field" outranks the older dark-mode quiz rules in global.css */
+html .rental-quiz .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+html .rental-quiz .quiz-field select, html .rental-quiz .quiz-field textarea, html .rental-quiz .quiz-checkboxes { border-width: 2px !important; border-color: var(--dim) !important; }
+html .rental-quiz .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):focus,
+html .rental-quiz .quiz-field select:focus, html .rental-quiz .quiz-field textarea:focus { border-color: var(--indigo) !important; }
+html .rental-quiz .quiz-field .is-invalid, html .rental-quiz .quiz-field input:user-invalid, html .rental-quiz .quiz-field select:user-invalid, html .rental-quiz .quiz-field textarea:user-invalid { border-color: var(--negative) !important; }
