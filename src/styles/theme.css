@@ -1,0 +1,300 @@
+/* ============================================================
+   COLOUR SYSTEM (December 2026)
+   Brand: periwinkle #7B82C4 from the printed business card.
+   Every colour on the site should come from these tokens.
+   The older token names (--bg, --bg-warm, --ink-soft, --ink-mute,
+   --accent…) are kept as aliases so existing rules pick up the
+   new palette without being rewritten.
+   Loaded after global.css, so these declarations win.
+   ============================================================ */
+
+/* 1. Light palette: the bare :root block */
+:root {
+  --paper:    #F4F4F2;   /* page background, grey-leaning (not cream, not white) */
+  --surface:  #EBEBE8;   /* raised or alternating sections, cards, callouts */
+  --ink:      #242845;   /* headings, UI text, primary button background */
+  --ink-body: #343854;   /* running body text */
+  --dim:      #5E6070;   /* secondary text, captions, labels */
+  --indigo:   #4E56A0;   /* links, numbers, figures */
+  --peri:     #7B82C4;   /* brand detail only: rules, markers, active state */
+  --rule:     #D9D9D5;   /* hairlines and borders */
+  --positive: #2A7152;   /* semantic only */
+  --negative: #A33B4A;   /* semantic only */
+  --btn-bg:   #242845;
+  --btn-fg:   #F4F4F2;
+  --field-bg: var(--paper);
+
+  /* aliases for the existing names */
+  --bg: var(--paper);
+  --bg-warm: var(--surface);
+  --ink-soft: var(--ink-body);
+  --ink-mute: var(--dim);
+  --accent: var(--indigo);
+  --accent-deep: var(--ink);
+  --accent-soft: var(--peri);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-body);
+  --text-mute: var(--dim);
+  --border: var(--rule);
+  --shadow-1: none;
+  --shadow-2: none;
+  --shadow-lift: none;
+  color-scheme: light;
+}
+
+/* 2. Dark palette when the device prefers dark and the visitor has not chosen light */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper:    #14161F;
+    --surface:  #1C1F2B;
+    --ink:      #E8E9EE;
+    --ink-body: #D3D5DE;
+    --dim:      #9093A3;
+    --indigo:   #9BA2E0;
+    --peri:     #7B82C4;
+    --rule:     #2A2E3D;
+    --positive: #5FBF93;
+    --negative: #E88A96;
+    --btn-bg:   #E8E9EE;
+    --btn-fg:   #14161F;
+    --field-bg: var(--surface);
+    color-scheme: dark;
+  }
+}
+
+/* 3. Dark palette when the visitor chose dark (the sun/moon switch) */
+:root[data-theme="dark"],
+html[data-theme="dark"] {
+  --paper:    #14161F;
+  --surface:  #1C1F2B;
+  --ink:      #E8E9EE;
+  --ink-body: #D3D5DE;
+  --dim:      #9093A3;
+  --indigo:   #9BA2E0;
+  --peri:     #7B82C4;
+  --rule:     #2A2E3D;
+  --positive: #5FBF93;
+  --negative: #E88A96;
+  --btn-bg:   #E8E9EE;
+  --btn-fg:   #14161F;
+  --field-bg: var(--surface);
+  /* the old dark block set these directly; point them back at the tokens */
+  --bg: var(--paper);
+  --bg-warm: var(--surface);
+  --ink-soft: var(--ink-body);
+  --ink-mute: var(--dim);
+  --accent: var(--indigo);
+  --accent-deep: var(--ink);
+  --accent-soft: var(--peri);
+  --text-primary: var(--ink);
+  --text-secondary: var(--ink-body);
+  --text-mute: var(--dim);
+  --border: var(--rule);
+  color-scheme: dark;
+}
+
+/* ---------- Page ---------- */
+html, body { background: var(--paper); }
+body { color: var(--ink-body); }
+h1, h2, h3, h4, h5, h6 { color: var(--ink); }
+
+/* No drop shadows and no gradients on shared components */
+.btn-primary, .btn-warm, .btn-secondary, .btn-tertiary, .nb-fullscreen,
+.quiz-form, .bq-form, .callout, .card, .b60-section-toggle, details.b60-section-toggle,
+.cp, .tour-card, .tour-play-btn, .sale-card, .deal-card, .boc-widget, .proof-bar,
+.oesp-table, table, .ci-form, .id-example, .id-col, .id-split-col, .id-checklist, .sc-table-wrap {
+  box-shadow: none !important;
+  background-image: none !important;
+}
+
+/* ---------- Buttons ---------- */
+.btn-primary {
+  background: var(--btn-bg); color: var(--btn-fg);
+  border: 1px solid var(--btn-bg); border-radius: 2px;
+  padding: .75rem 1.4rem; font-weight: 600;
+}
+.btn-primary:hover { background: var(--indigo); border-color: var(--indigo); color: var(--btn-fg); }
+
+/* Secondary: the former gold "warm" buttons and the map's expand button use this look */
+.btn-secondary, .btn-warm {
+  background: transparent; color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 2px;
+  padding: .75rem 1.4rem; font-weight: 600;
+}
+.btn-secondary:hover, .btn-warm:hover { background: transparent; border-color: var(--indigo); color: var(--ink); }
+.btn-warm svg, .btn-secondary svg { color: currentColor; }
+
+.btn-tertiary {
+  background: none; border: 0; padding: 0; color: var(--indigo);
+  text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; font-weight: 600;
+}
+
+.btn-primary:disabled, .btn-secondary:disabled, .btn-warm:disabled, .btn-tertiary:disabled,
+.btn-primary[aria-disabled="true"], .btn-secondary[aria-disabled="true"], button:disabled {
+  opacity: .5; cursor: not-allowed;
+}
+
+/* Focus: visible on every interactive element */
+a:focus-visible, button:focus-visible, summary:focus-visible, [tabindex]:focus-visible,
+.btn-primary:focus-visible, .btn-secondary:focus-visible, .btn-warm:focus-visible, .btn-tertiary:focus-visible,
+.dropdown-trigger:focus-visible, .skip-link:focus {
+  outline: 2px solid var(--peri); outline-offset: 3px;
+}
+
+/* ---------- Links ---------- */
+.prose-body a:not([class]), .prose a:not([class]), main p a:not([class]), main li:not(.prose-side li) a:not([class]), .legal-note a, .sc-source a {
+  color: var(--indigo); text-decoration: underline; text-underline-offset: 2px;
+}
+.prose-side a:not([class]) { color: var(--ink-body); text-decoration: none; }
+.prose-side a:not([class]):hover { color: var(--ink); }
+nav.primary a, .dropdown-trigger { color: var(--dim); }
+nav.primary a:hover { color: var(--ink); }
+nav.primary a.active, nav.primary .dropdown-trigger.active {
+  color: var(--ink); text-decoration: none;
+  border-bottom: 1.5px solid var(--peri); padding-bottom: 4px;
+}
+
+/* ---------- Forms ---------- */
+form label:not(:has(input, select, textarea)), form legend {
+  color: var(--dim); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+}
+form label:not(:has(input, select, textarea)) .quiz-hint { text-transform: none; letter-spacing: 0; }
+form input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="submit"]):not([type="button"]),
+form select, form textarea {
+  background: var(--field-bg); color: var(--ink);
+  border: 1px solid var(--rule); border-radius: 2px;
+}
+form input:not([type="checkbox"]):not([type="radio"]):focus,
+form select:focus, form textarea:focus {
+  border-color: var(--indigo); outline: 2px solid var(--peri); outline-offset: 2px;
+}
+form input[type="checkbox"], form input[type="radio"] { accent-color: var(--indigo); }
+/* Errors show only after a field has been left (blur), never while typing */
+form .is-invalid, form input:user-invalid, form select:user-invalid, form textarea:user-invalid { border-color: var(--negative) !important; }
+.field-err { color: var(--negative); font-size: 13px; margin: 4px 0 0; }
+
+/* ---------- Tables and figures ---------- */
+table th, .oesp-table th {
+  color: var(--dim); text-transform: uppercase; font-size: .55rem; letter-spacing: .13em;
+  border-bottom: 1px solid var(--ink); background: transparent;
+}
+table thead, .oesp-table thead { background: transparent; }
+table td, .oesp-table td { border-bottom: 1px solid var(--rule); }
+td.num, th.num {
+  font-variant-numeric: tabular-nums; text-align: right; color: var(--indigo); font-weight: 600;
+}
+.oesp-table { background: transparent; border-radius: 2px; }
+
+/* Stat blocks: the Bank of Canada / rent-increase figures on the home pages */
+.boc-cell { border-top: 2px solid var(--peri); padding-top: 6px; }
+.boc-cell-value {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  font-variant-numeric: tabular-nums; color: var(--indigo);
+}
+
+/* ---------- Panels and sections ---------- */
+.quiz-form, .bq-form, .callout, .b60-section-toggle, .cp, .id-example, .id-col, .id-split-col, .id-checklist,
+.tour-card, .sale-card, .deal-card { border-radius: 2px; }
+.quiz-form, .bq-form { background: var(--surface); border: 1px solid var(--rule); }
+.callout { background: var(--surface); }
+
+/* ---------- Motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ============================================================
+   Shared site chrome: replaces the hard-coded colours that used
+   to live in global.css (warm cream, gold, green). Tokens only.
+   ============================================================ */
+/* Dark bands (top bar, closing call-to-action band): an ink band in light mode,
+   a surface band in dark mode, with text derived from the tokens. */
+:root {
+  --band-bg: var(--ink);
+  --band-fg: var(--btn-fg);
+  --band-dim: color-mix(in srgb, var(--band-fg) 72%, var(--band-bg));
+  --band-rule: color-mix(in srgb, var(--band-fg) 18%, var(--band-bg));
+}
+:root[data-theme="dark"], html[data-theme="dark"] {
+  --band-bg: var(--surface);
+  --band-fg: var(--ink);
+  --band-dim: var(--dim);
+  --band-rule: var(--rule);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --band-bg: var(--surface); --band-fg: var(--ink); --band-dim: var(--dim); --band-rule: var(--rule); }
+}
+
+.topbar, html[data-theme="dark"] .topbar { background: var(--band-bg); color: var(--band-dim); border-bottom: 1px solid var(--band-rule); }
+.topbar a, .topbar-left a { color: var(--band-dim); }
+.topbar a:hover, .topbar-left a:hover { color: var(--band-fg); }
+.topbar-left > * + *::before, .lang-sep, .topbar .dot { color: var(--band-rule); }
+
+body > header, html[data-theme="dark"] body > header { background: var(--paper); border-bottom: 1px solid var(--rule); }
+html[data-theme="dark"] .mobile-menu { background: var(--paper); }
+.dropdown-menu, html[data-theme="dark"] .dropdown-menu { background: var(--paper); border: 1px solid var(--rule); border-radius: 2px; box-shadow: none; }
+html[data-theme="dark"] .dropdown-menu a:hover, .dropdown-menu a:hover { background: var(--surface); }
+
+.head-cta, html[data-theme="dark"] .head-cta { background: var(--btn-bg); color: var(--btn-fg); border-radius: 2px; font-weight: 600; }
+.head-cta:hover, html[data-theme="dark"] .head-cta:hover { background: var(--indigo); color: var(--btn-fg); }
+/* "Call me" button on phones: was a green gradient, now the primary button */
+.head-cta-call, .head-cta-call:hover, .head-cta-call:active { background: var(--btn-bg) !important; color: var(--btn-fg) !important; border: 1px solid var(--btn-bg) !important; border-radius: 2px; box-shadow: none !important; text-shadow: none !important; }
+
+.logo, .logo:hover, html[data-theme="dark"] .logo, html[data-theme="dark"] .logo:hover {
+  background: transparent; border: 1px solid var(--rule); border-radius: 2px; box-shadow: none; transform: none;
+}
+.logo:hover { border-color: var(--indigo); }
+
+.hero-photo { background: var(--surface); border: 1px solid var(--rule); border-radius: 2px; }
+.hero-photo-link, .hero-photo-link:hover { box-shadow: none; border-radius: 2px; transform: none; }
+.quiz-form { border: 1px solid var(--rule); border-radius: 2px; box-shadow: none; }
+
+.cta-section, html[data-theme="dark"] .cta-section { background: var(--band-bg); color: var(--band-fg); }
+.cta-section h2 { color: var(--band-fg); }
+.cta-section p, .cta-box p, .cta-box .alt, html[data-theme="dark"] .cta-box .alt, .affiliations-label, .aff-name { color: var(--band-dim); }
+.cta-box, html[data-theme="dark"] .cta-box { background: transparent; border: 1px solid var(--band-rule); border-radius: 2px; box-shadow: none; }
+.cta-box h3 { color: var(--band-fg); }
+.cta-box .btn-primary, html[data-theme="dark"] .cta-box .btn-primary { background: var(--band-fg); color: var(--band-bg); border-color: var(--band-fg); }
+.cta-box .btn-primary:hover, html[data-theme="dark"] .cta-box .btn-primary:hover { background: var(--peri); border-color: var(--peri); color: var(--band-bg); }
+.cta-section .affiliations { border-top-color: var(--band-rule); }
+.affiliations-list a, .affiliations-list a:hover, html[data-theme="dark"] .affiliations-list a, html[data-theme="dark"] .affiliations-list a:hover { background: transparent; border-color: var(--band-rule); color: var(--band-fg); }
+.affiliations-list a:hover { border-color: var(--peri); }
+
+footer, html[data-theme="dark"] footer { background: var(--paper); border-top: 1px solid var(--rule); }
+
+.skip-link { background: var(--btn-bg); color: var(--btn-fg); }
+
+html[data-theme="dark"] .callout, html[data-theme="dark"] .prose-body .callout { background: var(--surface); }
+.prose-body .callout-warning, html[data-theme="dark"] .prose-body .callout-warning { background: var(--surface); border-left-color: var(--negative); }
+
+/* Theme switch: flat track in the brand colours, no glow */
+.theme-toggle, .theme-toggle:hover, html[data-theme="dark"] .theme-toggle, html[data-theme="dark"] .theme-toggle:hover {
+  background: var(--band-rule); border: 1px solid var(--band-dim); box-shadow: none;
+}
+.theme-toggle-thumb { background: var(--band-fg) !important; box-shadow: none !important; }
+.theme-toggle-icon-sun, .theme-toggle-icon-moon, html[data-theme="dark"] .theme-toggle-icon-sun, html[data-theme="dark"] .theme-toggle-icon-moon { color: var(--band-fg); filter: none; text-shadow: none; }
+.theme-toggle:focus-visible { outline: 2px solid var(--peri); outline-offset: 3px; }
+
+/* Tour video button: flat */
+.tour-play-btn, .tour-play-btn:hover { background: var(--btn-bg); color: var(--btn-fg); box-shadow: none; }
+
+/* Mobile menu "close" button had a red glow */
+body.mobile-menu-open .mobile-menu-toggle { background: transparent; border-color: var(--rule); box-shadow: none; }
+body.mobile-menu-open .mobile-menu-toggle span, html[data-theme="dark"] body.mobile-menu-open .mobile-menu-toggle span { background: var(--ink); box-shadow: none; }
+
+/* ---------- State colours (semantic only) ---------- */
+.ac-verdict-green, html[data-theme="dark"] .ac-verdict-green, html[data-theme="dark"] .rc-verdict-green { background: var(--surface); border-color: var(--positive); }
+.ac-verdict-red, html[data-theme="dark"] .ac-verdict-red, html[data-theme="dark"] .rc-verdict-red { background: var(--surface); border-color: var(--negative); }
+.ac-verdict-yellow, html[data-theme="dark"] .ac-verdict-yellow, html[data-theme="dark"] .rc-verdict-yellow { background: var(--surface); border-color: var(--rule); }
+.ac-verdict-green .ac-verdict-dot, html[data-theme="dark"] .ac-verdict-green .ac-verdict-dot { background: var(--positive); }
+.ac-verdict-red .ac-verdict-dot, html[data-theme="dark"] .ac-verdict-red .ac-verdict-dot { background: var(--negative); }
+.rc-meter-fill { background: var(--positive); }
+.rc-meter-fill.tier-red { background: var(--negative); }
+.rc-meter-tiers .tier-safe, html[data-theme="dark"] .tier-safe, html[data-theme="dark"] .rc-verdict-green .rc-verdict-icon { color: var(--positive); }
+.rc-meter-tiers .tier-over, html[data-theme="dark"] .rc-meter-tiers .tier-over, html[data-theme="dark"] .rc-verdict-red .rc-verdict-icon { color: var(--negative); }
+.is-save, html[data-theme="dark"] .is-save, .fh-ba-do li::before { color: var(--positive); }
+.is-cost, html[data-theme="dark"] .is-cost, .fh-ba-dont li::before { color: var(--negative); }
+.fh-dp-bar { background: var(--positive); }
+.fh-cost-bar { background: var(--peri); }
+.fh-cost-bar-hot { background: var(--negative); }
+.fh-program-tag, .fh-formula-result .fh-formula-value { color: var(--indigo); }

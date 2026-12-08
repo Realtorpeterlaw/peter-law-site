@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/theme.css';
 import Analytics from '@vercel/analytics/astro';
 import SpeedInsights from '@vercel/speed-insights/astro';
 import ContactPopup from '../components/ContactPopup.astro';
@@ -105,17 +106,20 @@ const _breadcrumbLd = _crumbs.length > 1 ? {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#f6f4f0" id="theme-color-meta" />
+  <meta name="theme-color" content="#F4F4F2" id="theme-color-meta" />
   <script is:inline>
     /* Restore saved theme choice BEFORE first paint, prevents dark-mode flash.
        If no saved choice, default = light (site's original palette). */
     (function () {
       try {
         var saved = localStorage.getItem('theme');
-        if (saved === 'dark') {
+        var osDark = !saved && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+        if (saved === 'dark' || osDark) {
           document.documentElement.setAttribute('data-theme', 'dark');
           var m = document.getElementById('theme-color-meta');
-          if (m) m.setAttribute('content', '#0f0e0c');
+          if (m) m.setAttribute('content', '#14161F');
+        } else if (saved === 'light') {
+          document.documentElement.setAttribute('data-theme', 'light');
         }
       } catch (_) { /* localStorage blocked, silently keep light */ }
     })();
@@ -427,10 +431,9 @@ const _breadcrumbLd = _crumbs.length > 1 ? {
         else document.addEventListener('DOMContentLoaded', fn);
       }
       function apply(theme) {
-        if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
-        else document.documentElement.removeAttribute('data-theme');
+        document.documentElement.setAttribute('data-theme', theme === 'dark' ? 'dark' : 'light');
         var m = document.getElementById('theme-color-meta');
-        if (m) m.setAttribute('content', theme === 'dark' ? '#0f0e0c' : '#f6f4f0');
+        if (m) m.setAttribute('content', theme === 'dark' ? '#14161F' : '#F4F4F2');
         try { localStorage.setItem('theme', theme); } catch (_) {}
         // Update all aria-labels on the toggle buttons
         var next = theme === 'dark' ? 'light' : 'dark';
@@ -471,5 +474,34 @@ const _breadcrumbLd = _crumbs.length > 1 ? {
     })();
   </script>
   <ContactPopup lang={_crumbLang} />
+  <script is:inline>
+    /* Forms: check a field when the visitor leaves it (blur), not on submit, and show the
+       browser's message under it in the error colour. Numbers in tables: cells that hold only
+       a figure (money, %, years…) get class "num" so they line up on the right in tabular figures. */
+    (function () {
+      function msgFor(f) {
+        var box = f.closest('.quiz-field, .bq-field, .fhe-field, label, div') || f.parentNode;
+        var id = (f.id || f.name || 'f') + '-err', p = document.getElementById(id);
+        if (!p) { p = document.createElement('p'); p.className = 'field-err'; p.id = id; p.setAttribute('aria-live', 'polite'); box.appendChild(p); }
+        return p;
+      }
+      function check(f) {
+        if (!f.willValidate || f.type === 'hidden' || f.closest('.hp-field')) return;
+        if (f.checkValidity()) { f.classList.remove('is-invalid'); f.removeAttribute('aria-invalid'); var p = document.getElementById((f.id || f.name || 'f') + '-err'); if (p) p.textContent = ''; }
+        else { f.classList.add('is-invalid'); f.setAttribute('aria-invalid', 'true'); var q = msgFor(f); q.textContent = f.validationMessage; f.setAttribute('aria-describedby', q.id); }
+      }
+      document.addEventListener('blur', function (e) {
+        var f = e.target; if (!f || !f.form || !/^(INPUT|SELECT|TEXTAREA)$/.test(f.tagName) || f.type === 'checkbox' || f.type === 'radio') return;
+        if (f.value === '' && !f.dataset.touched) { f.dataset.touched = '1'; return; }
+        f.dataset.touched = '1'; check(f);
+      }, true);
+      document.addEventListener('input', function (e) { var f = e.target; if (f && f.classList && f.classList.contains('is-invalid')) check(f); }, true);
+      function nums() {
+        var re = /^[\s$€¥£+\-–—−.,:%0-9\u202f\u00a0×x\/()~≈]*\d[\s$€¥£+\-–—−.,:%0-9\u202f\u00a0×x\/()~≈kKmM]*(?:\s?(?:yrs?|years?|ans|年|months?|mois|个月|min))?$/;
+        document.querySelectorAll('table td, table th[scope="row"]').forEach(function (c) { if (!c.children.length && re.test(c.textContent.trim())) c.classList.add('num'); });
+      }
+      if (document.readyState !== 'loading') nums(); else document.addEventListener('DOMContentLoaded', nums);
+    })();
+  </script>
 </body>
 </html>
