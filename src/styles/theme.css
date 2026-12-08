@@ -267,12 +267,14 @@ footer, html[data-theme="dark"] footer { background: var(--paper); border-top: 1
 html[data-theme="dark"] .callout, html[data-theme="dark"] .prose-body .callout { background: var(--surface); }
 .prose-body .callout-warning, html[data-theme="dark"] .prose-body .callout-warning { background: var(--surface); border-left-color: var(--negative); }
 
-/* Theme switch: flat track in the brand colours, no glow */
+/* Theme switch: yellow-gold track (Peter's choice, Dec 2026), flat, no glow.
+   The gold is a deliberate exception to the palette, used only here. */
+:root { --toggle-bg: #D4A52D; --toggle-border: #B8881A; --toggle-thumb: #FFFDF5; --toggle-icon: #3A2C05; }
 .theme-toggle, .theme-toggle:hover, html[data-theme="dark"] .theme-toggle, html[data-theme="dark"] .theme-toggle:hover {
-  background: var(--band-rule); border: 1px solid var(--band-dim); box-shadow: none;
+  background: var(--toggle-bg) !important; background-image: none !important; border: 1px solid var(--toggle-border) !important; box-shadow: none !important;
 }
-.theme-toggle-thumb { background: var(--band-fg) !important; box-shadow: none !important; }
-.theme-toggle-icon-sun, .theme-toggle-icon-moon, html[data-theme="dark"] .theme-toggle-icon-sun, html[data-theme="dark"] .theme-toggle-icon-moon { color: var(--band-fg); filter: none; text-shadow: none; }
+.theme-toggle-thumb { background: var(--toggle-thumb) !important; box-shadow: none !important; }
+.theme-toggle-icon-sun, .theme-toggle-icon-moon, html[data-theme="dark"] .theme-toggle-icon-sun, html[data-theme="dark"] .theme-toggle-icon-moon { color: var(--toggle-icon) !important; filter: none; text-shadow: none; }
 .theme-toggle:focus-visible { outline: 2px solid var(--peri); outline-offset: 3px; }
 
 /* Tour video button: flat */
@@ -403,4 +405,4 @@ body.mobile-menu-open .mobile-menu-toggle span, html[data-theme="dark"] body.mob
 .tour-play-icon { background: var(--btn-fg) !important; color: var(--btn-bg) !important; box-shadow: none !important; }
 
 /* Theme switch icon colour */
-.theme-toggle { color: var(--band-fg) !important; }
+.theme-toggle { color: var(--toggle-icon) !important; }
