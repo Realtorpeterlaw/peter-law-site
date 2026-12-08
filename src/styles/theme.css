@@ -416,3 +416,17 @@ body.mobile-menu-open .mobile-menu-toggle span, html[data-theme="dark"] body.mob
 .topbar a, .topbar-left a, html[data-theme="dark"] .topbar a { color: var(--topbar-dim) !important; }
 .topbar a:hover, .topbar-left a:hover { color: var(--topbar-fg) !important; }
 .topbar-left > * + *::before, .topbar .lang-sep, .topbar .dot { color: var(--topbar-rule) !important; }
+
+/* Header "home" button (logo): compact, and a clear highlighted outline on hover/focus */
+header .logo { padding: 5px 10px 6px; gap: 2px; }
+header .logo-home-hint { padding-left: 52px; margin-top: 0; font-size: 9.5px; }
+header .logo:hover, header .logo:focus-visible {
+  border-color: var(--peri); outline: 2px solid var(--peri); outline-offset: 1px;
+}
+header .logo:hover .logo-home-hint { color: var(--ink); }
+@media (max-width: 420px) {
+  header .logo { padding: 4px 6px 5px; }
+  header .logo svg { width: 118px; }
+  header .logo-home-hint { padding-left: 44px; font-size: 9px; }
+}
+@media (max-width: 340px) { header .logo svg { width: 104px; } }
