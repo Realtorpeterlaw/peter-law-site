@@ -406,11 +406,9 @@ body.mobile-menu-open .mobile-menu-toggle span, html[data-theme="dark"] body.mob
 /* Theme switch icon colour */
 .theme-toggle { color: var(--toggle-icon) !important; }
 
-/* Top bar (email · phone · languages · switch): light periwinkle, Peter's choice (Dec 2026).
-   Light mode: pale periwinkle with ink text. Dark mode: deep periwinkle with light text. */
-:root { --topbar-bg: #DCDEF2; --topbar-fg: var(--ink); --topbar-dim: #3E4370; --topbar-rule: #BEC1E3; }
-:root[data-theme="dark"], html[data-theme="dark"] { --topbar-bg: #2C3060; --topbar-fg: #E8E9EE; --topbar-dim: #C3C6EA; --topbar-rule: #3D427A; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --topbar-bg: #2C3060; --topbar-fg: #E8E9EE; --topbar-dim: #C3C6EA; --topbar-rule: #3D427A; } }
+/* Top bar (email · phone · languages · switch): dark blue-purple #23264A, Peter's choice (Dec 2026).
+   Same in light and dark mode, light text. */
+:root, :root[data-theme="dark"], html[data-theme="dark"] { --topbar-bg: #23264A; --topbar-fg: #FFFFFF; --topbar-dim: #F4F4F2; --topbar-rule: #565B92; }
 .topbar, html[data-theme="dark"] .topbar { background: var(--topbar-bg) !important; color: var(--topbar-dim) !important; border-bottom: 1px solid var(--topbar-rule) !important; }
 .topbar a, .topbar-left a, html[data-theme="dark"] .topbar a { color: var(--topbar-dim) !important; }
 .topbar a:hover, .topbar-left a:hover { color: var(--topbar-fg) !important; }
