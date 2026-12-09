@@ -477,3 +477,13 @@ html[data-theme="dark"] .affiliations-list a.aff-logo-link, html[data-theme="dar
 :root[data-theme="dark"], html[data-theme="dark"] { --star-gold: #E0B640; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --star-gold: #E0B640; } }
 .gold-star, html[data-theme="dark"] .gold-star, .airbnb-stats .stat-num .star.gold-star, html[data-theme="dark"] .stat-num .star.gold-star { color: var(--star-gold) !important; }
+
+/* Rental Calculator button under the Rental Questionnaire: gold, same gold as the theme switch */
+:root { --gold-btn-bg: #D4A52D; --gold-btn-hover: #C9961E; --gold-btn-fg: #2A1F03; --gold-btn-border: #B8881A; }
+a.btn-warm.quiz-cta-warm, html[data-theme="dark"] a.btn-warm.quiz-cta-warm {
+  background: var(--gold-btn-bg); color: var(--gold-btn-fg); border: 1px solid var(--gold-btn-border);
+}
+a.btn-warm.quiz-cta-warm:hover, html[data-theme="dark"] a.btn-warm.quiz-cta-warm:hover {
+  background: var(--gold-btn-hover); color: var(--gold-btn-fg); border-color: var(--gold-btn-border);
+}
+a.btn-warm.quiz-cta-warm:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
