@@ -457,3 +457,9 @@ html[data-theme="dark"] .affiliations-list a.aff-logo-link, html[data-theme="dar
   .affiliations-list a.aff-logo-link { height: 48px; padding: 4px 6px; }
   .aff-logo { height: 40px; } .aff-logo-trreb { height: 34px; }
 }
+
+/* Stars (menus, refinance page links, Airbnb rating): gold, matching the theme switch */
+:root { --star-gold: #C9961E; }
+:root[data-theme="dark"], html[data-theme="dark"] { --star-gold: #E0B640; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --star-gold: #E0B640; } }
+.gold-star, html[data-theme="dark"] .gold-star, .airbnb-stats .stat-num .star.gold-star, html[data-theme="dark"] .stat-num .star.gold-star { color: var(--star-gold) !important; }
