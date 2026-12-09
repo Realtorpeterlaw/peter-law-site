@@ -442,3 +442,18 @@ html .rental-quiz .quiz-field .is-invalid, html .rental-quiz .quiz-field input:u
 /* Text and date boxes: the error border must outrank the 2px field rule above */
 html .rental-quiz .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]).is-invalid, html .rental-quiz .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):user-invalid,
 html .ci-form .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]).is-invalid, html .ci-form .quiz-field input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):user-invalid { border-color: var(--negative) !important; }
+
+/* Professional Affiliations: TRREB / OREA / CREA logos on light tiles (readable on the dark band) */
+.affiliations-list { align-items: center; }
+.affiliations-list a.aff-logo-link, .affiliations-list a.aff-logo-link:hover,
+html[data-theme="dark"] .affiliations-list a.aff-logo-link, html[data-theme="dark"] .affiliations-list a.aff-logo-link:hover {
+  display: flex; align-items: center; justify-content: center; height: 56px; padding: 5px 8px;
+  background: #FFFFFF; border: 2px solid transparent; border-radius: 6px;
+}
+.affiliations-list a.aff-logo-link:hover, .affiliations-list a.aff-logo-link:focus-visible { border-color: var(--peri) !important; }
+.aff-logo { display: block; width: auto; height: 46px; filter: none !important; }
+.aff-logo-trreb { height: 40px; }
+@media (max-width: 420px) {
+  .affiliations-list a.aff-logo-link { height: 48px; padding: 4px 6px; }
+  .aff-logo { height: 40px; } .aff-logo-trreb { height: 34px; }
+}
