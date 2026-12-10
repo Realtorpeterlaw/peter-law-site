@@ -487,3 +487,26 @@ a.btn-warm.quiz-cta-warm:hover, html[data-theme="dark"] a.btn-warm.quiz-cta-warm
   background: var(--gold-btn-hover); color: var(--gold-btn-fg); border-color: var(--gold-btn-border);
 }
 a.btn-warm.quiz-cta-warm:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+
+/* Homepage hero: "I want to SELL" (purple-navy) and "I want to BUY" (old-money green) under the headline */
+.hero-intent { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.hero-intent-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  min-width: 200px; padding: 14px 24px; border-radius: 4px; border: 1px solid transparent;
+  font-size: 15px; font-weight: 600; letter-spacing: .01em; text-decoration: none; transition: background .15s ease;
+}
+.hero-intent-btn svg { flex-shrink: 0; transition: transform .15s ease; }
+.hero-intent-btn:hover svg { transform: translateX(3px); }
+.hero-intent-sell, .hero-intent-sell:visited { background: #2C3060; color: #FFFFFF; border-color: #2C3060; }
+.hero-intent-sell:hover { background: #23264A; color: #FFFFFF; }
+.hero-intent-buy, .hero-intent-buy:visited { background: #2E4A3A; color: #F4F1E8; border-color: #2E4A3A; }
+.hero-intent-buy:hover { background: #243C2F; color: #F4F1E8; }
+html[data-theme="dark"] .hero-intent-sell { border-color: var(--peri); }
+html[data-theme="dark"] .hero-intent-buy { border-color: #5E8A72; }
+.hero-intent-btn:focus-visible { outline: 2px solid var(--peri); outline-offset: 3px; }
+@media (max-width: 720px) {
+  .hero-intent { justify-content: center; }
+  .hero-intent-btn { flex: 1 1 0; min-width: 0; padding: 13px 14px; font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 400px) { .hero-intent { flex-direction: column; } .hero-intent-btn { flex: none; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .hero-intent-btn svg { transition: none; } }
