@@ -510,3 +510,12 @@ html[data-theme="dark"] .hero-intent-buy { border-color: #5E8A72; }
 }
 @media (max-width: 400px) { .hero-intent { flex-direction: column; } .hero-intent-btn { flex: none; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .hero-intent-btn svg { transition: none; } }
+
+/* Professional Affiliations: its own white band between the "Ready when you are" section and the footer */
+.affiliations-band { background: #FFFFFF; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 28px 0; }
+.affiliations-band .affiliations { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+.affiliations-band .affiliations-label, html[data-theme="dark"] .affiliations-band .affiliations-label { color: #5E6070; }
+@media (max-width: 720px) {
+  .affiliations-band { padding: 22px 0; }
+  .affiliations-band .affiliations { gap: 16px; flex-direction: column; align-items: flex-start; }
+}
