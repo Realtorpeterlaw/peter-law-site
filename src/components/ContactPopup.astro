@@ -55,22 +55,22 @@ const T = {
 
 <style>
   .cp { position: fixed; right: 16px; bottom: 16px; z-index: 900; width: 200px; max-width: calc(100vw - 24px);
-        background: var(--surface, #fff); color: var(--ink, #1a1a1a); border: 1px solid var(--rule, #d8d4cc);
+        background: var(--surface, var(--surface)); color: var(--ink, var(--ink)); border: 1px solid var(--rule, var(--rule));
         border-radius: 2px; box-shadow: none; padding: 10px 10px 10px; text-align: center;
         opacity: 0; transform: translateY(12px); transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease); }
   .cp.cp-in { opacity: 1; transform: none; }
   .cp[hidden] { display: none; }
   .cp-x { position: absolute; top: 2px; right: 2px; width: 24px; height: 24px; border: 0; background: none;
-          font-size: 18px; line-height: 1; color: var(--ink-soft, #4a4a4a); cursor: pointer; border-radius: 2px; }
-  .cp-x:hover { color: var(--ink, #1a1a1a); }
+          font-size: 18px; line-height: 1; color: var(--ink-soft, var(--ink)); cursor: pointer; border-radius: 2px; }
+  .cp-x:hover { color: var(--ink, var(--ink)); }
   .cp-title { font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; font-size: 13px; line-height: 1.25; margin: 2px 16px 3px; }
-  .cp-phone { display: inline-block; font-size: 16px; font-weight: 600; color: var(--ink, #1a1a1a); text-decoration: none; margin-bottom: 2px; }
+  .cp-phone { display: inline-block; font-size: 16px; font-weight: 600; color: var(--ink, var(--ink)); text-decoration: none; margin-bottom: 2px; }
   .cp-phone:hover { text-decoration: underline; }
-  .cp-sub { font-size: 11px; color: var(--ink-soft, #4a4a4a); margin: 0 0 7px; }
+  .cp-sub { font-size: 11px; color: var(--ink-soft, var(--ink)); margin: 0 0 7px; }
   .cp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-  .cp-btns a { display: block; padding: 4px 4px; border: 1px solid var(--rule, #d8d4cc); border-radius: 2px; font-size: 12px;
-               font-weight: 500; color: var(--ink, #1a1a1a); text-decoration: none; background: var(--bg); }
-  .cp-btns a:hover { border-color: var(--ink, #1a1a1a); }
+  .cp-btns a { display: block; padding: 4px 4px; border: 1px solid var(--rule, var(--rule)); border-radius: 2px; font-size: 12px;
+               font-weight: 500; color: var(--ink, var(--ink)); text-decoration: none; background: var(--bg); }
+  .cp-btns a:hover { border-color: var(--ink, var(--rule)); }
   @media (max-width: 560px) { .cp { right: 10px; bottom: 10px; } }
   /* Desktop: 2x size */
   @media (min-width: 901px) {

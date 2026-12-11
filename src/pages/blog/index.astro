@@ -317,11 +317,11 @@ export const prerender = true;
     border: 1.5px solid rgba(0, 0, 0, 0.08);
     box-shadow: none;
   }
-  .blog-card-dot-sale { background: #1a6b32; }
-  .blog-card-dot-rent { background: #b8002e; }
+  .blog-card-dot-sale { background: var(--tag-sale); }
+  .blog-card-dot-rent { background: var(--tag-rent); }
   html[data-theme="dark"] .blog-card-dot { border-color: rgba(255, 255, 255, 0.15); }
-  html[data-theme="dark"] .blog-card-dot-sale { background: #4bc774; }
-  html[data-theme="dark"] .blog-card-dot-rent { background: #e35a72; }
+  html[data-theme="dark"] .blog-card-dot-sale { background: var(--tag-sale); }
+  html[data-theme="dark"] .blog-card-dot-rent { background: var(--tag-rent); }
 
   /* Filter chips row (below search input) */
   .blog-filter {
@@ -355,8 +355,8 @@ export const prerender = true;
     height: 8px;
     border-radius: 50%;
   }
-  .blog-filter-chip-sale .blog-filter-dot { background: #1a6b32; }
-  .blog-filter-chip-rent .blog-filter-dot { background: #b8002e; }
+  .blog-filter-chip-sale .blog-filter-dot { background: var(--tag-sale); }
+  .blog-filter-chip-rent .blog-filter-dot { background: var(--tag-rent); }
   html[data-theme="dark"] .blog-filter-chip { background: var(--surface); color: var(--ink-soft); border-color: var(--rule); }
   html[data-theme="dark"] .blog-filter-chip:hover { background: var(--bg-warm); color: var(--ink); }
   /* Active-state override for dark mode. Without this, the earlier

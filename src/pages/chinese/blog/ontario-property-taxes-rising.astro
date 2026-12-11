@@ -278,30 +278,30 @@ function fmt(n: number): string { return n.toLocaleString('en-CA'); }
   <Footer />
 
   <style>
-    .qf-card { background: #fff; border: 1px solid var(--line, #e6e2dc); border-radius: 2px; padding: 18px 20px; margin: 0 0 32px; display: grid; gap: 10px; }
-    .qf-row { display: grid; grid-template-columns: 55% 1fr; gap: 14px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px dashed #eee; }
+    .qf-card { background: var(--surface); border: 1px solid var(--line, var(--rule)); border-radius: 2px; padding: 18px 20px; margin: 0 0 32px; display: grid; gap: 10px; }
+    .qf-row { display: grid; grid-template-columns: 55% 1fr; gap: 14px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px dashed var(--rule); }
     .qf-row:last-child { border-bottom: 0; padding-bottom: 0; }
-    .qf-label { color: #666; font-size: 0.92rem; }
-    .qf-val { color: #1a1a1a; font-weight: 600; font-size: 0.95rem; }
+    .qf-label { color: var(--dim); font-size: 0.92rem; }
+    .qf-val { color: var(--ink); font-weight: 600; font-size: 0.95rem; }
 
-    .bar-chart { margin: 22px 0 28px; padding: 20px 22px 16px; background: #fafaf7; border: 1px solid var(--line, #e6e2dc); border-radius: 2px; }
+    .bar-chart { margin: 22px 0 28px; padding: 20px 22px 16px; background: var(--surface); border: 1px solid var(--line, var(--rule)); border-radius: 2px; }
     .bar-chart figcaption { font-family: 'Fraunces', Georgia, serif; font-size: 15px; font-style: italic; color: var(--ink-soft); margin-bottom: 14px; }
     .bar-group + .bar-group { margin-top: 18px; }
     .bar-group-label { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-mute); font-weight: 700; margin-bottom: 8px; }
     .bar-row { display: grid; grid-template-columns: 150px 1fr 90px; gap: 10px; align-items: center; padding: 6px 0; }
     .bar-city { font-size: 13.5px; color: var(--ink); font-weight: 500; text-align: right; }
-    .bar-track { background: #ece7dd; height: 22px; border-radius: 2px; overflow: hidden; }
+    .bar-track { background: var(--callout-warn); height: 22px; border-radius: 2px; overflow: hidden; }
     .bar-fill { display: block; height: 100%; border-radius: 2px; transition: width var(--dur-slow) var(--ease); }
-    .bar-fill-red { background: #c86a5c; }
-    .bar-fill-green { background: #9ea88d; }
-    .bar-fill-blue { background: #6b8ea6; }
-    .bar-fill-tan { background: #c3b28d; }
+    .bar-fill-red { background: var(--negative); }
+    .bar-fill-green { background: var(--rule); }
+    .bar-fill-blue { background: var(--rule); }
+    .bar-fill-tan { background: var(--accent-gold); }
     .bar-val { font-size: 13px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
     .chart-note { font-size: 11.5px; color: var(--ink-mute); margin-top: 14px !important; font-style: italic; text-align: right; }
     @media (max-width: 640px) { .bar-row { grid-template-columns: 110px 1fr 70px; gap: 6px; } .bar-city { font-size: 12px; } .bar-val { font-size: 12px; } }
 
-    .means-collapse { margin: 24px 0 28px; background: #fafaf7; border: 1px solid var(--line, #e6e2dc); border-radius: 2px; }
-    .means-collapse > summary { cursor: pointer; list-style: none; padding: 18px 22px; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 22px; color: var(--ink, #1a1a1a); display: flex; justify-content: space-between; align-items: center; }
+    .means-collapse { margin: 24px 0 28px; background: var(--surface); border: 1px solid var(--line, var(--rule)); border-radius: 2px; }
+    .means-collapse > summary { cursor: pointer; list-style: none; padding: 18px 22px; font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 22px; color: var(--ink, var(--ink)); display: flex; justify-content: space-between; align-items: center; }
     .means-collapse > summary::-webkit-details-marker { display: none; }
     .means-collapse > summary::after { content: '+'; font-size: 24px; color: var(--ink-mute); font-weight: 300; }
     .means-collapse[open] > summary::after { content: '−'; }

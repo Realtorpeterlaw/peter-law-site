@@ -343,10 +343,10 @@ const hreflangAlternates = [
     border: 1px solid transparent;
   }
   .rvb-verdict-neutral { background: var(--bg-warm); border-color: var(--rule); color: var(--ink-soft); }
-  .rvb-verdict-buy { background: #f0f6f0; border-color: #cfe0cf; color: #1a5b28; }
-  .rvb-verdict-rent { background: var(--surface); border-color: var(--rule); color: #7a5a10; }
-  html[data-theme="dark"] .rvb-verdict-buy { background: #12331b; border-color: #245a30; color: #a8dcb4; }
-  html[data-theme="dark"] .rvb-verdict-rent { background: #2a2410; border-color: #6b551f; color: #f0d494; }
+  .rvb-verdict-buy { background: var(--surface); border-color: var(--rule); color: var(--positive); }
+  .rvb-verdict-rent { background: var(--surface); border-color: var(--rule); color: var(--accent-gold); }
+  html[data-theme="dark"] .rvb-verdict-buy { background: var(--surface); border-color: var(--positive); color: var(--positive); }
+  html[data-theme="dark"] .rvb-verdict-rent { background: var(--callout-warn); border-color: var(--accent-gold); color: var(--accent-gold); }
 
   /* Rent vs Buy projection chart */
   .rvb-chart-section { margin-top: 28px; padding: 22px 24px; background: var(--surface); border: 1px solid var(--rule); border-radius: 2px; }
@@ -357,14 +357,14 @@ const hreflangAlternates = [
   .rvb-chart-legend { display: flex; flex-wrap: wrap; gap: 16px 22px; margin-top: 14px; font-size: 12.5px; color: var(--ink-soft); }
   .rvb-chart-key { display: inline-flex; align-items: center; gap: 7px; }
   .rvb-chart-swatch { display: inline-block; width: 14px; height: 14px; border-radius: 2px; }
-  .rvb-chart-swatch-rent { background: #b8002e; }
-  .rvb-chart-swatch-buy { background: #1a6b32; }
+  .rvb-chart-swatch-rent { background: var(--negative); }
+  .rvb-chart-swatch-buy { background: var(--positive); }
   .rvb-chart-swatch-equity { background: var(--peri); }
   .rvb-chart-note { margin: 12px 0 0; font-size: 13px; color: var(--ink-mute); font-style: italic; }
   /* Dark-mode swatch tweaks */
-  html[data-theme="dark"] .rvb-chart-swatch-rent { background: #e35a72; }
-  html[data-theme="dark"] .rvb-chart-swatch-buy { background: #4bc774; }
-  html[data-theme="dark"] .rvb-chart-swatch-equity { background: #f0c586; }
+  html[data-theme="dark"] .rvb-chart-swatch-rent { background: var(--negative); }
+  html[data-theme="dark"] .rvb-chart-swatch-buy { background: var(--positive); }
+  html[data-theme="dark"] .rvb-chart-swatch-equity { background: var(--accent-gold); }
 </style>
 
 <script>

@@ -281,8 +281,8 @@ function fmt(n: number): string { return n.toLocaleString('en-CA'); }
   <style>
     /* Quick-facts card */
     .qf-card {
-      background: #fff;
-      border: 1px solid var(--line, #e6e2dc);
+      background: var(--surface);
+      border: 1px solid var(--line, var(--rule));
       border-radius: 2px;
       padding: 18px 20px;
       margin: 0 0 32px;
@@ -295,18 +295,18 @@ function fmt(n: number): string { return n.toLocaleString('en-CA'); }
       gap: 14px;
       align-items: baseline;
       padding-bottom: 8px;
-      border-bottom: 1px dashed #eee;
+      border-bottom: 1px dashed var(--rule);
     }
     .qf-row:last-child { border-bottom: 0; padding-bottom: 0; }
-    .qf-label { color: #666; font-size: 0.92rem; }
-    .qf-val { color: #1a1a1a; font-weight: 600; font-size: 0.95rem; }
+    .qf-label { color: var(--dim); font-size: 0.92rem; }
+    .qf-val { color: var(--ink); font-weight: 600; font-size: 0.95rem; }
 
     /* Bar chart */
     .bar-chart {
       margin: 22px 0 28px;
       padding: 20px 22px 16px;
-      background: #fafaf7;
-      border: 1px solid var(--line, #e6e2dc);
+      background: var(--surface);
+      border: 1px solid var(--line, var(--rule));
       border-radius: 2px;
     }
     .bar-chart figcaption {
@@ -339,7 +339,7 @@ function fmt(n: number): string { return n.toLocaleString('en-CA'); }
       text-align: right;
     }
     .bar-track {
-      background: #ece7dd;
+      background: var(--callout-warn);
       height: 22px;
       border-radius: 2px;
       overflow: hidden;
@@ -350,10 +350,10 @@ function fmt(n: number): string { return n.toLocaleString('en-CA'); }
       border-radius: 2px;
       transition: width var(--dur-slow) var(--ease);
     }
-    .bar-fill-red { background: #c86a5c; }
-    .bar-fill-green { background: #9ea88d; }
-    .bar-fill-blue { background: #6b8ea6; }
-    .bar-fill-tan { background: #c3b28d; }
+    .bar-fill-red { background: var(--negative); }
+    .bar-fill-green { background: var(--rule); }
+    .bar-fill-blue { background: var(--rule); }
+    .bar-fill-tan { background: var(--accent-gold); }
     .bar-val {
       font-size: 13px;
       font-weight: 600;
@@ -376,8 +376,8 @@ function fmt(n: number): string { return n.toLocaleString('en-CA'); }
     /* "What it means for you" collapsible */
     .means-collapse {
       margin: 24px 0 28px;
-      background: #fafaf7;
-      border: 1px solid var(--line, #e6e2dc);
+      background: var(--surface);
+      border: 1px solid var(--line, var(--rule));
       border-radius: 2px;
     }
     .means-collapse > summary {
@@ -387,7 +387,7 @@ function fmt(n: number): string { return n.toLocaleString('en-CA'); }
       font-family: 'Fraunces', Georgia, serif;
       font-weight: 500;
       font-size: 22px;
-      color: var(--ink, #1a1a1a);
+      color: var(--ink, var(--ink));
       display: flex;
       justify-content: space-between;
       align-items: center;

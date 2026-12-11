@@ -562,7 +562,7 @@ const hreflangAlternates = [
 <style>
   /* Collapsible explainer, extends .mc-collapsible with warmer background + typography */
   .mc-explainer.mc-collapsible {
-    background: #fafaf7;
+    background: var(--surface);
     margin-top: 24px;
     margin-bottom: 20px;
   }
@@ -577,7 +577,7 @@ const hreflangAlternates = [
     font-weight: 500;
     font-size: 20px;
     margin: 18px 0 8px;
-    color: var(--ink, #1a1a1a);
+    color: var(--ink, var(--ink));
   }
   .mc-explainer-body h3:first-child { margin-top: 6px; }
   .mc-explainer-body h4 {
@@ -585,19 +585,19 @@ const hreflangAlternates = [
     font-weight: 700;
     letter-spacing: 0.01em;
     margin: 14px 0 6px;
-    color: var(--ink, #1a1a1a);
+    color: var(--ink, var(--ink));
   }
   .mc-explainer-body p {
     font-size: 14.5px;
     line-height: 1.65;
-    color: var(--ink-soft, #333);
+    color: var(--ink-soft, var(--ink));
     margin: 0 0 10px;
   }
   .mc-explainer-cta {
     margin-top: 16px !important;
     padding-top: 12px;
-    border-top: 1px dashed #e6e2dc;
-    color: var(--ink, #1a1a1a) !important;
+    border-top: 1px dashed var(--rule);
+    color: var(--ink, var(--ink)) !important;
   }
   .mc-explainer-cta a { color: var(--indigo); font-weight: 600; text-decoration: none; }
   .mc-explainer-cta a:hover { text-decoration: underline; }

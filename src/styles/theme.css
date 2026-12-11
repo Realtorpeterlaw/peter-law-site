@@ -24,6 +24,18 @@
   --btn-fg:   #F4F4F2;
   --field-bg: var(--paper);
 
+  /* Accents and callouts (named so components never need raw colour codes) */
+  --accent-gold: #C9961E;
+  --callout-info: color-mix(in srgb, var(--indigo) 8%, var(--paper));
+  --callout-warn: color-mix(in srgb, var(--accent-gold) 12%, var(--paper));
+  --callout-note: color-mix(in srgb, var(--peri) 10%, var(--paper));
+  --tiktok: #FF3B5C;   /* TikTok brand red: TikTok links only */
+  /* Category colours (fixed meanings, not decoration) */
+  --tag-sale: #1A6B32;  --tag-rent: #B8002E;            /* blog Sales / Rent dots */
+  --chart-pi: #1A1A1A;  --chart-tax: #2C5F8A;  --chart-util: #7F8A94;  --chart-ins: #2F7D4A;  --chart-park: #B07A3C;  /* condo cost bar */
+  --ttc-line1: #F2B600; --ttc-line2: #1A9A50; --ttc-line4: #A3238E;   /* TTC subway line colours */
+  --media-bg: #000000;  /* behind videos and photos */
+
   /* Motion */
   --ease:     cubic-bezier(.16, 1, .3, 1);
   --dur-fast: 150ms;   /* hover, focus, colour change */
@@ -482,9 +494,9 @@ html[data-theme="dark"] .affiliations-list a.aff-logo-link, html[data-theme="dar
 }
 
 /* Stars (menus, refinance page links, Airbnb rating): gold, matching the theme switch */
-:root { --star-gold: #C9961E; }
-:root[data-theme="dark"], html[data-theme="dark"] { --star-gold: #E0B640; }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --star-gold: #E0B640; } }
+:root { --star-gold: var(--accent-gold); }
+:root[data-theme="dark"], html[data-theme="dark"] { --accent-gold: #E0B640; --tag-sale: #4BC774; --tag-rent: #E35A72; --chart-pi: #F4F0E8; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent-gold: #E0B640; --tag-sale: #4BC774; --tag-rent: #E35A72; --chart-pi: #F4F0E8; } }
 .gold-star, html[data-theme="dark"] .gold-star, .airbnb-stats .stat-num .star.gold-star, html[data-theme="dark"] .stat-num .star.gold-star { color: var(--star-gold) !important; }
 
 /* Rental Calculator button under the Rental Questionnaire: gold, same gold as the theme switch */

@@ -286,7 +286,7 @@ const panels = [
   .bq.is-enhanced .bq-panel-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
   .bq-exposure { grid-template-columns: repeat(5, auto); justify-content: start; gap: 8px 22px; }
-  .bq-error { margin: 6px 0 0; font-size: 13px; color: #b8002e; }
+  .bq-error { margin: 6px 0 0; font-size: 13px; color: var(--negative); }
   .bq-error[hidden] { display: none; }
   .quiz-hint a { color: inherit; text-decoration: underline; }
 
@@ -294,7 +294,7 @@ const panels = [
     .bq-exposure { grid-template-columns: 1fr 1fr; }
     .bq-tab { padding: 10px 14px; font-size: 13px; }
   }
-  :global(html[data-theme="dark"]) .bq-error { color: #ff7a94; }
+  :global(html[data-theme="dark"]) .bq-error { color: var(--negative); }
 </style>
 
 <script>
