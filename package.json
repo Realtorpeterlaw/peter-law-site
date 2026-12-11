@@ -14,7 +14,8 @@
     "link-check": "node scripts/link-check.mjs",
     "bundle-report": "node scripts/bundle-report.mjs",
     "build:astro": "astro build",
-    "purge-css": "node scripts/purge-css.mjs"
+    "purge-css": "node scripts/purge-css.mjs",
+    "lastmod": "node scripts/gen-lastmod.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",

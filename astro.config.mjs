@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import vercel from '@astrojs/vercel';
 import sitemap from '@astrojs/sitemap';
+import lastmod from './src/data/sitemap-lastmod.json' with { type: 'json' };
 
 export default defineConfig({
   site: 'https://www.realtorpeterlaw.com',
@@ -18,6 +19,12 @@ export default defineConfig({
           chinese: 'zh-CN',
           french: 'fr-CA',
         },
+      },
+      // <lastmod>: real content dates from git history (npm run lastmod), not the build time
+      serialize(item) {
+        const p = new URL(item.url).pathname.replace(/\/$/, '') || '/';
+        if (lastmod[p]) item.lastmod = lastmod[p];
+        return item;
       },
       filter: (page) => !page.includes('/contact/thanks') && !/\/apply\/?$/.test(page) && !/\/condo-map\/?$/.test(page),
     }),
