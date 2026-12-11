@@ -222,7 +222,7 @@ function fmtDate(d?: string): string {
     color: var(--ink-mute);
     cursor: pointer;
     letter-spacing: 0.02em;
-    transition: color 0.15s, border-color 0.15s, background 0.15s;
+    transition: color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
   }
   .rl-subfilter-tab:hover { color: var(--ink); border-color: var(--ink-mute); }
   .rl-subfilter-tab.is-active {
@@ -281,7 +281,7 @@ function fmtDate(d?: string): string {
   .rl-details-summary {
     cursor: pointer; list-style: none; font-size: 14px; color: var(--ink);
     text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px;
-    display: inline-block; transition: color 0.15s;
+    display: inline-block; transition: color var(--dur-fast) var(--ease);
   }
   .rl-details-summary::-webkit-details-marker { display: none; }
   .rl-details-summary::marker { content: ''; }

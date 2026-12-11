@@ -2,6 +2,8 @@
 /* Toronto Neighbourhood Map: behaviour. Data lives in ./neighborhood-data.js.
    Built from the "Beta2" map of 24 Nov 2026. */
 import L from "leaflet";
+/* Map camera speed follows the site motion token --dur-slow (400ms) */
+const DUR_SLOW=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-slow'))||400)/1000;
 import {DISTRICTS,AGENT,DIST,COMM,DLABEL,STATIONS,PINS,REGIONS,STREETS,NEARBY,UNIS,GROCERY,SCHOOLS,MALLS} from "./neighborhood-data.js";
 import {T,ALIAS,ALIAS_OPTS,dName,spotLine} from "./map-i18n.js";
 
@@ -168,7 +170,7 @@ const gGL=mkGroup({z:444,x:mkLX,on:()=>mkZ>=12.5,spr:()=>lbSpr(LB.gl)});
 [[43.7300,-79.4034,"Yonge St"],[43.6520,-79.4760,"Bloor St W"],[43.6722,-79.3790,"Bloor St E"]].forEach(a=>mkAdd(gGL,a[0],a[1],null,{t:a[2]}));
 glowLayer.addTo(map);
 /* click any icon: zoom straight in to browse the area around it (no card). Already close: just centre on it */
-function zoomPop(ll){ll=L.latLng(ll);map.closePopup();map.flyTo(ll,Math.max(map.getZoom(),16.5),{duration:.7})}
+function zoomPop(ll){ll=L.latLng(ll);map.closePopup();map.flyTo(ll,Math.max(map.getZoom(),16.5),{duration:DUR_SLOW})}
 /* grocery stores */
 const CART='<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12.5" r="11.5" fill="#fff" fill-opacity=".85"/><path d="M2.2 3.4h3.1l2.3 10.2h10.3l2-7.4H6.2" fill="#fff" stroke="#16202b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 9.3h10.2M12.9 6.4v7M9.3 6.4l.9 7M16.6 6.4l-.6 7" stroke="#16202b" stroke-width="1.1" fill="none"/><circle cx="9.3" cy="18.6" r="1.9" fill="#16202b"/><circle cx="16.6" cy="18.6" r="1.9" fill="#16202b"/></svg>';
 const gShop=mkGroup({z:620,on:()=>mkZ>=12.5,off:10,spr:()=>{const sp=sprSvg("cart",CART,20);return()=>sp},hit:mkBox(10),click:mkFly});
@@ -204,7 +206,7 @@ const gRL=mkGroup({z:443,x:mkLX,on:()=>showReg&&mkZ<11.5,ok:it=>!it.city||mkZ<9.
 Object.keys(REGIONS).forEach(n=>{const r=REGIONS[n],name=n==="Grey"?"Grey County":n;
   const p=L.polygon(r.p,{pane:"pReg",color:"#1c5fa8",weight:2.4,dashArray:"7 4 2 4",fillColor:"#1c5fa8",fillOpacity:.04});
   p.bindTooltip(name,{sticky:true,className:"tt",direction:"top"});
-  p.on({mouseover:()=>p.setStyle({fillOpacity:.16,weight:3.4}),mouseout:()=>p.setStyle({fillOpacity:.04,weight:2.4}),click:()=>{glowShape([p.getLatLngs()]);map.flyToBounds(p.getBounds(),{padding:[30,30],duration:.6})}});
+  p.on({mouseover:()=>p.setStyle({fillOpacity:.16,weight:3.4}),mouseout:()=>p.setStyle({fillOpacity:.04,weight:2.4}),click:()=>{glowShape([p.getLatLngs()]);map.flyToBounds(p.getBounds(),{padding:[30,30],duration:DUR_SLOW})}});
   regPoly[name.toLowerCase()]=p;regLayer.addLayer(p);
   mkAdd(gRL,r.c[0],r.c[1],null,{t:name.toUpperCase()})});
 {const c=cityBounds.getCenter();mkAdd(gRL,c.lat,c.lng,null,{t:"TORONTO",city:1})}   /* shown only when zoomed out past the pins */
@@ -221,7 +223,7 @@ $("jump").querySelectorAll("button").forEach(b=>{const j=JUMPS[+b.dataset.k];VIE
 function markView(btn){VIEWS.forEach(v=>{v[0].classList.toggle("on",v[0]===btn);v[0].setAttribute("aria-pressed",v[0]===btn)})}
 function syncView(){const z=map.getZoom(),c=map.latLngToContainerPoint(map.getCenter());let hit=null;
   VIEWS.forEach(v=>{const t=v[1]();if(!hit&&Math.abs(t[1]-z)<.01&&map.latLngToContainerPoint(t[0]).distanceTo(c)<6)hit=v[0]});markView(hit)}
-VIEWS.forEach(v=>v[0].onclick=()=>{const t=v[1]();markView(v[0]);if(v[0].id==="v-all"){if(!sel)glowClear()}else glowPoint(t[0]);map.flyTo(t[0],t[1],{duration:.7});if(small.matches&&v[0].parentNode.id==="jump")$("layers").open=false});
+VIEWS.forEach(v=>v[0].onclick=()=>{const t=v[1]();markView(v[0]);if(v[0].id==="v-all"){if(!sel)glowClear()}else glowPoint(t[0]);map.flyTo(t[0],t[1],{duration:DUR_SLOW});if(small.matches&&v[0].parentNode.id==="jump")$("layers").open=false});
 map.on("moveend",syncView);
 /* condo pins: PINS[district][i] lines up with DISTRICTS[district].condos[i] */
 /* building type sets the pin colour: pre-construction (grey), loft (purple), condo (red).
@@ -318,7 +320,7 @@ function hot(id,i,pan,keep){
   const m=pinOf[id+"|"+i];if(!m||!gPin.on())return;   /* pins are not shown when zoomed far out */
   hotPin=m;mkDirty();
   if(pan){const ll=L.latLng(m.ll),pad=small.matches?L.latLngBounds(map.containerPointToLatLng([20,60]),map.containerPointToLatLng([innerWidth-20,innerHeight*.36])):L.latLngBounds(map.containerPointToLatLng([400,60]),map.containerPointToLatLng([map.getSize().x-340,map.getSize().y-40]));
-    if(!pad.contains(ll)){const off=small.matches?[0,map.getSize().y*.22]:[-190,0];map.panTo(map.unproject(map.project(ll).add(off)),{animate:true,duration:.35})}
+    if(!pad.contains(ll)){const off=small.matches?[0,map.getSize().y*.22]:[-190,0];map.panTo(map.unproject(map.project(ll).add(off)),{animate:true,duration:DUR_SLOW})}
     mkTip(m)}
   if(id===sel){const li=document.querySelector('ul.condos li[data-i="'+i+'"]');if(li){li.classList.add("hot");if(keep)li.classList.add("picked");if(!pan)panelScrollTo(li,keep)}}
 }
@@ -377,7 +379,7 @@ function pick(id,comm,fly){plStatic().catch(()=>{});
   $("panel").classList.remove("mini");$("panel").classList.add("open");
   $("pbar").innerHTML='<span class="pb-badge" style="background:'+COL[id[0]][1]+'">'+id+'</span><span class="pb-txt"><b>'+esc(comm||dName(id,d.name))+'</b><small>'+(nb?T.buildings(nb)+" \u00b7 ":"")+T.showDetails+'</small></span><svg class="pb-up" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   if(fly){let b=null;(comm?commLayer:distLayer).eachLayer(l=>{const p=l.feature.properties;if(p.d===id&&(!comm||p.n===comm))b=b?b.extend(l.getBounds()):L.latLngBounds(l.getBounds().getSouthWest(),l.getBounds().getNorthEast())});
-    if(b)map.flyToBounds(b,{paddingTopLeft:small.matches?[20,20]:[400,30],paddingBottomRight:small.matches?[20,innerHeight*.5]:[30,30],maxZoom:14.5,duration:.6})}
+    if(b)map.flyToBounds(b,{paddingTopLeft:small.matches?[20,20]:[400,30],paddingBottomRight:small.matches?[20,innerHeight*.5]:[30,30],maxZoom:14.5,duration:DUR_SLOW})}
 }
 /* Nearby: cafes, restaurants and drinks within a 5 minute walk of the chosen condominium.
    Built into the page (NEARBY) from OpenStreetMap, gathered 24 Nov 2026: per condominium, a count for each group and its nearest few places. */
@@ -506,8 +508,8 @@ $("find").addEventListener("focus",listPlaces,{once:true});
 /* open what was found: a condo zooms to its pin and is centred in the list; a school or park opens its
    district with that entry shown and glowing */
 function goPlace(t){
-  if(t.t==="m"){unpick();glowPoint(t.ll);map.flyTo(t.ll,16,{duration:.7})}
-  else if(t.t==="c"){pick(t.id,null,false);const p=(PINS[t.id]||[])[t.i];if(p){glowPoint([p[0],p[1]]);map.flyTo([p[0],p[1]],Math.max(map.getZoom(),16),{duration:.7})}hot(t.id,t.i,false,true)}
+  if(t.t==="m"){unpick();glowPoint(t.ll);map.flyTo(t.ll,16,{duration:DUR_SLOW})}
+  else if(t.t==="c"){pick(t.id,null,false);const p=(PINS[t.id]||[])[t.i];if(p){glowPoint([p[0],p[1]]);map.flyTo([p[0],p[1]],Math.max(map.getZoom(),16),{duration:DUR_SLOW})}hot(t.id,t.i,false,true)}
   else{pick(t.id,null,true);const sec=t.t==="s"?$("pbody").querySelector("details.sch"):[...$("pbody").querySelectorAll("details.sch")][1];
     if(sec){sec.open=true;const hit=[...sec.querySelectorAll(t.t==="s"?".chips span":".spot")].find(e=>(t.t==="s"?e.childNodes[0].textContent.trim():e.querySelector("b").textContent)===t.n);
       if(hit){hit.classList.add("found");panelScrollTo(hit,true)}}}
@@ -516,10 +518,10 @@ let lastFind=["",0];
 function find(){let q=$("find").value.trim().toLowerCase();q=ALIAS[q]||q;if(!q)return;if(q===lastFind[0]&&Date.now()-lastFind[1]<600)return;lastFind=[q,Date.now()];
   let hit=names[q]||names[q.replace(/^([cew])(\d)$/,(m,a,b)=>a+"0"+b)];
   const rp=regPoly[q]||regPoly[q.replace(/ (region|county)$/,"")]||(q==="grey"&&regPoly["grey county"]);
-  if(rp&&!names[q]){glowShape([rp.getLatLngs()]);map.flyToBounds(rp.getBounds(),{padding:[30,30],duration:.6});return}
+  if(rp&&!names[q]){glowShape([rp.getLatLngs()]);map.flyToBounds(rp.getBounds(),{padding:[30,30],duration:DUR_SLOW});return}
   if(!hit&&places[q]){goPlace(places[q]);return}
   if(!hit){const k=Object.keys(names).find(k=>k.startsWith(q))||Object.keys(names).find(k=>k.includes(q));hit=k&&names[k]}
-  if(!hit){const rk=Object.keys(regPoly).find(k=>k.startsWith(q));if(rk){glowShape([regPoly[rk].getLatLngs()]);map.flyToBounds(regPoly[rk].getBounds(),{padding:[30,30],duration:.6});return}}
+  if(!hit){const rk=Object.keys(regPoly).find(k=>k.startsWith(q));if(rk){glowShape([regPoly[rk].getLatLngs()]);map.flyToBounds(regPoly[rk].getBounds(),{padding:[30,30],duration:DUR_SLOW});return}}
   if(!hit&&q.length>=3){const pk=Object.keys(places).find(k=>k.startsWith(q))||Object.keys(places).find(k=>k.includes(q));if(pk){goPlace(places[pk]);return}}
   if(!hit){note(T.notFound($("find").value));return}
   if(hit[1])setComm(true);pick(hit[0],hit[1],true);if(small.matches)$("layers").open=false}

@@ -351,7 +351,7 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
       display: block;
       height: 100%;
       border-radius: 4px;
-      transition: width 0.4s ease;
+      transition: width var(--dur-slow) var(--ease);
     }
     .bar-fill-red { background: #c86a5c; }
     .bar-fill-green { background: #9ea88d; }
@@ -401,7 +401,7 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
       font-size: 24px;
       color: var(--ink-mute);
       font-weight: 300;
-      transition: transform 0.15s;
+      transition: transform var(--dur-fast) var(--ease);
     }
     .means-collapse[open] > summary::after { content: '−'; }
     .means-collapse > summary:hover { background: rgba(0,0,0,0.02); border-radius: 14px 14px 0 0; }

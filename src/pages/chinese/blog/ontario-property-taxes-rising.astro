@@ -291,7 +291,7 @@ function fmt(n: number): string { return n.toLocaleString('en-CA'); }
     .bar-row { display: grid; grid-template-columns: 150px 1fr 90px; gap: 10px; align-items: center; padding: 6px 0; }
     .bar-city { font-size: 13.5px; color: var(--ink); font-weight: 500; text-align: right; }
     .bar-track { background: #ece7dd; height: 22px; border-radius: 4px; overflow: hidden; }
-    .bar-fill { display: block; height: 100%; border-radius: 4px; transition: width 0.4s ease; }
+    .bar-fill { display: block; height: 100%; border-radius: 4px; transition: width var(--dur-slow) var(--ease); }
     .bar-fill-red { background: #c86a5c; }
     .bar-fill-green { background: #9ea88d; }
     .bar-fill-blue { background: #6b8ea6; }

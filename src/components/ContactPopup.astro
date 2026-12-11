@@ -57,7 +57,7 @@ const T = {
   .cp { position: fixed; right: 16px; bottom: 16px; z-index: 900; width: 200px; max-width: calc(100vw - 24px);
         background: var(--surface, #fff); color: var(--ink, #1a1a1a); border: 1px solid var(--rule, #d8d4cc);
         border-radius: 10px; box-shadow: none; padding: 10px 10px 10px; text-align: center;
-        opacity: 0; transform: translateY(12px); transition: opacity .25s ease, transform .25s ease; }
+        opacity: 0; transform: translateY(12px); transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease); }
   .cp.cp-in { opacity: 1; transform: none; }
   .cp[hidden] { display: none; }
   .cp-x { position: absolute; top: 2px; right: 2px; width: 24px; height: 24px; border: 0; background: none;

@@ -344,7 +344,7 @@ export const prerender = true;
     border: 1px solid var(--rule);
     border-radius: 999px;
     cursor: pointer;
-    transition: background 0.15s, border-color 0.15s, color 0.15s;
+    transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
   }
   .blog-filter-chip:hover { background: var(--bg-warm); color: var(--ink); }
   .blog-filter-chip.is-active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
