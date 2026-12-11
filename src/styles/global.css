@@ -128,7 +128,7 @@ h2.section-h { font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; fon
 
 footer { background: var(--bg); color: var(--ink-soft); padding: 64px 0 32px; font-size: 14px; border-top: 1px solid var(--rule); }
 .foot-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 48px; padding-bottom: 48px; border-bottom: 1px solid var(--rule); }
-.foot-col h4, .foot-col h2.foot-h { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); margin-bottom: 16px; font-weight: 600; }
+.foot-col h4, .foot-col .foot-h { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--ink); margin-bottom: 16px; font-weight: 600; }
 .foot-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
 .foot-col a:hover { color: var(--ink); }
 .foot-brand p { margin-top: 16px; font-size: 13px; color: var(--ink-mute); }
@@ -2235,7 +2235,7 @@ html[data-theme="dark"] .foot-grid-6 {
   border-bottom-color: var(--rule);
 }
 html[data-theme="dark"] .foot-col h4,
-html[data-theme="dark"] .foot-col h2.foot-h {
+html[data-theme="dark"] .foot-col .foot-h {
   color: var(--ink);
 }
 html[data-theme="dark"] .foot-col a {
@@ -2696,7 +2696,7 @@ html[data-theme="dark"] .ltt-total {
 
 /* Sidebar/footer section labels are now <h2> (correct heading order for
    screen readers); keep the original small uppercase look. */
-h2.side-h, h2.foot-h { font-family: inherit; line-height: 1.4; }
+h2.side-h, .foot-h { font-family: inherit; line-height: 1.4; }
 
 h2.seo-tags-h { font-family: inherit; }
 .fh-program-tag { color: #8a5f38; }

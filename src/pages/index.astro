@@ -9,7 +9,7 @@ import RentalQuestionnaire from '../components/RentalQuestionnaire.astro';
 const BOOKING_URL = "https://cal.com/peter-law-c5lm9q";
 ---
 <BaseLayout
-  title="Toronto Rental Realtor, Peter Law | Bilingual Real Estate"
+  title="Toronto Rental Realtor, Peter Law | English & Chinese"
   description="Toronto rental realtor helping tenants get approved and moved in: full-service, search to keys. Bilingual (English · 中文). RECO-registered · 647-888-8472."
   hreflangAlternates={[
     { hreflang: 'x-default', href: 'https://www.realtorpeterlaw.com/' },
@@ -63,7 +63,7 @@ const BOOKING_URL = "https://cal.com/peter-law-c5lm9q";
           "url": "https://www.realtorpeterlaw.com/",
           "name": "Peter Law, Toronto Rental Realtor",
           "publisher": { "@id": "https://www.realtorpeterlaw.com/#agent" },
-          "inLanguage": ["en-CA", "zh-CN"]
+          "inLanguage": ["en-CA", "zh-CN", "fr-CA"]
         },
         {
           "@type": "LocalBusiness",
@@ -105,8 +105,7 @@ const BOOKING_URL = "https://cal.com/peter-law-c5lm9q";
   <section class="hero">
     <div class="wrap">
       <div class="hero-headline-block">
-        <div class="eyebrow">Toronto · Downtown · Waterfront</div>
-        <h1 class="hero-h">Toronto rentals, <em>handled the RIGHT way.</em></h1>
+        <h1 class="hero-h"><span class="eyebrow hero-kicker">Toronto Rental Realtor · Downtown · Waterfront</span>Toronto rentals, <em>handled the RIGHT way.</em></h1>
         <div class="hero-intent">
           <a href="/whats-my-home-worth" class="hero-intent-btn hero-intent-sell">I want to SELL<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a href="/buyer-guide" class="hero-intent-btn hero-intent-buy">I want to BUY<svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
