@@ -1347,18 +1347,6 @@ html[data-theme="dark"] .prose-body .callout-warning { background: #2e1f14; }
 .btn-warm:hover {
   transform: translateY(-1px);
   background: #d4a52d;
-  animation: btn-warm-flame 1.6s ease-in-out infinite;
-}
-@keyframes btn-warm-flame {
-  0%, 100% {
-    box-shadow: none;
-  }
-  50% {
-    box-shadow: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .btn-warm:hover { animation: none; box-shadow: none; }
 }
 .btn-warm:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
 @media (max-width: 480px) {
