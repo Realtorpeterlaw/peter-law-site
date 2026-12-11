@@ -56,31 +56,31 @@ const T = {
 <style>
   .cp { position: fixed; right: 16px; bottom: 16px; z-index: 900; width: 200px; max-width: calc(100vw - 24px);
         background: var(--surface, #fff); color: var(--ink, #1a1a1a); border: 1px solid var(--rule, #d8d4cc);
-        border-radius: 10px; box-shadow: none; padding: 10px 10px 10px; text-align: center;
+        border-radius: 2px; box-shadow: none; padding: 10px 10px 10px; text-align: center;
         opacity: 0; transform: translateY(12px); transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease); }
   .cp.cp-in { opacity: 1; transform: none; }
   .cp[hidden] { display: none; }
   .cp-x { position: absolute; top: 2px; right: 2px; width: 24px; height: 24px; border: 0; background: none;
-          font-size: 18px; line-height: 1; color: var(--ink-soft, #4a4a4a); cursor: pointer; border-radius: 6px; }
+          font-size: 18px; line-height: 1; color: var(--ink-soft, #4a4a4a); cursor: pointer; border-radius: 2px; }
   .cp-x:hover { color: var(--ink, #1a1a1a); }
   .cp-title { font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; font-size: 13px; line-height: 1.25; margin: 2px 16px 3px; }
   .cp-phone { display: inline-block; font-size: 16px; font-weight: 600; color: var(--ink, #1a1a1a); text-decoration: none; margin-bottom: 2px; }
   .cp-phone:hover { text-decoration: underline; }
   .cp-sub { font-size: 11px; color: var(--ink-soft, #4a4a4a); margin: 0 0 7px; }
   .cp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-  .cp-btns a { display: block; padding: 4px 4px; border: 1px solid var(--rule, #d8d4cc); border-radius: 6px; font-size: 12px;
+  .cp-btns a { display: block; padding: 4px 4px; border: 1px solid var(--rule, #d8d4cc); border-radius: 2px; font-size: 12px;
                font-weight: 500; color: var(--ink, #1a1a1a); text-decoration: none; background: var(--bg); }
   .cp-btns a:hover { border-color: var(--ink, #1a1a1a); }
   @media (max-width: 560px) { .cp { right: 10px; bottom: 10px; } }
   /* Desktop: 2x size */
   @media (min-width: 901px) {
-    .cp { width: 400px; padding: 20px; border-radius: 16px; }
+    .cp { width: 400px; padding: 20px; border-radius: 2px; }
     .cp-x { top: 6px; right: 6px; width: 40px; height: 40px; font-size: 30px; }
     .cp-title { font-size: 26px; margin: 4px 32px 6px; }
     .cp-phone { font-size: 32px; margin-bottom: 4px; }
     .cp-sub { font-size: 18px; margin: 0 0 14px; }
     .cp-btns { gap: 10px; }
-    .cp-btns a { padding: 10px 8px; font-size: 20px; border-radius: 10px; }
+    .cp-btns a { padding: 10px 8px; font-size: 20px; border-radius: 2px; }
   }
   @media (prefers-reduced-motion: reduce) { .cp { transition: none; } }
   @media print { .cp { display: none !important; } }

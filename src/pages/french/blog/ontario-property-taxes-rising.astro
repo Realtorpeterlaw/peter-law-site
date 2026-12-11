@@ -286,7 +286,7 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
     .qf-card {
       background: #fff;
       border: 1px solid var(--line, #e6e2dc);
-      border-radius: 14px;
+      border-radius: 2px;
       padding: 18px 20px;
       margin: 0 0 32px;
       display: grid;
@@ -310,7 +310,7 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
       padding: 20px 22px 16px;
       background: #fafaf7;
       border: 1px solid var(--line, #e6e2dc);
-      border-radius: 12px;
+      border-radius: 2px;
     }
     .bar-chart figcaption {
       font-family: 'Fraunces', Georgia, serif;
@@ -344,13 +344,13 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
     .bar-track {
       background: #ece7dd;
       height: 22px;
-      border-radius: 4px;
+      border-radius: 2px;
       overflow: hidden;
     }
     .bar-fill {
       display: block;
       height: 100%;
-      border-radius: 4px;
+      border-radius: 2px;
       transition: width var(--dur-slow) var(--ease);
     }
     .bar-fill-red { background: #c86a5c; }
@@ -381,7 +381,7 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
       margin: 24px 0 28px;
       background: #fafaf7;
       border: 1px solid var(--line, #e6e2dc);
-      border-radius: 14px;
+      border-radius: 2px;
     }
     .means-collapse > summary {
       cursor: pointer;
@@ -404,7 +404,7 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
       transition: transform var(--dur-fast) var(--ease);
     }
     .means-collapse[open] > summary::after { content: '−'; }
-    .means-collapse > summary:hover { background: rgba(0,0,0,0.02); border-radius: 14px 14px 0 0; }
+    .means-collapse > summary:hover { background: rgba(0,0,0,0.02); border-radius: 2px 2px 0 0; }
     .means-body {
       padding: 4px 22px 22px;
       display: grid;

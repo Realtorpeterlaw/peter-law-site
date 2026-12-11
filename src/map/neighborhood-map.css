@@ -669,7 +669,7 @@ html,body{margin:0;height:100%}
 body{font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);display:flex;flex-direction:column}
 .top{flex:none;display:none;align-items:center;gap:14px;padding:8px 14px;background:#16202b;color:#fff}
 .standalone .top{display:flex}
-.top a{color:#fff;text-decoration:none;font-size:13.5px;margin-left:auto;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.12);white-space:nowrap}
+.top a{color:#fff;text-decoration:none;font-size:13.5px;margin-left:auto;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.12);white-space:nowrap}
 .top a:hover,.top a:focus-visible{background:#fff;color:#16202b}
 .top b{font-size:16px;letter-spacing:.01em}
 .stage{flex:1;position:relative;min-height:0}
@@ -680,7 +680,7 @@ body{font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sa
 .leaflet-interactive:focus:not(:focus-visible),.leaflet-container:focus:not(:focus-visible),.leaflet-container :focus:not(:focus-visible){outline:none}
 .leaflet-container:focus-visible{outline:3px solid #2a56b0;outline-offset:-3px}
 .leaflet-container{-webkit-tap-highlight-color:transparent}
-.layers{position:absolute;z-index:1050;top:10px;right:10px;width:280px;max-width:calc(100vw - 20px);background:#fff;border-radius:12px;box-shadow:0 2px 14px rgba(0,0,0,.18);overflow:hidden}
+.layers{position:absolute;z-index:1050;top:10px;right:10px;width:280px;max-width:calc(100vw - 20px);background:#fff;border-radius:2px;box-shadow:0 2px 14px rgba(0,0,0,.18);overflow:hidden}
 .layers summary{list-style:none;cursor:pointer;background:#27323f;color:#fff;font-weight:700;font-size:13.5px;padding:9px 12px;display:flex;justify-content:space-between}
 .layers summary::-webkit-details-marker{display:none}
 .layers .lt-closed,.layers[open] .lt-closed{display:none}.layers:not([open]) .lt-open{display:none}.layers:not([open]) .lt-closed{display:inline}
@@ -692,19 +692,19 @@ body{font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sa
 .lbody label small{display:block;color:var(--mute);font-size:11.5px;line-height:1.3}
 .lbody input[type=checkbox]{width:17px;height:17px;margin:2px 0 0;flex:none}
 .views{display:flex;gap:6px;margin-top:8px}
-.views button{flex:1;font:inherit;font-size:13px;font-weight:600;padding:6px;border-radius:8px;border:1px solid #c5ccd4;background:#fff;cursor:pointer}
+.views button{flex:1;font:inherit;font-size:13px;font-weight:600;padding:6px;border-radius:2px;border:1px solid #c5ccd4;background:#fff;cursor:pointer}
 .views.jump{flex-wrap:wrap;margin-top:6px}
 .views.jump button{flex:1 1 46%;font-weight:500;font-size:12.5px;padding:5px 4px}
 #v-all{background:#e3e7ec;border-color:#c3cad3;font-weight:700}
 .views button.on,#v-all.on{background:#16202b;color:#fff;border-color:#16202b}
 .find{margin-top:8px;border-top:1px solid var(--line);padding-top:9px}
 .lbody .find-label{font-size:12px;font-weight:700;display:block;margin-bottom:4px;padding:0;cursor:default}
-.find input{width:100%;font:inherit;font-size:14px;padding:7px 9px;border:1px solid #c5ccd4;border-radius:8px}
-.legend{position:absolute;z-index:1040;left:10px;bottom:26px;background:#fff;border-radius:10px;box-shadow:0 2px 10px rgba(0,0,0,.16);padding:9px 11px;font-size:12.5px;display:none}
+.find input{width:100%;font:inherit;font-size:14px;padding:7px 9px;border:1px solid #c5ccd4;border-radius:2px}
+.legend{position:absolute;z-index:1040;left:10px;bottom:26px;background:#fff;border-radius:2px;box-shadow:0 2px 10px rgba(0,0,0,.16);padding:9px 11px;font-size:12.5px;display:none}
 .legend b{display:block;margin-bottom:4px}
-.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:6px;vertical-align:-1px}
 .legend small{display:block;color:var(--mute);margin-top:4px;max-width:210px;line-height:1.3}
-.note{position:absolute;z-index:1060;left:50%;transform:translateX(-50%);top:10px;background:#fff6e4;border:1px solid #e9c987;border-radius:9px;padding:6px 12px;font-size:12.5px;display:none;max-width:60%}
+.note{position:absolute;z-index:1060;left:50%;transform:translateX(-50%);top:10px;background:#fff6e4;border:1px solid #e9c987;border-radius:2px;padding:6px 12px;font-size:12.5px;display:none;max-width:60%}
 /* Map symbols (pins, carts, caps, bags, pacifiers) and the name labels are drawn on canvas by neighborhood-map.js
    (see "Map symbols and name labels" there: sprPin, sprSvg, sprText and the LB table hold their looks). */
 .glow-halo{stroke:#ffb400;stroke-opacity:.035;fill:none}
@@ -724,16 +724,16 @@ body{font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sa
 .zpop .leaflet-popup-content-wrapper{border-radius:12px;box-shadow:0 3px 16px rgba(0,0,0,.25)}
 .zpop .leaflet-popup-content{margin:11px 14px 12px;font:13px/1.35 "Segoe UI",system-ui,sans-serif}
 .zp b{display:block;font-size:14px;margin-right:14px}.zp span{display:block;color:#5d6976;font-size:12.5px;margin-top:2px}
-.zp button{display:block;width:100%;margin-top:9px;font:inherit;font-weight:700;font-size:13px;color:#fff;background:#16202b;border:0;border-radius:8px;padding:7px 10px;cursor:pointer}
-.cfind{width:100%;box-sizing:border-box;margin:8px 0 2px;padding:7px 9px;border:1px solid #cfd6de;border-radius:8px;font:inherit;font-size:13px}
-u.pre{text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#fff3d6;color:#8a5a00;border-radius:4px;padding:1px 5px;white-space:nowrap}
+.zp button{display:block;width:100%;margin-top:9px;font:inherit;font-weight:700;font-size:13px;color:#fff;background:#16202b;border:0;border-radius:2px;padding:7px 10px;cursor:pointer}
+.cfind{width:100%;box-sizing:border-box;margin:8px 0 2px;padding:7px 9px;border:1px solid #cfd6de;border-radius:2px;font:inherit;font-size:13px}
+u.pre{text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;background:#fff3d6;color:#8a5a00;border-radius:2px;padding:1px 5px;white-space:nowrap}
 .leaflet-tooltip.tt{font-weight:700;border-radius:7px;padding:3px 8px}
-.panel{position:absolute;z-index:1100;top:10px;left:10px;bottom:10px;width:370px;max-width:calc(100% - 20px);background:#fff;border-radius:14px;box-shadow:0 4px 22px rgba(0,0,0,.22);display:none;flex-direction:column;overflow:hidden}
+.panel{position:absolute;z-index:1100;top:10px;left:10px;bottom:10px;width:370px;max-width:calc(100% - 20px);background:#fff;border-radius:2px;box-shadow:0 4px 22px rgba(0,0,0,.22);display:none;flex-direction:column;overflow:hidden}
 .panel.open{display:flex}
 .scroll{overflow:auto;flex:1;min-height:0}
 .x{position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;border:0;background:#eef1f4;font-size:18px;cursor:pointer;line-height:1}
 .head{display:flex;gap:12px;align-items:center;padding:16px 46px 14px 16px;border-bottom:1px solid var(--line)}
-.badge{flex:none;min-width:56px;height:56px;border-radius:13px;color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center}
+.badge{flex:none;min-width:56px;height:56px;border-radius:2px;color:#fff;font-weight:800;font-size:19px;display:grid;place-items:center}
 .head h2{margin:0;font-size:16.5px;line-height:1.2}
 .comm{background:#f2f5f8;padding:10px 16px;font-size:13.5px;border-bottom:1px solid var(--line)}
 .comm b{display:block;font-size:14.5px}
@@ -741,7 +741,7 @@ u.pre{text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.04em;t
 h3{font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute);margin:0 0 9px;display:flex;justify-content:space-between}
 h3 span{letter-spacing:0;text-transform:none;font-weight:500}
 .chips{display:flex;flex-wrap:wrap;gap:5px}
-.chips span{font-size:12.5px;border:1px solid var(--line);border-radius:99px;padding:3px 10px;line-height:1.3}
+.chips span{font-size:12.5px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;line-height:1.3}
 .chips span.more{display:none}.chips.open span.more{display:inline-block}
 .chips span u{text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#7a5cd6;margin-left:3px}
 .sch summary{list-style:none;cursor:pointer}
@@ -764,12 +764,12 @@ ul.nb em{font-style:normal;color:#1a7f5a;font-weight:600;white-space:nowrap;font
 .nbg[open] summary b em{font-size:0}.nbg[open] summary b em::after{content:"hide";font-size:11px}
 .nbg[open] summary{margin-bottom:5px}
 .nbfor{margin:0 0 6px;font-size:13px}.nbsrc{margin:10px 0 0}
-.retry{font:inherit;font-size:12.5px;border:1px solid #c5ccd4;background:#fff;border-radius:7px;padding:2px 9px;cursor:pointer}
+.retry{font:inherit;font-size:12.5px;border:1px solid #c5ccd4;background:#fff;border-radius:2px;padding:2px 9px;cursor:pointer}
 .sg>b{display:block;font-size:12.5px;margin-bottom:6px}
 .sg>b i,.nbg summary b i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:6px;background:var(--b)}
 .b-P{--b:#2a56b0}.b-C{--b:#b97d16}.b-F{--b:#167a72}
 .chips button.all{background:#16202b;color:#fff;border-color:#16202b}
-.chips button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:99px;padding:3px 10px;cursor:pointer}
+.chips button{font:inherit;font-size:12.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:3px 10px;cursor:pointer}
 .chips button:hover,.chips button.on{background:#16202b;color:#fff;border-color:#16202b}
 .spot{display:grid;grid-template-columns:32px 1fr;gap:10px;align-items:center;padding:7px 0;border-top:1px solid var(--line)}
 .spot:first-of-type{border-top:0}
@@ -778,7 +778,7 @@ ul.nb em{font-style:normal;color:#1a7f5a;font-weight:600;white-space:nowrap;font
 .tag{font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;margin-right:6px;color:var(--t)}
 .t-park{--t:#2f8f4e}.t-shop{--t:#b25a9a}.t-culture{--t:#7a5cd6}.t-food{--t:#d2632b}.t-sport{--t:#1f86b8}.t-landmark{--t:#b08a12}
 ul.condos{list-style:none;margin:0;padding:0;display:grid;gap:6px}
-ul.condos li{border:1px solid var(--line);border-radius:9px;padding:7px 10px 7px 34px;font-size:13.5px;font-weight:600;line-height:1.25;position:relative;cursor:pointer}
+ul.condos li{border:1px solid var(--line);border-radius:2px;padding:7px 10px 7px 34px;font-size:13.5px;font-weight:600;line-height:1.25;position:relative;cursor:pointer}
 ul.condos li::before{content:"";position:absolute;left:11px;top:10px;width:12px;height:12px;box-sizing:border-box;background:#fff;border:3.5px solid #e0245e;border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
 ul.condos li.k-loft::before{border-color:#7b3fbf}ul.condos li.k-pre::before{border-color:#aab1ba}
 ul.condos li.nopin{cursor:default}ul.condos li.nopin::before{display:none}
@@ -786,11 +786,11 @@ ul.condos li.hot,ul.condos li:hover:not(.nopin){background:#fff3d6;border-color:
 /* the condo chosen on the map: a soft, still glow so it is easy to spot in the list */
 /* a school or park found with the search box */
 .chips span.found,.spot.found{background:#fff3d6;border-color:#e2a33a;box-shadow:0 0 0 3px rgba(255,180,0,.28),0 0 14px rgba(255,180,0,.55)}
-.spot.found{border-radius:8px;padding-left:6px;padding-right:6px}
+.spot.found{border-radius:2px;padding-left:6px;padding-right:6px}
 ul.condos li.picked{background:#fff3d6;border-color:#e2a33a;box-shadow:0 0 0 3px rgba(255,180,0,.28),0 0 16px rgba(255,180,0,.55)}
 ul.condos li div+div{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
 .sort{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin:-2px 0 9px}
-.sort select{font:inherit;font-size:13px;color:var(--ink);padding:4px 6px;border:1px solid #c5ccd4;border-radius:7px;background:#fff;flex:1;min-width:0}
+.sort select{font:inherit;font-size:13px;color:var(--ink);padding:4px 6px;border:1px solid #c5ccd4;border-radius:2px;background:#fff;flex:1;min-width:0}
 ul.condos small.nw{color:var(--mute);margin-top:2px}
 ul.condos small.wk{color:#1a7f5a;font-weight:600;margin-top:2px}
 ul.condos em{font-style:normal;font-weight:400;color:#b97d16;font-size:11.5px}
@@ -802,7 +802,7 @@ ul.condos small{display:block;font-weight:400;color:var(--mute);font-size:12px}
 @media (max-width:720px){
  .top b{font-size:14px}.top a{padding:5px 9px;font-size:12.5px}.top-long{display:none}
  .layers{width:262px}.lbody label{font-size:12.5px;gap:6px}.lcols{gap:6px}
- .panel{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;height:58%;border-radius:16px 16px 0 0}
+ .panel{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;height:58%;border-radius:2px 2px 0 0}
  .note{max-width:90%;top:56px}
  .leaflet-control-attribution{font-size:9.5px}
  .legend{bottom:44px}

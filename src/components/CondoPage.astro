@@ -238,7 +238,7 @@ const jsonLd = {
 
 <style>
   .nb-hero { padding-bottom: 28px; }
-  .nb-legend { list-style: none; margin: 4px 0 0; display: inline-grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 10px 28px; font-size: 17px; color: var(--ink-soft); padding: 12px 20px; border: 3px solid #1f3a2d; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px #b8975a; }
+  .nb-legend { list-style: none; margin: 4px 0 0; display: inline-grid; grid-template-columns: repeat(2, auto); justify-content: start; gap: 10px 28px; font-size: 17px; color: var(--ink-soft); padding: 12px 20px; border: 3px solid #1f3a2d; border-radius: 2px; background: var(--surface); box-shadow: inset 0 0 0 1px #b8975a; }
   .nb-legend-icon { flex: none; }
   .nb-legend li:nth-child(-n+3) { grid-column: 1; }
   .nb-legend li:nth-child(n+4) { grid-column: 2; }
@@ -251,9 +251,9 @@ const jsonLd = {
   .nb-legend-dots { display: inline-flex; gap: 4px; }
   .nb-legend-dots i { display: block; width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.25); }
   .nb-map-section { padding: 0 0 8px; }
-  .nb-frame { position: relative; border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; background: #cfe3ee; box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.35); }
+  .nb-frame { position: relative; border: 1px solid var(--rule); border-radius: 2px; overflow: hidden; background: #cfe3ee; box-shadow: 0 10px 30px -18px rgba(0, 0, 0, 0.35); }
   .nb-frame iframe { display: block; width: 100%; height: min(78vh, 820px); min-height: 520px; border: 0; }
-  .nb-fullscreen { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; font-weight: 700; background: #1f3a2d; color: #f4ecd8; border: 1.5px solid #b8975a; border-radius: 14px; letter-spacing: 0.02em; box-shadow: 0 6px 16px -10px rgba(31, 58, 45, 0.7); transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+  .nb-fullscreen { display: inline-flex; align-items: center; gap: 10px; margin: 0 0 16px; font-weight: 700; background: #1f3a2d; color: #f4ecd8; border: 1.5px solid #b8975a; border-radius: 2px; letter-spacing: 0.02em; box-shadow: 0 6px 16px -10px rgba(31, 58, 45, 0.7); transition: background var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
   .nb-fullscreen:hover { background: #16291f; border-color: #cdb07a; color: #fbf5e6; }
   .nb-fullscreen:focus-visible { outline: 3px solid #b8975a; outline-offset: 3px; }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
@@ -281,7 +281,7 @@ const jsonLd = {
 
   @media (max-width: 720px) {
     .nb-legend { gap: 10px 18px; font-size: 15px; padding: 10px 14px; }
-    .nb-frame { border-radius: 8px; }
+    .nb-frame { border-radius: 2px; }
     .nb-frame iframe { height: 72vh; min-height: 440px; }
     .nb-rent { padding: 32px 0 52px; }
     .nb-rent-lead { font-size: 16px; }
