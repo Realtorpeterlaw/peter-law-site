@@ -430,7 +430,7 @@ body.zh .serif, body.zh h1, body.zh h2, body.zh h3 { font-family: 'Fraunces', 'P
   position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
   color: var(--ink-mute); font-size: 12px; pointer-events: none;
 }
-.input-suffix > input { padding-right: 52px !important; }
+.input-suffix > input { padding-right: 52px; }
 
 .calc-result { background: var(--bg-warm); padding: 28px 32px; border-radius: 2px; margin-top: 28px; }
 .calc-result-main { font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; font-weight: 500; font-size: 34px; line-height: 1.1; color: var(--ink); margin-bottom: 8px; }
@@ -787,7 +787,7 @@ body.mobile-menu-open { overflow: hidden; }
 /* Why-points footnote */
 
 /* Keep specific characters in their original case despite parent text-transform */
-.nocase { text-transform: none !important; }
+.nocase { text-transform: none; }
 
 /* Proof number as link (e.g. "EN · 中文" linking to language site) */
 .proof-num-link { color: inherit; text-decoration: none; transition: text-decoration var(--dur-fast) var(--ease); }
@@ -1547,14 +1547,14 @@ details summary:focus-visible {
     --ink: #000000; --ink-soft: #222222; --ink-mute: #444444;
     --rule: #cccccc;
   }
-  html, body { background: var(--surface) !important; color: var(--ink) !important; }
+  html, body { background: var(--surface); color: var(--ink); }
 
   /* Kill chrome that doesn't belong on paper */
-  header, footer, .topbar, .mobile-menu, .mobile-menu-toggle, .cta-section, .head-cta, .head-cta-call, .head-cta-desktop, .skip-link, .btn-primary, .btn-warm, .newsletter-form, .dropdown-menu, .dropdown-trigger .caret, .prose-side, .rental-tour, .tour-card, .tour-play-btn, .deals-arrow, .deals-dots, .deals-footer, .back-link, vercel-analytics, iframe, video, .hp-field { display: none !important; }
+  header, footer, .topbar, .mobile-menu, .mobile-menu-toggle, .cta-section, .head-cta, .head-cta-call, .head-cta-desktop, .skip-link, .btn-primary, .btn-warm, .newsletter-form, .dropdown-menu, .dropdown-trigger .caret, .prose-side, .rental-tour, .tour-card, .tour-play-btn, .deals-arrow, .deals-dots, .deals-footer, .back-link, vercel-analytics, iframe, video, .hp-field { display: none; }
 
   /* Article body: full-width flow, no grid */
-  .prose-grid { display: block !important; }
-  .prose-body { max-width: 100% !important; padding: 0 !important; }
+  .prose-grid { display: block; }
+  .prose-body { max-width: 100%; padding: 0; }
 
   /* Print-safe typography */
   body { font-family: Georgia, 'Times New Roman', serif; font-size: 11pt; line-height: 1.5; }
@@ -1563,34 +1563,34 @@ details summary:focus-visible {
   h2 { font-size: 15pt; margin: 16pt 0 6pt; }
   h3 { font-size: 12pt; margin: 12pt 0 4pt; }
   p, li { orphans: 3; widows: 3; }
-  a { color: var(--ink) !important; text-decoration: underline; }
+  a { color: var(--ink); text-decoration: underline; }
   /* Show the URL after each anchor for printed reference */
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; color: var(--ink); word-break: break-all; }
   a[href^="/"]::after   { content: " (realtorpeterlaw.com" attr(href) ")"; font-size: 9pt; color: var(--ink); }
   a[href^="mailto:"]::after, a[href^="tel:"]::after { content: ""; }
 
   /* Calculators: keep inputs + outputs visible, plain-styled */
-  .calc, .rcc, .ac-input-group, .mc-row, [class^="cmhc-"], [class^="ltt-"] { border: 0 !important; box-shadow: none !important; }
+  .calc, .rcc, .ac-input-group, .mc-row, [class^="cmhc-"], [class^="ltt-"] { border: 0; box-shadow: none; }
   input, select, textarea {
-    border: 1px solid var(--rule) !important; background: var(--surface) !important; color: var(--ink) !important;
-    padding: 4pt 6pt !important; font-family: inherit !important;
+    border: 1px solid var(--rule); background: var(--surface); color: var(--ink);
+    padding: 4pt 6pt; font-family: inherit;
   }
   .ac-verdict-title, .ac-verdict-sub, [data-output], [data-cash] { color: var(--ink) !important; font-weight: 600; }
 
   /* Callouts: simple bordered box */
-  .callout { background: var(--surface) !important; border: 1px solid var(--rule) !important; padding: 8pt 10pt !important; margin: 8pt 0 !important; }
+  .callout { background: var(--surface); border: 1px solid var(--rule); padding: 8pt 10pt; margin: 8pt 0; }
   .legal-note { border-top: 1px solid var(--rule); padding-top: 6pt; margin-top: 12pt; font-size: 9.5pt; color: var(--ink); }
 
   /* Details collapsibles: open every one for print */
-  details { border: 0 !important; }
-  details > summary { list-style: none !important; font-weight: 600; font-size: 12pt; margin: 10pt 0 4pt; page-break-after: avoid; }
-  details[open] > *, details > * { display: block !important; }
-  details > summary::after { content: "" !important; }
+  details { border: 0; }
+  details > summary { list-style: none; font-weight: 600; font-size: 12pt; margin: 10pt 0 4pt; page-break-after: avoid; }
+  details[open] > *, details > * { display: block; }
+  details > summary::after { content: ""; }
 
   /* Tables */
   table { border-collapse: collapse; width: 100%; margin: 8pt 0; page-break-inside: avoid; }
   th, td { border: 1px solid var(--rule); padding: 4pt 6pt; text-align: left; font-size: 10pt; }
-  th { background: var(--surface) !important; font-weight: 600; }
+  th { background: var(--surface); font-weight: 600; }
 
   /* Charts, tour videos, iframes */
   img.chart, canvas { max-width: 100%; page-break-inside: avoid; }
@@ -1789,9 +1789,9 @@ html[data-theme="dark"] .mc-collapsible-body {
 }
 html[data-theme="dark"] .mc-row input,
 html[data-theme="dark"] .mc-row select {
-  background: var(--bg-warm) !important;
-  border-color: var(--rule) !important;
-  color: var(--ink) !important;
+  background: var(--bg-warm);
+  border-color: var(--rule);
+  color: var(--ink);
 }
 
 /* ALL Calculator + shared calc container */
@@ -1827,9 +1827,9 @@ html[data-theme="dark"] .calc-field textarea:focus {
 /* ac-* (ALL Calculator specific) input group */
 html[data-theme="dark"] .ac-input-group input,
 html[data-theme="dark"] .ac-input-group select {
-  background: var(--bg-warm) !important;
-  border-color: var(--rule) !important;
-  color: var(--ink) !important;
+  background: var(--bg-warm);
+  border-color: var(--rule);
+  color: var(--ink);
 }
 html[data-theme="dark"] .ac-input-group input:focus,
 html[data-theme="dark"] .ac-input-group select:focus {
@@ -1941,9 +1941,9 @@ html[data-theme="dark"] .legal-note {
 /* Rental quiz on homepage */
 html[data-theme="dark"] .quiz-field select,
 html[data-theme="dark"] .quiz-field input {
-  background: var(--bg-warm) !important;
-  border-color: var(--rule) !important;
-  color: var(--ink) !important;
+  background: var(--bg-warm);
+  border-color: var(--rule);
+  color: var(--ink);
 }
 html[data-theme="dark"] .quiz-field select:focus,
 html[data-theme="dark"] .quiz-field input:focus {
@@ -1959,9 +1959,9 @@ html[data-theme="dark"] .quiz-hint {
 
 /* Newsletter input */
 html[data-theme="dark"] .newsletter-form input[type="email"] {
-  background: var(--bg-warm) !important;
-  border-color: var(--rule) !important;
-  color: var(--ink) !important;
+  background: var(--bg-warm);
+  border-color: var(--rule);
+  color: var(--ink);
 }
 html[data-theme="dark"] .newsletter-form input[type="email"]:focus {
   border-color: var(--accent) !important;
@@ -1969,9 +1969,9 @@ html[data-theme="dark"] .newsletter-form input[type="email"]:focus {
 
 /* Blog search */
 html[data-theme="dark"] .blog-search input {
-  background: var(--bg-warm) !important;
-  border-color: var(--rule) !important;
-  color: var(--ink) !important;
+  background: var(--bg-warm);
+  border-color: var(--rule);
+  color: var(--ink);
 }
 
 /* Sale History past-deal cards */
@@ -2547,7 +2547,7 @@ html[data-theme="dark"] .ltt-total {
 
   /* Before / after 3-column */
   .fh-before-after { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; }
-  @media (max-width: 900px) { .fh-before-after { grid-template-columns: 1fr !important; } }
+  @media (max-width: 900px) { .fh-before-after { grid-template-columns: 1fr; } }
   .fh-ba-col { background: var(--surface); border: 1px solid var(--rule); border-radius: 2px; padding: 18px; }
   .fh-ba-title { font-family: 'Fraunces', Georgia, serif; font-weight: 500; font-size: 16px; color: var(--ink); padding-bottom: 8px; border-bottom: 1px solid var(--rule); margin-bottom: 12px; }
   .fh-ba-col ul { list-style: none; padding: 0; margin: 0; }
@@ -2576,7 +2576,7 @@ html[data-theme="dark"] .ltt-total {
   .fh-formula-op { flex: 0 0 auto; font-size: 18px; }
   .fh-stat-num { font-size: 26px; }
   .fh-stat-label { font-size: 10.5px; letter-spacing: 0.10em; }
-  .fh-program-grid { grid-template-columns: 1fr !important; }
+  .fh-program-grid { grid-template-columns: 1fr; }
   .fh-house-card p, .fh-program-card p, .fh-ba-col li { font-size: 13px; }
   .fh-closing-row { flex-wrap: wrap; padding: 10px 14px; gap: 4px; }
   .fh-closing-row span:last-child { font-size: 12px; }
@@ -2588,7 +2588,7 @@ html[data-theme="dark"] .ltt-total {
   .fh-formula-op { display: none; }
   .fh-house-icon { width: 40px; height: 40px; }
   /* At very narrow widths drop to 1 col — 2 cols is too cramped */
-  .fh-house-grid { grid-template-columns: 1fr !important; }
+  .fh-house-grid { grid-template-columns: 1fr; }
 }
 /* FH GUIDE STYLES END */
 
@@ -2600,9 +2600,9 @@ html[data-theme="dark"] .ltt-total {
   .fh-stats-grid,
   .fh-dp-row,
   .fh-cost-row,
-  .fh-program-grid { grid-template-columns: 1fr !important; }
+  .fh-program-grid { grid-template-columns: 1fr; }
   /* fh-house-grid intentionally stays 2-col — see 540px rule above */
-  .fh-house-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }
+  .fh-house-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
 }
 /* Divider between real-estate credentials and other credentials on About page */
 .creds-divider { border: 0; border-top: 1px dashed var(--rule); margin: 12px 0; max-width: 320px; }

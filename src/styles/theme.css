@@ -124,8 +124,8 @@ h1, h2, h3, h4, h5, h6 { color: var(--ink); }
 .quiz-form, .bq-form, .callout, .card, .b60-section-toggle, details.b60-section-toggle,
 .cp, .tour-card, .tour-play-btn, .sale-card, .deal-card, .boc-widget, .proof-bar,
 .oesp-table, table, .ci-form, .id-example, .id-col, .id-split-col, .id-checklist, .sc-table-wrap {
-  box-shadow: none !important;
-  background-image: none !important;
+  box-shadow: none;
+  background-image: none;
 }
 
 /* ---------- Buttons ---------- */
@@ -292,9 +292,9 @@ html[data-theme="dark"] .callout, html[data-theme="dark"] .prose-body .callout {
    The gold is a deliberate exception to the palette, used only here. */
 :root { --toggle-bg: #D4A52D; --toggle-border: #B8881A; --toggle-thumb: #FFFDF5; --toggle-icon: #3A2C05; }
 .theme-toggle, .theme-toggle:hover, html[data-theme="dark"] .theme-toggle, html[data-theme="dark"] .theme-toggle:hover {
-  background: var(--toggle-bg) !important; background-image: none !important; border: 1px solid var(--toggle-border) !important; box-shadow: none !important;
+  background: var(--toggle-bg); background-image: none; border: 1px solid var(--toggle-border); box-shadow: none;
 }
-.theme-toggle-thumb { background: var(--toggle-thumb) !important; box-shadow: none !important; }
+.theme-toggle-thumb { background: var(--toggle-thumb); box-shadow: none; }
 .theme-toggle-icon-sun, .theme-toggle-icon-moon, html[data-theme="dark"] .theme-toggle-icon-sun, html[data-theme="dark"] .theme-toggle-icon-moon { color: var(--toggle-icon) !important; filter: none; text-shadow: none; }
 .theme-toggle:focus-visible { outline: 2px solid var(--peri); outline-offset: 3px; }
 
@@ -361,13 +361,13 @@ html[data-theme="dark"] .blog-card-glow { animation-name: blog-aura-dark !import
 /* Property-tax post: flat bars */
 .bar-chart, .qf-card, .means-collapse { background: var(--paper) !important; border-color: var(--rule) !important; }
 .bar-track { background: var(--surface) !important; }
-.bar-fill { background-image: none !important; }
-.bar-fill-red { background: var(--negative) !important; }
+.bar-fill { background-image: none; }
+.bar-fill-red { background: var(--negative); }
 .bar-fill-green { background: var(--indigo) !important; }
 .bar-fill-blue { background: var(--indigo) !important; }
 .bar-fill-tan { background: var(--peri) !important; }
-.qf-label { color: var(--dim) !important; }
-.qf-val { color: var(--ink) !important; }
+.qf-label { color: var(--dim); }
+.qf-val { color: var(--ink); }
 .prose-body hr, .rm-section-divider { border-color: var(--rule) !important; }
 
 /* Buyer guide: PITI chart */
@@ -395,28 +395,28 @@ html[data-theme="dark"] .blog-card-glow { animation-name: blog-aura-dark !import
 .tou-tier-label, .tou-tier-sub { color: var(--dim); }
 
 /* Formula boxes (HELOC, FHSA…): dark result band */
-.heloc-formula-result { background: var(--band-bg) !important; color: var(--band-fg) !important; }
+.heloc-formula-result { background: var(--band-bg); color: var(--band-fg); }
 .heloc-formula-result .heloc-formula-label, .heloc-formula-result .heloc-formula-sub { color: var(--band-dim) !important; }
 
 /* Mortgage, refinance and rent-vs-buy calculators: payment band */
-.mc-row.mc-payment { background: var(--band-bg) !important; color: var(--band-fg) !important; }
+.mc-row.mc-payment { background: var(--band-bg); color: var(--band-fg); }
 .mc-row.mc-payment label, .mc-row.mc-payment .freq, .mc-stress-cell.base .rate, .mc-stress-cell.base .delta { color: var(--band-dim) !important; }
 .mc-collapsible { background: var(--paper) !important; border-color: var(--rule) !important; }
 .mc-explainer-cta { border-color: var(--rule) !important; }
-.mc-explainer-cta a { color: var(--indigo) !important; }
+.mc-explainer-cta a { color: var(--indigo); }
 
 /* Rent-vs-buy: verdict and chart key */
 .rvb-verdict, .rvb-verdict-buy, .rvb-verdict-rent { background: var(--surface) !important; color: var(--ink) !important; border-color: var(--rule) !important; }
 .rvb-verdict-buy { border-left: 3px solid var(--indigo) !important; }
 .rvb-verdict-rent { border-left: 3px solid var(--peri) !important; }
-.rvb-chart-swatch { border-radius: 2px !important; }
+.rvb-chart-swatch { border-radius: 2px; }
 .rvb-chart-swatch-buy { background: var(--indigo) !important; }
 .rvb-chart-swatch-rent { background: var(--peri) !important; }
 .rvb-chart-swatch-equity { background: var(--peri) !important; opacity: .35; }
 
 /* Rental and buy calculators: verdicts and affordability meter */
 .rc-verdict, .rc-verdict-green, .rc-verdict-yellow, .rc-verdict-red,
-.ac-verdict-yellow { background: var(--surface) !important; border-color: var(--rule) !important; color: var(--ink) !important; }
+.ac-verdict-yellow { background: var(--surface); border-color: var(--rule); color: var(--ink); }
 .rc-verdict-green { border-left: 3px solid var(--positive) !important; }
 .rc-verdict-red { border-left: 3px solid var(--negative) !important; }
 .rc-verdict-yellow, .ac-verdict-yellow { border-left: 3px solid var(--peri) !important; }
@@ -425,27 +425,27 @@ html[data-theme="dark"] .blog-card-glow { animation-name: blog-aura-dark !import
 .rc-verdict-yellow .rc-verdict-icon, .rc-verdict .rc-verdict-icon { color: var(--peri) !important; }
 .ac-verdict-yellow .ac-verdict-dot { background: var(--peri) !important; }
 .rc-meter-fill.tier-yellow { background: var(--peri) !important; }
-.rc-meter-tiers .tier-tight, .tier-tight { color: var(--peri) !important; }
-.rc-meter-tick { background: var(--dim) !important; }
+.rc-meter-tiers .tier-tight, .tier-tight { color: var(--peri); }
+.rc-meter-tick { background: var(--dim); }
 .rc-hint-note { border-left-color: var(--peri) !important; }
 
 /* Rent-control calculator */
 .rcc, .rcc-out-card, .rcc-input-prefix { background: var(--paper) !important; background-image: none !important; border-color: var(--rule) !important; }
 .rcc-out-primary, html[data-theme="dark"] .rcc-out-primary { background: var(--surface) !important; background-image: none !important; }
-.rcc-fine { border-color: var(--rule) !important; }
+.rcc-fine { border-color: var(--rule); }
 
 /* Rental tour videos: frames stay black (video), text and play button from tokens */
-.tour-play-hint { color: var(--band-dim) !important; }
-.tour-play-icon { background: var(--btn-fg) !important; color: var(--btn-bg) !important; box-shadow: none !important; }
+.tour-play-hint { color: var(--band-dim); }
+.tour-play-icon { background: var(--btn-fg); color: var(--btn-bg); box-shadow: none; }
 
 /* Theme switch icon colour */
-.theme-toggle { color: var(--toggle-icon) !important; }
+.theme-toggle { color: var(--toggle-icon); }
 
 /* Top bar (email · phone · languages · switch): dark blue-purple #23264A, Peter's choice (Dec 2026).
    Same in light and dark mode, light text. */
 :root, :root[data-theme="dark"], html[data-theme="dark"] { --topbar-bg: #23264A; --topbar-fg: #FFFFFF; --topbar-dim: #F4F4F2; --topbar-rule: #565B92; }
 .topbar, html[data-theme="dark"] .topbar { background: var(--topbar-bg) !important; color: var(--topbar-dim) !important; border-bottom: 1px solid var(--topbar-rule) !important; }
-.topbar a, .topbar-left a, html[data-theme="dark"] .topbar a { color: var(--topbar-dim) !important; }
+.topbar a, .topbar-left a, html[data-theme="dark"] .topbar a { color: var(--topbar-dim); }
 .topbar a:hover, .topbar-left a:hover { color: var(--topbar-fg) !important; }
 .topbar-left > * + *::before, .topbar .lang-sep, .topbar .dot { color: var(--topbar-rule) !important; }
 
@@ -486,7 +486,7 @@ html[data-theme="dark"] .affiliations-list a.aff-logo-link, html[data-theme="dar
   background: #FFFFFF; border: 2px solid transparent; border-radius: 2px;
 }
 .affiliations-list a.aff-logo-link:hover, .affiliations-list a.aff-logo-link:focus-visible { border-color: var(--peri) !important; }
-.aff-logo { display: block; width: auto; height: 46px; filter: none !important; }
+.aff-logo { display: block; width: auto; height: 46px; filter: none; }
 .aff-logo-trreb { height: 40px; }
 @media (max-width: 420px) {
   .affiliations-list a.aff-logo-link { height: 48px; padding: 4px 6px; }
@@ -497,7 +497,7 @@ html[data-theme="dark"] .affiliations-list a.aff-logo-link, html[data-theme="dar
 :root { --star-gold: var(--accent-gold); }
 :root[data-theme="dark"], html[data-theme="dark"] { --accent-gold: #E0B640; --tag-sale: #4BC774; --tag-rent: #E35A72; --chart-pi: #F4F0E8; }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --accent-gold: #E0B640; --tag-sale: #4BC774; --tag-rent: #E35A72; --chart-pi: #F4F0E8; } }
-.gold-star, html[data-theme="dark"] .gold-star, .airbnb-stats .stat-num .star.gold-star, html[data-theme="dark"] .stat-num .star.gold-star { color: var(--star-gold) !important; }
+.gold-star, html[data-theme="dark"] .gold-star, .airbnb-stats .stat-num .star.gold-star, html[data-theme="dark"] .stat-num .star.gold-star { color: var(--star-gold); }
 
 /* Rental Calculator button under the Rental Questionnaire: gold, same gold as the theme switch */
 :root { --gold-btn-bg: #D4A52D; --gold-btn-hover: #C9961E; --gold-btn-fg: #2A1F03; --gold-btn-border: #B8881A; }
