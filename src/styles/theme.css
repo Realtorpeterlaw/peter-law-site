@@ -518,11 +518,11 @@ a.btn-warm.quiz-cta-warm:focus-visible { outline: 2px solid var(--ink); outline-
 }
 .hero-intent-btn svg { flex-shrink: 0; transition: transform var(--dur-fast) var(--ease); }
 .hero-intent-btn:hover svg { transform: translateX(3px); }
-.hero-intent-sell, .hero-intent-sell:visited { background: #2C3060; color: #FFFFFF; border-color: #2C3060; }
-.hero-intent-sell:hover { background: #23264A; color: #FFFFFF; }
+.hero-intent-sell, .hero-intent-sell:visited { background: #7A1F2B; color: #FFFFFF; border-color: #7A1F2B; }   /* burgundy */
+.hero-intent-sell:hover { background: #631823; color: #FFFFFF; }
 .hero-intent-buy, .hero-intent-buy:visited { background: #2E4A3A; color: #F4F1E8; border-color: #2E4A3A; }
 .hero-intent-buy:hover { background: #243C2F; color: #F4F1E8; }
-html[data-theme="dark"] .hero-intent-sell { border-color: var(--peri); }
+html[data-theme="dark"] .hero-intent-sell { border-color: #B5505E; }
 html[data-theme="dark"] .hero-intent-buy { border-color: #5E8A72; }
 .hero-intent-btn:focus-visible { outline: 2px solid var(--peri); outline-offset: 3px; }
 @media (max-width: 720px) {
