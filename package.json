@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "astro dev",
     "start": "astro dev",
-    "build": "astro build && node scripts/purge-css.mjs",
+    "build": "node scripts/lint-colours.mjs && astro build && node scripts/purge-css.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "test:smoke": "playwright test",
@@ -15,7 +15,8 @@
     "bundle-report": "node scripts/bundle-report.mjs",
     "build:astro": "astro build",
     "purge-css": "node scripts/purge-css.mjs",
-    "lastmod": "node scripts/gen-lastmod.mjs"
+    "lastmod": "node scripts/gen-lastmod.mjs",
+    "lint:colours": "node scripts/lint-colours.mjs"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.3",
