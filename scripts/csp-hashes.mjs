@@ -11,15 +11,19 @@
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { join, resolve } from 'node:path';
+import { existsSync } from 'node:fs';
 
-const ROOT = resolve('dist');
+// On Vercel the Astro adapter has already copied dist/ to .vercel/output/static (what actually gets served),
+// so both copies are updated.
+const ROOTS = [resolve('dist'), resolve('.vercel/output/static')].filter((d) => existsSync(d));
 const SOURCES = ["'self'", 'https://va.vercel-scripts.com'];
 const walk = async (d) => (await Promise.all((await readdir(d, { withFileTypes: true }))
   .map((e) => e.isDirectory() ? walk(join(d, e.name)) : [join(d, e.name)]))).flat();
 
 let pages = 0, scripts = 0;
-for (const file of (await walk(ROOT)).filter((f) => f.endsWith('.html'))) {
+for (const ROOT of ROOTS) for (const file of (await walk(ROOT)).filter((f) => f.endsWith('.html'))) {
   let html = await readFile(file, 'utf8');
+  if (html.includes('<meta http-equiv="Content-Security-Policy"')) continue;   // already done
   const hashes = new Set();
   for (const m of html.matchAll(/<script(?![^>]*\bsrc=)([^>]*)>([\s\S]*?)<\/script>/g)) {
     if (/type="application\/(ld\+)?json"/.test(m[1])) continue;      // data, never executed
@@ -35,4 +39,4 @@ for (const file of (await walk(ROOT)).filter((f) => f.endsWith('.html'))) {
   await writeFile(file, html);
   pages++; scripts += hashes.size;
 }
-console.log(`Script lock-down: ${pages} pages, ${scripts} inline scripts allowed by hash`);
+console.log(`Script lock-down: ${pages} pages in ${ROOTS.length} output folder(s), ${scripts} inline scripts allowed by hash`);
