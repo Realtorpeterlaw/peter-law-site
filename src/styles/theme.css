@@ -562,3 +562,7 @@ h1.hero-h .hero-kicker { display: block; font-family: 'Inter', 'Inter Fallback',
   .topbar-right .lang-sep:last-of-type { display: none; }
   .topbar-right .theme-toggle { grid-column: 1 / -1; justify-self: end; }
 }
+
+/* Rental Questionnaire: "Other" location opens a work-address field under the tick boxes */
+.quiz-other-wrap { margin-top: 12px; display: grid; gap: 6px; }
+.quiz-other-wrap[hidden] { display: none; }
