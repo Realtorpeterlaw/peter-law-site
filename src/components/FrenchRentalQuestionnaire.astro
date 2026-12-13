@@ -39,15 +39,7 @@ const { id = 'rental-questionnaire', subject = 'New Rental Questionnaire (French
     </div>
     <div class="quiz-field">
       <label for="quiz-budget">Budget / mois*</label>
-      <select id="quiz-budget" name="budget" required>
-        <option value="">Sélectionner…</option>
-        <option>Moins de 2 000 $</option>
-        <option>2 000 $ à 2 500 $</option>
-        <option>2 500 $ à 3 000 $</option>
-        <option>3 000 $ à 3 500 $</option>
-        <option>3 500 $ à 4 500 $</option>
-        <option>4 500 $ et plus</option>
-      </select>
+      <input id="quiz-budget" name="budget" type="text" required autocomplete="off" placeholder="p. ex. 2 000 $ à 2 200 $">
     </div>
     <div class="quiz-field">
       <label for="quiz-movein">Date d'emménagement*</label>
@@ -66,18 +58,15 @@ const { id = 'rental-questionnaire', subject = 'New Rental Questionnaire (French
       <label>Secteur souhaité* <span class="quiz-hint">(cochez toutes les options qui s'appliquent)</span></label>
       <div class="quiz-checkboxes" data-checkbox-group="location">
         <label class="quiz-check"><input type="checkbox" name="location[]" value="Downtown Toronto (Yonge &amp; Dundas St)"> Centre-ville de Toronto (Yonge &amp; Dundas)</label>
-        <label class="quiz-check"><input type="checkbox" name="location[]" value="King West / Liberty Village"> King West / Liberty Village</label>
         <label class="quiz-check"><input type="checkbox" name="location[]" value="Yonge & Bloor / Yorkville"> Yonge & Bloor / Yorkville</label>
-        <label class="quiz-check"><input type="checkbox" name="location[]" value="Waterfront / Harbourfront"> Bord de l'eau / Harbourfront</label>
-        <label class="quiz-check"><input type="checkbox" name="location[]" value="Yonge–Eglinton"> Yonge–Eglinton</label>
-        <label class="quiz-check"><input type="checkbox" name="location[]" value="East Toronto (Leslieville, East York)"> Est de Toronto (Leslieville, East York)</label>
-        <label class="quiz-check"><input type="checkbox" name="location[]" value="Markham / GTA North"> Markham / Nord du Grand Toronto</label>
-        <label class="quiz-check"><input type="checkbox" name="location[]" value="Walking distance to Subway Station"> À distance de marche d'une station de métro</label>
-        <label class="quiz-check"><input type="checkbox" name="location[]" value="Walking distance to Union Subway Station"> À distance de marche de la station Union</label>
         <label class="quiz-check"><input type="checkbox" name="location[]" value="Walking distance to UofT St. George"> À distance de marche de UofT St. George</label>
-        <label class="quiz-check"><input type="checkbox" name="location[]" value="Walking distance to Waterfront"> À distance de marche du bord de l'eau</label>
-        <label class="quiz-check"><input type="checkbox" name="location[]" value="Open to suggestions"> Ouvert aux suggestions</label>
+        <label class="quiz-check"><input type="checkbox" name="location[]" value="King West / Liberty Village"> King West / Liberty Village</label>
+        <label class="quiz-check"><input type="checkbox" name="location[]" value="Other (near work address)" data-other-toggle> Autre</label>
       </div>
+              <div class="quiz-other-wrap" hidden>
+                <label for="quiz-work-address">Indiquez l’adresse de travail près de laquelle vivre</label>
+                <input id="quiz-work-address" name="work_address" type="text" autocomplete="street-address" placeholder="p. ex. 100 King St W, Toronto" disabled>
+              </div>
     </div>
     <div class="quiz-field">
       <label for="quiz-first-name">Prénom*</label>
@@ -117,6 +106,11 @@ const { id = 'rental-questionnaire', subject = 'New Rental Questionnaire (French
 
 <script>
   document.querySelectorAll('form.quiz-form').forEach(function(form){
+    var other = form.querySelector('[data-other-toggle]'), wrap = form.querySelector('.quiz-other-wrap');
+    if (other && wrap) other.addEventListener('change', function(){
+      var f = wrap.querySelector('input'); wrap.hidden = !other.checked; f.disabled = !other.checked; f.required = other.checked;
+      if (other.checked) f.focus();
+    });
     form.addEventListener('submit', function(e){
       var cbs = form.querySelectorAll('input[name="location[]"]');
       if (cbs.length && ![].some.call(cbs, function(cb){ return cb.checked; })) {

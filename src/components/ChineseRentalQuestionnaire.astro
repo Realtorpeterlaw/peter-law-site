@@ -43,15 +43,7 @@ const { id = 'rental-questionnaire', subject = '新租房问卷 (中文版)' } =
             </div>
             <div class="quiz-field">
               <label for="quiz-budget">月预算*</label>
-              <select id="quiz-budget" name="budget" required>
-                <option value="">请选择…</option>
-                <option>$2,000 以下</option>
-                <option>$2,000 – $2,500</option>
-                <option>$2,500 – $3,000</option>
-                <option>$3,000 – $3,500</option>
-                <option>$3,500 – $4,500</option>
-                <option>$4,500 以上</option>
-              </select>
+              <input id="quiz-budget" name="budget" type="text" required autocomplete="off" placeholder="例如 $2,000 至 $2,200">
             </div>
             <div class="quiz-field">
               <label for="quiz-movein">入住日期*</label>
@@ -70,17 +62,14 @@ const { id = 'rental-questionnaire', subject = '新租房问卷 (中文版)' } =
               <label>偏好地区* <span class="quiz-hint">（可多选）</span></label>
               <div class="quiz-checkboxes" data-checkbox-group="location">
                 <label class="quiz-check"><input type="checkbox" name="location[]" value="多伦多市中心(Yonge &amp; Dundas 街)"> 多伦多市中心（Yonge &amp; Dundas 街）</label>
-                <label class="quiz-check"><input type="checkbox" name="location[]" value="King West / Liberty Village"> King West / Liberty Village</label>
                 <label class="quiz-check"><input type="checkbox" name="location[]" value="Yonge & Bloor / Yorkville"> Yonge & Bloor / Yorkville</label>
-                <label class="quiz-check"><input type="checkbox" name="location[]" value="湖滨 / Harbourfront"> 湖滨 / Harbourfront</label>
-                <label class="quiz-check"><input type="checkbox" name="location[]" value="Yonge–Eglinton"> Yonge–Eglinton</label>
-                <label class="quiz-check"><input type="checkbox" name="location[]" value="东多伦多 (Leslieville, East York)"> 东多伦多 (Leslieville, East York)</label>
-                <label class="quiz-check"><input type="checkbox" name="location[]" value="Markham / 大多伦多北部"> Markham / 大多伦多北部</label>
-                <label class="quiz-check"><input type="checkbox" name="location[]" value="步行可达地铁站"> 步行可达地铁站</label>
-                <label class="quiz-check"><input type="checkbox" name="location[]" value="步行可达 Union 车站"> 步行可达 Union 车站</label>
                 <label class="quiz-check"><input type="checkbox" name="location[]" value="步行可达多大 St. George 校区"> 步行可达多大 St. George 校区</label>
-                <label class="quiz-check"><input type="checkbox" name="location[]" value="步行可达湖滨"> 步行可达湖滨</label>
-                <label class="quiz-check"><input type="checkbox" name="location[]" value="欢迎建议"> 欢迎建议</label>
+                <label class="quiz-check"><input type="checkbox" name="location[]" value="King West / Liberty Village"> King West / Liberty Village</label>
+                <label class="quiz-check"><input type="checkbox" name="location[]" value="Other (near work address)" data-other-toggle> 其他</label>
+              </div>
+              <div class="quiz-other-wrap" hidden>
+                <label for="quiz-work-address">输入希望靠近的工作地址</label>
+                <input id="quiz-work-address" name="work_address" type="text" autocomplete="street-address" placeholder="例如 100 King St W, Toronto" disabled>
               </div>
             </div>
             <div class="quiz-field">
@@ -121,6 +110,11 @@ const { id = 'rental-questionnaire', subject = '新租房问卷 (中文版)' } =
 
 <script>
   document.querySelectorAll('form.quiz-form').forEach(function(form){
+    var other = form.querySelector('[data-other-toggle]'), wrap = form.querySelector('.quiz-other-wrap');
+    if (other && wrap) other.addEventListener('change', function(){
+      var f = wrap.querySelector('input'); wrap.hidden = !other.checked; f.disabled = !other.checked; f.required = other.checked;
+      if (other.checked) f.focus();
+    });
     form.addEventListener('submit', function(e){
       var cbs = form.querySelectorAll('input[name="location[]"]');
       if (cbs.length && ![].some.call(cbs, function(cb){ return cb.checked; })) {
