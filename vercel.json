@@ -105,6 +105,21 @@
   ],
   "redirects": [
     {
+      "source": "/rent-control",
+      "destination": "/for-renters",
+      "permanent": true
+    },
+    {
+      "source": "/chinese/rent-control",
+      "destination": "/chinese/for-renters",
+      "permanent": true
+    },
+    {
+      "source": "/french/rent-control",
+      "destination": "/french/for-renters",
+      "permanent": true
+    },
+    {
       "source": "/neighborhood",
       "destination": "/condo",
       "permanent": true
