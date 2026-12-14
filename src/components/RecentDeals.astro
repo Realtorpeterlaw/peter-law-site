@@ -53,7 +53,7 @@ const nextLabel = t.next;
               <div class="deal-status">{d.status}</div>
             </div>
             <div class="deal-rent">
-              <span class="deal-rent-amount">{d.rent}</span>
+              <span class="deal-rent-amount">{lang === 'fr' ? d.rent.replace(/^\$([\d,]+)$/, (_, n) => n.replace(/,/g, '\u202f') + '\u00a0$') : d.rent}</span>
               <span class="deal-rent-period">{d.period}</span>
             </div>
             <div class="deal-location">{d.intersection}</div>

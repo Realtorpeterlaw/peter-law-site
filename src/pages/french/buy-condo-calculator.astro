@@ -155,7 +155,7 @@ const hreflangAlternates = [
           <div id="cc-out" hidden>
             <div class="cc-headline">
               <div class="ac-headline-label">Votre coût mensuel estimé</div>
-              <div class="cc-headline-value" id="cc-total" data-output>$0</div>
+              <div class="cc-headline-value" id="cc-total" data-output>0 $</div>
               <div class="ac-headline-sub">Tout compris : hypothèque, frais de condo, taxes foncières, services publics et assurance. Exactement <span id="cc-total-cents">0,00 $</span> par mois.</div>
             </div>
 
@@ -166,42 +166,42 @@ const hreflangAlternates = [
             <div class="cc-sqft" id="cc-sqft-out" hidden>
               <div class="cc-sqft-h">Par pied carré</div>
               <div class="cc-sqft-grid">
-                <div class="cc-sqft-item"><span class="cc-sqft-label">Prix par pi²</span><strong id="cc-sqft-price">$0</strong></div>
-                <div class="cc-sqft-item"><span class="cc-sqft-label">Frais de condo par pi²</span><strong><span id="cc-sqft-fee">$0</span> <small>par mois</small></strong></div>
+                <div class="cc-sqft-item"><span class="cc-sqft-label">Prix par pi²</span><strong id="cc-sqft-price">0 $</strong></div>
+                <div class="cc-sqft-item"><span class="cc-sqft-label">Frais de condo par pi²</span><strong><span id="cc-sqft-fee">0 $</span> <small>par mois</small></strong></div>
               </div>
               <div class="cc-sqft-note">Pratique pour comparer des unités de tailles différentes.</div>
             </div>
 
             <h2 class="ac-section-h">Détail mensuel</h2>
             <div class="ac-breakdown cc-breakdown">
-              <div class="ac-row"><span><i class="cc-dot cc-bar-pi"></i>Paiement hypothécaire</span><strong id="cc-m-pi">$0</strong></div>
-              <div class="ac-row"><span><i class="cc-dot cc-bar-fee"></i>Frais de condo</span><strong id="cc-m-fee">$0</strong></div>
-              <div class="ac-row"><span><i class="cc-dot cc-bar-tax"></i>Taxes foncières</span><strong id="cc-m-tax">$0</strong></div>
-              <div class="ac-row"><span><i class="cc-dot cc-bar-util"></i>Services publics non couverts par les frais</span><strong id="cc-m-util">$0</strong></div>
-              <div class="ac-row"><span><i class="cc-dot cc-bar-ins"></i>Assurance condo</span><strong id="cc-m-ins">$0</strong></div>
-              <div class="ac-row" id="cc-m-park-row" hidden><span><i class="cc-dot cc-bar-park"></i>Location stationnement / casier</span><strong id="cc-m-park">$0</strong></div>
-              <div class="ac-row ac-row-total"><span>Total mensuel</span><strong id="cc-m-total">$0</strong></div>
+              <div class="ac-row"><span><i class="cc-dot cc-bar-pi"></i>Paiement hypothécaire</span><strong id="cc-m-pi">0 $</strong></div>
+              <div class="ac-row"><span><i class="cc-dot cc-bar-fee"></i>Frais de condo</span><strong id="cc-m-fee">0 $</strong></div>
+              <div class="ac-row"><span><i class="cc-dot cc-bar-tax"></i>Taxes foncières</span><strong id="cc-m-tax">0 $</strong></div>
+              <div class="ac-row"><span><i class="cc-dot cc-bar-util"></i>Services publics non couverts par les frais</span><strong id="cc-m-util">0 $</strong></div>
+              <div class="ac-row"><span><i class="cc-dot cc-bar-ins"></i>Assurance condo</span><strong id="cc-m-ins">0 $</strong></div>
+              <div class="ac-row" id="cc-m-park-row" hidden><span><i class="cc-dot cc-bar-park"></i>Location stationnement / casier</span><strong id="cc-m-park">0 $</strong></div>
+              <div class="ac-row ac-row-total"><span>Total mensuel</span><strong id="cc-m-total">0 $</strong></div>
             </div>
 
             <h2 class="ac-section-h">Argent comptant requis le jour de la clôture</h2>
             <div class="ac-breakdown cc-closing">
-              <div class="ac-row"><span>Mise de fonds</span><strong id="cc-c-down">$0</strong></div>
-              <div class="ac-row"><span>TVP sur la prime d'assurance hypothécaire <em class="ac-note" id="cc-c-pst-note"></em></span><strong id="cc-c-pst">$0</strong></div>
-              <div class="ac-row"><span>Droits de cession immobilière de l'Ontario</span><strong id="cc-c-ltt-on">$0</strong></div>
-              <div class="ac-row" id="cc-c-ltt-tor-row"><span>Droits de cession immobilière de Toronto</span><strong id="cc-c-ltt-tor">$0</strong></div>
-              <div class="ac-row" id="cc-c-rebate-row" hidden><span>Remboursements premier acheteur</span><strong id="cc-c-rebate">$0</strong></div>
+              <div class="ac-row"><span>Mise de fonds</span><strong id="cc-c-down">0 $</strong></div>
+              <div class="ac-row"><span>TVP sur la prime d'assurance hypothécaire <em class="ac-note" id="cc-c-pst-note"></em></span><strong id="cc-c-pst">0 $</strong></div>
+              <div class="ac-row"><span>Droits de cession immobilière de l'Ontario</span><strong id="cc-c-ltt-on">0 $</strong></div>
+              <div class="ac-row" id="cc-c-ltt-tor-row"><span>Droits de cession immobilière de Toronto</span><strong id="cc-c-ltt-tor">0 $</strong></div>
+              <div class="ac-row" id="cc-c-rebate-row" hidden><span>Remboursements premier acheteur</span><strong id="cc-c-rebate">0 $</strong></div>
               <div class="ac-row cc-row-edit"><label for="cc-legal">Frais juridiques</label><span class="input-prefix"><input type="text" id="cc-legal" inputmode="decimal" data-default="2000" /></span></div>
               <div class="ac-row cc-row-edit"><label for="cc-title">Assurance titres, inspection, certificat d'état</label><span class="input-prefix"><input type="text" id="cc-title" inputmode="decimal" data-default="1000" /></span></div>
               <div class="ac-row cc-row-edit"><label for="cc-adjust">Ajustements</label><span class="input-prefix"><input type="text" id="cc-adjust" inputmode="decimal" data-default="500" /></span></div>
-              <div class="ac-row ac-row-total"><span>Total requis le jour de la clôture</span><strong id="cc-c-total">$0</strong></div>
+              <div class="ac-row ac-row-total"><span>Total requis le jour de la clôture</span><strong id="cc-c-total">0 $</strong></div>
             </div>
 
             <details class="cc-details">
               <summary>Voir les détails</summary>
               <div class="ac-checks cc-checks">
-                <div class="ac-check"><div class="ac-check-label">Hypothèque totale, prime d'assurance incluse</div><div class="ac-check-value" id="cc-d-mortgage">$0</div><div class="ac-check-sub" id="cc-d-mortgage-note"></div></div>
-                <div class="ac-check"><div class="ac-check-label">Intérêts totaux sur l'amortissement complet</div><div class="ac-check-value" id="cc-d-interest">$0</div><div class="ac-check-sub" id="cc-d-interest-note"></div></div>
-                <div class="ac-check"><div class="ac-check-label">Paiement au taux du test de résistance</div><div class="ac-check-value" id="cc-d-stress">$0</div><div class="ac-check-sub" id="cc-d-stress-note"></div></div>
+                <div class="ac-check"><div class="ac-check-label">Hypothèque totale, prime d'assurance incluse</div><div class="ac-check-value" id="cc-d-mortgage">0 $</div><div class="ac-check-sub" id="cc-d-mortgage-note"></div></div>
+                <div class="ac-check"><div class="ac-check-label">Intérêts totaux sur l'amortissement complet</div><div class="ac-check-value" id="cc-d-interest">0 $</div><div class="ac-check-sub" id="cc-d-interest-note"></div></div>
+                <div class="ac-check"><div class="ac-check-label">Paiement au taux du test de résistance</div><div class="ac-check-value" id="cc-d-stress">0 $</div><div class="ac-check-sub" id="cc-d-stress-note"></div></div>
                 <div class="ac-check cc-ratios" id="cc-d-ratios"></div>
               </div>
             </details>

@@ -89,10 +89,10 @@ const hreflangAlternates = [
           <div class="mc-ltt-block">
             <h3>Droits de cession immobilière (paiement unique à la clôture)</h3>
             <div class="mc-ltt-rows">
-              <div class="row"><span>Droits provinciaux de l'Ontario</span><strong id="mc-ltt-ont">$0</strong></div>
-              <div class="row" id="mc-ltt-mltt-row"><span>Droits municipaux de Toronto</span><strong id="mc-ltt-mltt">$0</strong></div>
-              <div class="row" id="mc-ltt-rebate-row" style="display:none;"><span>Remboursement premier acheteur</span><strong id="mc-ltt-rebate">−$0</strong></div>
-              <div class="row total"><span><strong>Total des droits à payer</strong></span><strong id="mc-ltt-total">$0</strong></div>
+              <div class="row"><span>Droits provinciaux de l'Ontario</span><strong id="mc-ltt-ont">0 $</strong></div>
+              <div class="row" id="mc-ltt-mltt-row"><span>Droits municipaux de Toronto</span><strong id="mc-ltt-mltt">0 $</strong></div>
+              <div class="row" id="mc-ltt-rebate-row" style="display:none;"><span>Remboursement premier acheteur</span><strong id="mc-ltt-rebate">−0 $</strong></div>
+              <div class="row total"><span><strong>Total des droits à payer</strong></span><strong id="mc-ltt-total">0 $</strong></div>
             </div>
           </div>
 
@@ -296,9 +296,9 @@ const hreflangAlternates = [
               </select>
             </div>
           </div>
-          <div class="mc-row mc-output"><label>Prime d'assurance SCHL</label><span class="value" data-output="${id}-cmhc">$0</span></div>
-          <div class="mc-row mc-output"><label>Prêt hypothécaire total</label><span class="value" data-output="${id}-mortgage">$0</span></div>
-          <div class="mc-row mc-payment"><label>Paiement hypothécaire</label><span class="value" data-output="${id}-pmt">$0</span><span class="freq" data-output="${id}-freqLabel"></span></div>
+          <div class="mc-row mc-output"><label>Prime d'assurance SCHL</label><span class="value" data-output="${id}-cmhc">0 $</span></div>
+          <div class="mc-row mc-output"><label>Prêt hypothécaire total</label><span class="value" data-output="${id}-mortgage">0 $</span></div>
+          <div class="mc-row mc-payment"><label>Paiement hypothécaire</label><span class="value" data-output="${id}-pmt">0 $</span><span class="freq" data-output="${id}-freqLabel"></span></div>
         </div>`;
     }
 
@@ -306,11 +306,11 @@ const hreflangAlternates = [
       return `
         <div class="mc-scenario" data-scenario="${id}">
           <div class="mc-scenario-header"><h3>Scénario ${id.toUpperCase()}</h3><span class="mc-scenario-tag" data-cash-tag="${id}"></span></div>
-          <div class="mc-row mc-output"><label>Mise de fonds</label><span class="value" data-cash="${id}-down">$0</span></div>
-          <div class="mc-row mc-output"><label>Droits de cession</label><span class="value" data-cash="${id}-ltt">$0</span></div>
+          <div class="mc-row mc-output"><label>Mise de fonds</label><span class="value" data-cash="${id}-down">0 $</span></div>
+          <div class="mc-row mc-output"><label>Droits de cession</label><span class="value" data-cash="${id}-ltt">0 $</span></div>
           <div class="mc-row mc-output"><label>Honoraires juridiques + titres (est.)</label><span class="value" data-cash="${id}-legal">$2,000</span></div>
-          <div class="mc-row mc-output"><label>TVP SCHL (Ontario, sur la prime)</label><span class="value" data-cash="${id}-pst">$0</span></div>
-          <div class="mc-row mc-payment"><label>Liquidités totales à la clôture</label><span class="value" data-cash="${id}-total">$0</span></div>
+          <div class="mc-row mc-output"><label>TVP SCHL (Ontario, sur la prime)</label><span class="value" data-cash="${id}-pst">0 $</span></div>
+          <div class="mc-row mc-payment"><label>Liquidités totales à la clôture</label><span class="value" data-cash="${id}-total">0 $</span></div>
         </div>`;
     }
 
@@ -318,11 +318,11 @@ const hreflangAlternates = [
       return `
         <div class="mc-scenario" data-scenario="${id}">
           <div class="mc-scenario-header"><h3>Scénario ${id.toUpperCase()}</h3></div>
-          <div class="mc-row mc-output"><label>Hypothèque (mensuel)</label><span class="value" data-exp="${id}-mortgage">$0</span></div>
-          <div class="mc-row mc-output"><label>Impôt foncier</label><span class="value" data-exp="${id}-tax">$0</span></div>
-          <div class="mc-row mc-output"><label>Chauffage / services publics</label><span class="value" data-exp="${id}-heat">$0</span></div>
-          <div class="mc-row mc-output"><label>Frais de condo</label><span class="value" data-exp="${id}-condo">$0</span></div>
-          <div class="mc-row mc-payment"><label>Coût mensuel total</label><span class="value" data-exp="${id}-total">$0</span></div>
+          <div class="mc-row mc-output"><label>Hypothèque (mensuel)</label><span class="value" data-exp="${id}-mortgage">0 $</span></div>
+          <div class="mc-row mc-output"><label>Impôt foncier</label><span class="value" data-exp="${id}-tax">0 $</span></div>
+          <div class="mc-row mc-output"><label>Chauffage / services publics</label><span class="value" data-exp="${id}-heat">0 $</span></div>
+          <div class="mc-row mc-output"><label>Frais de condo</label><span class="value" data-exp="${id}-condo">0 $</span></div>
+          <div class="mc-row mc-payment"><label>Coût mensuel total</label><span class="value" data-exp="${id}-total">0 $</span></div>
         </div>`;
     }
 
