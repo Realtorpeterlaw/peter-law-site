@@ -6,6 +6,8 @@ interface Props {
 }
 const { width, tagline = "TORONTO REAL ESTATE", compact = false } = Astro.props;
 const w = width ?? (compact ? 110 : 180);
+/* Latin taglines are held to a fixed width so they never run past the logo box, whatever font the phone ends up using. */
+const fitTagline = /[A-Z]/.test(tagline);
 const _label = tagline === "多伦多房地产" ? "Peter Law，多伦多房地产" : tagline === "IMMOBILIER TORONTO" ? "Peter Law, Immobilier Toronto" : "Peter Law, Toronto Real Estate";
 ---
 {compact ? (
@@ -19,6 +21,6 @@ const _label = tagline === "多伦多房地产" ? "Peter Law，多伦多房地�
   <rect x="6" y="14" width="42" height="42" fill="none" stroke="#1a1a1a" stroke-width="1"/>
   <text x="27" y="46" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="400" font-size="22" fill="#1a1a1a">PL</text>
   <text x="62" y="38" font-family="Fraunces, Georgia, serif" font-weight="400" font-size="22" fill="#1a1a1a">Peter Law</text>
-  <text x="62" y="54" font-family="Inter, sans-serif" font-weight="500" font-size="8" fill="#4a4a4a" letter-spacing="3">{tagline}</text>
+  <text x="62" y="54" font-family="Inter, sans-serif" font-weight="500" font-size="8" fill="#4a4a4a" letter-spacing="3" textLength={fitTagline ? 142 : undefined} lengthAdjust={fitTagline ? "spacing" : undefined}>{tagline}</text>
 </svg>
 )}
