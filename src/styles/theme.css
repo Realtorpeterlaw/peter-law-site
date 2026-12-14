@@ -569,3 +569,10 @@ h1.hero-h .hero-kicker { display: block; font-family: 'Inter', 'Inter Fallback',
 
 /* Footer logo: shrink with its column on narrow phones instead of running into the next column. */
 .foot-brand svg { max-width: 100%; height: auto; }
+
+/* Phones: the footer's contact block takes the full width, so the email address can never run into the Rental column. */
+@media (max-width: 700px) { .foot-grid .foot-brand { grid-column: 1 / -1; } }
+
+/* First-time-buyer guides: cards and lists stay inside the screen on phones (no sideways scroll). */
+@media (max-width: 900px) { .fh-before-after, .fh-program-grid { grid-template-columns: minmax(0, 1fr); } }
+.fh-program-card, .fh-ba-col { min-width: 0; overflow-wrap: break-word; }
