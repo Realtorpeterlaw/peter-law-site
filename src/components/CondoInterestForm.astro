@@ -10,21 +10,21 @@ const T = {
         type: 'Transaction type*', select: 'Select…', sale: 'Sale', rent: 'Rent', browse: 'Browsing...', move: 'Move-in date*',
         bld: 'Condo building*', bldHint: '(type a name or address, then pick from the list)', bldPh: 'e.g. Sugar Wharf Condos or 55 Cooper St',
         missing: 'My condo does not appear in the list', other: 'Condo name and/or address*', otherPh: 'e.g. The Example Condos, 123 Example St',
-        btn: 'SEND ME listings!', pick: 'Please pick your building from the list, or tick "My condo does not appear in the list".',
+        btn: 'SEND ME listings!', gotcha: "Don't fill this", pick: 'Please pick your building from the list, or tick "My condo does not appear in the list".',
         subject: 'New Condo Map Questionnaire', next: 'https://www.realtorpeterlaw.com/contact/thanks' },
   zh: { eyebrow: '共管公寓问卷', h: '对某栋公寓感兴趣？', sub: '请填写以下信息',
         first: '名字*', firstPh: '例如 Jacky', last: '姓氏*', lastPh: '例如 Chan', cell: '手机号码*', cellPh: '例如 647 888 8472', cellT: '10 位数字，例如 647 888 8472', email: '电邮*',
         type: '交易类型*', select: '请选择…', sale: '购买', rent: '租赁', browse: '随便看看…', move: '入住日期*',
         bld: '公寓楼*', bldHint: '（输入楼名或地址，再从列表中选择）', bldPh: '例如 Sugar Wharf Condos 或 55 Cooper St',
         missing: '列表中找不到我的公寓', other: '公寓名称和/或地址*', otherPh: '例如 The Example Condos, 123 Example St',
-        btn: '把房源发给我！', pick: '请从列表中选择您的公寓楼，或勾选"列表中找不到我的公寓"。',
+        btn: '把房源发给我！', gotcha: '请勿填写', pick: '请从列表中选择您的公寓楼，或勾选"列表中找不到我的公寓"。',
         subject: '新公寓地图问卷 (中文版)', next: 'https://www.realtorpeterlaw.com/chinese/contact/thanks' },
   fr: { eyebrow: 'Questionnaire condominium', h: 'Un condo vous intéresse?', sub: 'Remplissez ci-dessous',
         first: 'Prénom*', firstPh: 'p. ex. Jacky', last: 'Nom*', lastPh: 'p. ex. Chan', cell: 'Cellulaire*', cellPh: 'p. ex. 647 888 8472', cellT: '10 chiffres, p. ex. 647 888 8472', email: 'Courriel*',
         type: 'Type de transaction*', select: 'Choisir…', sale: 'Achat', rent: 'Location', browse: 'Je regarde…', move: 'Date d’emménagement*',
         bld: 'Immeuble*', bldHint: '(tapez un nom ou une adresse, puis choisissez dans la liste)', bldPh: 'p. ex. Sugar Wharf Condos ou 55 Cooper St',
         missing: 'Mon condo ne figure pas dans la liste', other: 'Nom et/ou adresse du condo*', otherPh: 'p. ex. The Example Condos, 123 Example St',
-        btn: 'ENVOYEZ-MOI les inscriptions!', pick: 'Veuillez choisir votre immeuble dans la liste, ou cocher « Mon condo ne figure pas dans la liste ».',
+        btn: 'ENVOYEZ-MOI les inscriptions!', gotcha: 'Ne pas remplir', pick: 'Veuillez choisir votre immeuble dans la liste, ou cocher « Mon condo ne figure pas dans la liste ».',
         subject: 'New Condo Map Questionnaire (French)', next: 'https://www.realtorpeterlaw.com/french/contact/thanks' },
 }[lang];
 ---
@@ -74,7 +74,7 @@ const T = {
     </div>
   </div>
   <div class="hp-field" aria-hidden="true">
-    <label for="ci-gotcha">Don't fill this</label>
+    <label for="ci-gotcha">{T.gotcha}</label>
     <input id="ci-gotcha" name="_gotcha" type="text" tabindex="-1" autocomplete="off">
   </div>
   <input type="hidden" name="_subject" value={T.subject}>
