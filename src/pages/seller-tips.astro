@@ -1,0 +1,250 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import TopBar from '../components/TopBar.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CTASection from '../components/CTASection.astro';
+
+export const prerender = true;
+
+const publishedDate = '2026-12-16';
+const articleTitle = 'Selling Your Home in Ontario: Offer Night, Bully Offers, Staging, Disclosure and Conditional Offers';
+const articleDescription = "Selling your home in Ontario? How to decide on offer night, bully offers, staging, disclosure and conditional offers, with the seller's interest first.";
+const articleUrl = 'https://www.realtorpeterlaw.com/seller-tips';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: articleTitle,
+  description: articleDescription,
+  author: { '@type': 'Person', name: 'Peter Law', url: 'https://www.realtorpeterlaw.com/about' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Peter Law, Toronto Real Estate',
+    logo: { '@type': 'ImageObject', url: 'https://www.realtorpeterlaw.com/photos/peter-cn-tower.jpg', width: 1500, height: 1887 },
+  },
+  datePublished: publishedDate,
+  dateModified: publishedDate,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+  keywords: 'selling your home in Ontario, offer night, bully offer, conditional offer, home staging, seller disclosure Ontario, SPIS, escape clause',
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: [
+    { '@type': 'Question', name: 'Do I have to accept a bully offer before offer night?',
+      acceptedAnswer: { '@type': 'Answer', text: 'No. You decide in writing how early offers are handled. You can choose not to see them at all, to be told they exist, or to see only offers that meet your terms.' } },
+    { '@type': 'Question', name: 'Is the Seller Property Information Statement mandatory in Ontario?',
+      acceptedAnswer: { '@type': 'Answer', text: 'No. It is optional. But you must still disclose known latent defects that make the home unfit to live in or dangerous.' } },
+    { '@type': 'Question', name: "Should I accept an offer that is conditional on the sale of the buyer's home?",
+      acceptedAnswer: { '@type': 'Answer', text: 'It can work if you protect yourself with an escape clause and a short deadline. Ask your agent and lawyer to review the exact wording.' } },
+  ],
+};
+
+// English only for now: the language switcher sends Chinese and French visitors to their homepage (see lib/locale-links.ts).
+const hreflangAlternates = [
+  { hreflang: 'en-CA', href: articleUrl },
+  { hreflang: 'x-default', href: articleUrl },
+];
+---
+<BaseLayout
+  title="Seller Tips: Selling Your Home in Ontario | Peter Law"
+  description={articleDescription}
+  bodyClass="guide-page article-page"
+  hreflangAlternates={hreflangAlternates}
+>
+  <TopBar />
+  <Header active="sellers" />
+
+  <article>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="eyebrow">Seller Tips</div>
+        <h1>{articleTitle}</h1>
+        <p class="article-lead">Make every call with your own interest first.</p>
+        <div class="article-byline">
+          <span>By <a href="/about">Peter Law</a>, Broker, HomeLife Golconda Realty Inc., Brokerage</span>
+          <span class="dot">·</span>
+          <span>Last updated: <time datetime={publishedDate}>December 2026</time></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="major" style="padding-top:32px;">
+      <div class="wrap">
+        <div class="prose-grid">
+          <aside class="prose-side">
+            <h2 class="side-h">On this page</h2>
+            <ul>
+              <li><a href="#control">Your control as a seller</a></li>
+              <li><a href="#offer-night">Offer night</a></li>
+              <li><a href="#bully-offer">Bully offers</a></li>
+              <li><a href="#staging">Staging</a></li>
+              <li><a href="#disclosure">Disclosure</a></li>
+              <li><a href="#conditional">Conditional offers</a></li>
+              <li><a href="#compare">Comparing offers</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#next">What to do next</a></li>
+            </ul>
+          </aside>
+
+          <div class="prose-body">
+            <p>Once your home is listed in Ontario, the big decisions come quickly: whether to hold an offer night, what to do with an early bully offer, whether to stage, what to disclose, and how to judge a conditional offer. Each choice can raise or lower what you walk away with. This guide explains each one in plain terms, so you can make every call with your own interest first.</p>
+
+            <h2 id="control">What control do you have once your listing is live?</h2>
+            <p>More than many sellers realize. Your agent follows your written directions, and Ontario's real estate law gives you real choices:</p>
+            <ul class="bullets">
+              <li><strong>You choose when offers are reviewed.</strong> You can accept offers any time, or set a later offer date.</li>
+              <li><strong>You decide how to handle early offers.</strong> Your instructions must be in writing and specific.</li>
+              <li><strong>You decide how much buyers learn.</strong> Your agent must tell every buyer who submits a written offer how many competing offers there are. Since December 1, 2023, you may also direct your agent in writing to share some or all of the offer details, without personal information.</li>
+              <li><strong>You choose which offer to accept,</strong> or whether to negotiate with one buyer.</li>
+            </ul>
+            <p>The rest of this guide is about using that control well.</p>
+
+            <h2 id="offer-night">Should you hold an offer night?</h2>
+            <p>An offer night means you list the home and announce a set date and time when you will look at offers. The goal is to give many buyers time to view the home so they compete on the same night.</p>
+            <p>The Real Estate Council of Ontario (RECO), which regulates agents, lists the possible benefits: more exposure, more interested buyers and possibly a better price and terms. It also lists the risks:</p>
+            <ul class="bullets">
+              <li>motivated buyers who do not want to wait may buy something else,</li>
+              <li>some buyers dislike the process and stay away, and</li>
+              <li>if no offers arrive, the home can look overpriced and sit longer.</li>
+            </ul>
+            <p>RECO is clear that no strategy guarantees competing offers or the highest price. An offer night depends on demand in your area right now, not on habit.</p>
+            <p>Before you agree to one, ask your agent for local evidence: how long similar homes nearby are taking to sell, and how their sale prices compare with their list prices over the last few months. Then agree on a written Plan B. Decide now what price you would relist at, and when, if the night brings no offers. Making that decision calmly, before you list, protects you from making it under pressure later.</p>
+
+            <h2 id="bully-offer">What should you do with a bully offer?</h2>
+            <p>A bully offer, also called a preemptive offer, arrives before your offer date. It usually has a very short irrevocable period. That is the time the buyer gives you to accept before the offer expires. The buyer's aim is to win the home before anyone else can bid.</p>
+            <p>RECO requires you to tell your agent in writing how to handle these offers. Your options include:</p>
+            <ul class="bullets">
+              <li>wait for your offer date and not be told about early offers at all,</li>
+              <li>be told that an early offer exists, without seeing the details, or</li>
+              <li>see only early offers above a price you set or without certain conditions.</li>
+            </ul>
+            <p>If you decide to review a bully offer, your agent must tell every interested buyer, in writing, that an early offer came in and when offers will now be reviewed. In practice, this often brings other buyers forward quickly.</p>
+            <p>To decide, compare the bully offer with what similar homes actually sold for recently, not just with your list price. Then weigh the two risks against each other:</p>
+
+            <h3 class="sc-table-h">Weighing a bully offer</h3>
+            <div class="sc-table-wrap st-even">
+              <table class="oesp-table" tabindex="0">
+                <thead><tr><th scope="col">If you accept now</th><th scope="col">If you wait for offer night</th></tr></thead>
+                <tbody>
+                  <tr><td>You lock in a known price and terms</td><td>You may get more if several buyers compete</td></tr>
+                  <tr><td>You will never know what offer night could have produced</td><td>The bully buyer may walk away for good</td></tr>
+                  <tr><td>Fewer showings and less disruption</td><td>If the night brings no offers, you may end up lower</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sc-source">Summary based on RECO Bulletin 4.2 (delayed offers) and Bulletin 4.3 (preemptive offers), effective December 1, 2023.</p>
+            <p>Look beyond price too. A strong deposit, no conditions and a closing date that suits you can make a slightly lower bully offer the better deal.</p>
+
+            <h2 id="staging">Is home staging worth the cost?</h2>
+            <p>Staging means preparing your home with furniture, decor and layout so it photographs and shows well. It can be a short consultation using your own furniture, or full rental furniture for an empty home.</p>
+
+            <h3 class="sc-table-h">Staging: cost, benefit and risk</h3>
+            <div class="sc-table-wrap st-label">
+              <table class="oesp-table" tabindex="0">
+                <thead><tr><th scope="col">Factor</th><th scope="col">What to know</th></tr></thead>
+                <tbody>
+                  <tr><td><strong>Cost</strong></td><td>Usually a setup fee plus monthly furniture rental. The longer your home is on the market, the more you pay. Get a written quote that shows the monthly rate and the minimum term.</td></tr>
+                  <tr><td><strong>Benefit</strong></td><td>Most useful in vacant homes, where empty rooms can feel small and cold, and for online photos, where most buyers first see your home.</td></tr>
+                  <tr><td><strong>Risk</strong></td><td>There is no official Ontario figure for how much staging adds to a sale price. Claims of a large, fixed return usually come from the staging industry itself. A slow sale also means more months of rental.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sc-source">Peter Law's summary for sellers. No market statistics are used because no reliable Ontario data exists.</p>
+            <p>If your home is already well furnished, a light refresh may be enough: decluttering, a deep clean, small repairs and better lighting. Ask your agent which level your home needs, and why.</p>
+            <p>Also ask whether your agent receives a referral fee or has a business relationship with the stager they suggest. Ontario agents must disclose conflicts of interest. You deserve a recommendation based on your home, not on a partnership.</p>
+
+            <h2 id="disclosure">What do you have to disclose to buyers?</h2>
+            <p>This is where sellers get hurt most, often after closing.</p>
+            <ul class="bullets">
+              <li><strong>The disclosure form is optional.</strong> The Seller Property Information Statement (SPIS) is a form many agents use, but it is not mandatory in Ontario.</li>
+              <li><strong>Hidden serious defects must be disclosed.</strong> RECO says a seller must disclose latent defects. These are defects that are generally not visible on a reasonable inspection and that make the property unfit to live in, dangerous or potentially dangerous.</li>
+              <li><strong>Visible defects are the buyer's job to spot.</strong> These are called patent defects. You do not have to point them out, but you must not hide them.</li>
+              <li><strong>Covering up creates liability.</strong> Hiding a defect, or choosing not to look into one you suspect, can make you liable after closing.</li>
+            </ul>
+            <p>Advice like "don't mention it, it will scare buyers" puts you at risk, not the person who gives it. The legal exposure stays with you after closing. If you are unsure whether an issue is a latent defect, RECO suggests getting a legal opinion. Write down what you know, gather repair receipts and permits, and let your lawyer decide how to disclose it. Your agent also has disclosure duties of their own under Ontario law.</p>
+
+            <h2 id="conditional">How should you read a conditional offer?</h2>
+            <p>A conditional offer becomes firm only if certain conditions are met or waived by a deadline. Do not reject every conditional offer by reflex. In a slower market, it may be the best offer you get. Instead, read each condition closely.</p>
+
+            <h3 class="sc-table-h">Common conditions in Ontario offers</h3>
+            <div class="sc-table-wrap st-label">
+              <table class="oesp-table" tabindex="0">
+                <thead><tr><th scope="col">Condition</th><th scope="col">What it means for you as the seller</th></tr></thead>
+                <tbody>
+                  <tr><td>Financing</td><td>The buyer needs mortgage approval. Ask how strong their pre-approval is.</td></tr>
+                  <tr><td>Home inspection</td><td>The buyer can walk away after an inspection. Short deadlines limit your risk.</td></tr>
+                  <tr><td><a href="/blog/status-certificate-ontario">Status certificate</a> (condos)</td><td>The buyer's lawyer reviews the condo's financial and legal package.</td></tr>
+                  <tr><td>Sale of buyer's property</td><td>The riskiest. The buyer must sell their own home first. Protect yourself with an escape clause.</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="sc-source">Sources: Woitzik Polsinelli LLP, "Escape Clauses in Ontario Real Estate," March 30, 2026; Siskinds LLP on deposits and conditions; accessed December 2026.</p>
+            <p>An escape clause lets you keep marketing the home while the condition is open. If another acceptable offer arrives, you give the first buyer notice. They then have a short window, typically 48 to 72 hours, to firm up their deal or release you.</p>
+            <p>Know what happens to the deposit, too. Under standard wording, if the buyer does not confirm the condition is met or waived by the deadline, the deal becomes void and the deposit goes back to the buyer. RECO advises brokerages to release a deposit only with a mutual release signed by both sides, or a court order.</p>
+            <p>For every conditional offer, ask your agent these questions:</p>
+            <ul class="bullets">
+              <li>What is the exact deadline for each condition?</li>
+              <li>How large is the deposit, and when is it due?</li>
+              <li>Is there an escape clause, and how does it work?</li>
+              <li>Will showings continue while the condition is open?</li>
+            </ul>
+
+            <h2 id="compare">How do you compare offers side by side?</h2>
+            <p>The highest price is not always the best offer. Compare every offer on the same points: price, deposit, conditions and their deadlines, closing date, what is included, and how long the offer stays open. A clean, well-financed offer often protects you more than a higher one full of conditions.</p>
+
+            <h2 id="faq">Frequently asked questions</h2>
+            <h3>Do I have to accept a bully offer before offer night?</h3>
+            <p>No. You decide in writing how early offers are handled. You can choose not to see them at all, to be told they exist, or to see only offers that meet your terms.</p>
+            <h3>Is the Seller Property Information Statement mandatory in Ontario?</h3>
+            <p>No. It is optional. But you must still disclose known latent defects that make the home unfit to live in or dangerous.</p>
+            <h3>Should I accept an offer that is conditional on the sale of the buyer's home?</h3>
+            <p>It can work if you protect yourself with an escape clause and a short deadline. Ask your agent and lawyer to review the exact wording.</p>
+
+            <h2 id="next">What should you do next?</h2>
+            <p>Before you list, sit down with your agent and settle your offer plan, your instructions for early offers, your staging level and your disclosure in writing. Decisions made before the pressure starts are almost always better decisions.</p>
+            <p><strong>Have any additional questions? <a href="mailto:Info@RealtorPeterLaw.com">Email</a> or <a href="tel:+16478888472">call me</a>.</strong></p>
+
+            <p class="legal-note">This article is general information, not legal advice. Disclosure duties and offer conditions are legal questions that depend on your property and the exact wording of your agreement. Speak with an Ontario real estate lawyer before you decide what to disclose or which conditions to accept. Nothing here predicts sale prices or market results.</p>
+
+            <div class="seo-tags" role="group" aria-label="Keywords">
+              <h2 class="seo-tags-h">Keywords</h2>
+              <ul>
+                <li>Selling your home in Ontario</li>
+                <li>Offer night</li>
+                <li>Bully offer</li>
+                <li>Preemptive offer Ontario</li>
+                <li>Conditional offer</li>
+                <li>Home staging</li>
+                <li>Seller disclosure Ontario</li>
+                <li>Latent defect</li>
+                <li>SPIS Ontario</li>
+                <li>Escape clause</li>
+                <li>Seller tips Toronto</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <CTASection heading="Thinking of selling?" lead="A 15-minute call. Tell me about your home and your timeline, and I'll tell you how I would plan the listing, the offer strategy and the disclosure." />
+  <Footer />
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)} />
+</BaseLayout>
+
+<style>
+  .sc-table-h { font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; font-weight: 500; font-size: 18px; margin: 18px 0 8px; color: var(--ink); }
+  .sc-table-wrap { max-width: 660px; margin: 0 0 8px; }
+  .sc-table-wrap table { max-width: 660px; }
+  .sc-table-wrap td { white-space: normal; line-height: 1.45; vertical-align: top; }
+  .sc-table-wrap.st-even td { width: 50%; }
+  .sc-table-wrap.st-label td:first-child { width: 24%; }
+  .sc-source { font-size: 13px; font-style: italic; color: var(--ink-mute); margin: 0 0 18px; }
+</style>
+
