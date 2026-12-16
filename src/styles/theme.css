@@ -580,3 +580,11 @@ h1.hero-h .hero-kicker { display: block; font-family: 'Inter', 'Inter Fallback',
 /* Small labels: nothing under 11px, so they stay readable on phones. */
 .boc-cell-label, .heloc-formula-label, .fh-formula-label, .fh-program-tag { font-size: 11px; }
 @media (max-width: 720px) { .proof-lbl, .fh-stat-label { font-size: 11px; } }
+
+/* Every lead form matches the Rental and Condo questionnaires: 3px periwinkle frame, 2px grey field lines. */
+html .quiz-form.bq, html .calc:has(> form[action*="formspree"]), html .cc-lead-card { border: 3px solid var(--peri) !important; }
+html :is(.quiz-form.bq, .calc:has(> form[action*="formspree"]), .cc-lead-card) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea) { border-width: 2px !important; border-color: var(--dim) !important; }
+html :is(.quiz-form.bq, .calc:has(> form[action*="formspree"]), .cc-lead-card) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea):focus { border-color: var(--indigo) !important; }
+html :is(.quiz-form.bq, .calc:has(> form[action*="formspree"]), .cc-lead-card) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea):is(.is-invalid, :user-invalid) { border-color: var(--negative) !important; }
+html .quiz-form.bq .bq-form { border: 0 !important; }
+html .quiz-form.bq .quiz-checkboxes { border-width: 2px !important; border-color: var(--dim) !important; }
