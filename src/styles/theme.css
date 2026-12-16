@@ -588,3 +588,11 @@ html :is(.quiz-form.bq, .calc:has(> form[action*="formspree"]), .cc-lead-card) :
 html :is(.quiz-form.bq, .calc:has(> form[action*="formspree"]), .cc-lead-card) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]), select, textarea):is(.is-invalid, :user-invalid) { border-color: var(--negative) !important; }
 html .quiz-form.bq .bq-form { border: 0 !important; }
 html .quiz-form.bq .quiz-checkboxes { border-width: 2px !important; border-color: var(--dim) !important; }
+
+/* Calculators get the same treatment: 3px periwinkle frame on the input panels, 2px grey field lines. */
+html :is(.ac-inputs, .calc, .mc-scenario) { border: 3px solid var(--peri) !important; }
+html :is(.ac-inputs, .calc, .mc-shared, .mc-scenario) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]), select, textarea) { border-width: 2px !important; border-color: var(--dim) !important; }
+html :is(.ac-inputs, .calc, .mc-shared, .mc-scenario) :is(input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]):not([type="range"]), select, textarea):focus { border-color: var(--indigo) !important; }
+html .mc-shared { border: 3px solid var(--peri) !important; }
+/* The thicker lines take a few pixels from the narrow scenario fields; give them back so amounts are not cut off. */
+html .mc-scenario .input-prefix input { padding-left: 26px !important; padding-right: 4px !important; }
