@@ -17,7 +17,7 @@
   --dim:      #5E6070;   /* secondary text, captions, labels */
   --indigo:   #4E56A0;   /* links, numbers, figures */
   --peri:     #7B82C4;   /* brand detail only: rules, markers, active state */
-  --rule:     #D9D9D5;   /* hairlines and borders */
+  --rule:     #A3A5B1;   /* hairlines and borders */
   --positive: #2A7152;   /* semantic only */
   --negative: #A33B4A;   /* semantic only */
   --btn-bg:   #242845;
@@ -73,7 +73,7 @@
     --dim:      #9093A3;
     --indigo:   #9BA2E0;
     --peri:     #7B82C4;
-    --rule:     #2A2E3D;
+    --rule:     #4D5268;
     --positive: #5FBF93;
     --negative: #E88A96;
     --btn-bg:   #E8E9EE;
@@ -93,7 +93,7 @@ html[data-theme="dark"] {
   --dim:      #9093A3;
   --indigo:   #9BA2E0;
   --peri:     #7B82C4;
-  --rule:     #2A2E3D;
+  --rule:     #4D5268;
   --positive: #5FBF93;
   --negative: #E88A96;
   --btn-bg:   #E8E9EE;
