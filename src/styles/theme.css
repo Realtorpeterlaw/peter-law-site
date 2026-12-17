@@ -596,3 +596,9 @@ html :is(.ac-inputs, .calc, .mc-shared, .mc-scenario) :is(input:not([type="check
 html .mc-shared { border: 3px solid var(--peri) !important; }
 /* The thicker lines take a few pixels from the narrow scenario fields; give them back so amounts are not cut off. */
 html .mc-scenario .input-prefix input { padding-left: 26px !important; padding-right: 4px !important; }
+
+/* Drop-downs: no outline around the box, open or closed (all languages). */
+html details:is(.b60-section-toggle, .b60-change, .means-collapse, .cc-details, .mc-collapsible),
+html details:is(.b60-section-toggle, .b60-change, .means-collapse, .cc-details, .mc-collapsible)[open] { border: 0 !important; }
+/* These two had a page-coloured background and relied on the outline to be seen; give them the same grey panel as the other drop-downs. */
+html details:is(.mc-collapsible, .means-collapse) { background: var(--surface) !important; }
