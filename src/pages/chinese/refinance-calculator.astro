@@ -15,7 +15,7 @@ const hreflangAlternates = [
 ---
 <BaseLayout
   title="再融资计算器 | Peter Law"
-  description="同时对比三种再融资方案。查看您的新月供、与目前相比的每月变化，以及在新摊销期内的总利息成本。按照加拿大规则计算：半年复利。"
+  description="同时对比三种再融资方案，查看新的月供、与目前相比每月的变化，以及新摊还期内的利息总成本。全部按加拿大规则以半年复利计算。"
   bodyClass="calc-page"
   zh={true}
   hreflangAlternates={hreflangAlternates}
@@ -26,8 +26,8 @@ const hreflangAlternates = [
   <section class="page-hero">
     <div class="wrap">
       <div class="eyebrow">再融资计算器</div>
-      <h1>要不要再融资？一次对比清楚每月还款。</h1>
-      <p>将三种再融资方案与您目前的房贷进行对比。输入贷款剩余金额、目前支付的利率，以及新报价的利率。计算器会显示您的新月供，以及与现在相比会有多大变化。</p>
+      <h1>要不要再融资？一次看清每月还款的差别</h1>
+      <p>将三种再融资方案与您目前的房贷逐一对比。输入贷款余额、目前的利率，以及新报价的利率，计算器就会显示新的月供，以及与现在相比变化有多大。</p>
     </div>
   </section>
 
@@ -39,9 +39,9 @@ const hreflangAlternates = [
           <ul>
             <li><a href="/chinese/buyer-guide">买家指南</a></li>
             <li><a href="/chinese/land-transfer-tax">土地转让税</a></li>
-            <li><a href="/chinese/closing-costs">交房费用</a></li>
-            <li><a href="/chinese/buy-calculator"><span class="gold-star" aria-hidden="true">★</span> BUY 计算器</a></li>
-            <li><a href="/chinese/mortgage-calculator">按揭计算器</a></li>
+            <li><a href="/chinese/closing-costs">交接费用</a></li>
+            <li><a href="/chinese/buy-calculator"><span class="gold-star" aria-hidden="true">★</span> 购房计算器</a></li>
+            <li><a href="/chinese/mortgage-calculator">房贷计算器</a></li>
             <li><a href="/chinese/refinance-calculator"><strong>再融资计算器</strong></a></li>
             <li><a href="/chinese/rent-vs-buy-calculator">租房 vs 买房计算器</a></li>
           </ul>
@@ -52,7 +52,7 @@ const hreflangAlternates = [
             <h3>您目前的房贷</h3>
             <div class="mc-shared-fields">
               <div class="calc-field">
-                <label for="rf-balance">剩余贷款余额</label>
+                <label for="rf-balance">贷款余额</label>
                 <div class="input-prefix" data-prefix="$"><input id="rf-balance" type="text" value="500000" inputmode="decimal" autocomplete="off"></div>
               </div>
               <div class="calc-field">
@@ -60,7 +60,7 @@ const hreflangAlternates = [
                 <div class="input-prefix" data-prefix="%"><input id="rf-current-rate" type="number" value="5.5" min="0" max="25" step="0.05" inputmode="decimal"></div>
               </div>
               <div class="calc-field">
-                <label for="rf-current-amort">当前摊销剩余年数</label>
+                <label for="rf-current-amort">当前摊还期剩余年数</label>
                 <div class="input-suffix" data-suffix="years"><input id="rf-current-amort" type="text" value="20" inputmode="numeric" autocomplete="off"></div>
               </div>
             </div>
@@ -68,20 +68,20 @@ const hreflangAlternates = [
 
           <div class="mc-scenarios" id="rf-scenarios"></div>
 
-          <h2 style="margin-top: 40px; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 26px;">谁、何时、如何</h2>
+          <h2 style="margin-top: 40px; font-family: 'Fraunces', Georgia, serif; font-weight: 400; font-size: 26px;">适合谁、何时做、怎么做</h2>
 
           <details class="mc-collapsible" open>
             <summary>谁适合再融资？</summary>
             <div class="mc-collapsible-body">
               <ul class="bullets">
-                <li><strong>房贷期限未到期的业主</strong>，想在续约前锁定更低的利率。</li>
-                <li><strong>未来 4 个月内到期续约的业主。</strong> 您有 4 个月的窗口期，可以免罚金货比多家续约。此时再融资是最干净利落的机会。</li>
-                <li><strong>想动用房屋净值的业主</strong>（装修、学费、债务重组、投资）。再融资可以让您将贷款额提高到房屋价值的 80%。</li>
-                <li><strong>正在偿还高息消费债务的业主</strong>（信用卡、个人贷款）。把这些债务并入低利率的房贷，能大幅释放每月现金流。</li>
-                <li><strong>正在经历人生变化的业主</strong>，结婚、离婚、配偶加入或退出产权。再融资通常是重新调整产权结构的时机。</li>
+                <li><strong>房贷期限尚未到期的业主</strong>，希望在续约前锁定更低的利率。</li>
+                <li><strong>房贷将在未来 4 个月内到期续约的业主。</strong> 您有 4 个月的窗口期，可以多方比较续约方案而无需支付罚金。这是再融资最省事的时机。</li>
+                <li><strong>想动用房屋净值的业主</strong>（用于装修、学费、债务整合或投资）。通过再融资，您最高可将贷款额提高到房屋价值的 80%。</li>
+                <li><strong>正在偿还高息消费债务的业主</strong>（信用卡、个人贷款）。把这些债务并入利率较低的房贷，可以大幅改善每月的现金流。</li>
+                <li><strong>生活发生变化的业主</strong>，例如结婚、离婚，或配偶加入、退出产权。再融资通常正是重新调整产权结构的时机。</li>
               </ul>
               <div class="callout" style="border-left: 3px solid var(--ink); padding-left: 22px; margin-top: 16px;">
-                <strong>不适合的情况：</strong> 您的房贷快要还清了、违约金高于未来 2、3 年能省下的钱，或者您的信用或收入自首次批贷以来有所下滑（新的贷款机构可能无法批准您想要的利率）。
+                <strong>不适合的情况：</strong> 您的房贷即将还清；违约金高于未来 2、3 年能省下的钱；或者您的信用或收入较首次获批时有所下滑（新的贷款机构可能无法批给您理想的利率）。
               </div>
             </div>
           </details>
@@ -90,14 +90,14 @@ const hreflangAlternates = [
             <summary>什么时候是最佳时机？</summary>
             <div class="mc-collapsible-body">
               <ul class="bullets">
-                <li><strong>在贷款期限的最后 4 个月内。</strong> 大多数贷款机构允许您提前续约或再融资而不收罚金。建议在到期日前约 120 天开始比价。</li>
-                <li><strong>当您的利率比目前最优的 5 年期固定利率至少高出 0.75%–1% 时。</strong> 低于这个差距，违约金通常会吃掉省下的钱。</li>
-                <li><strong>加拿大央行（BoC）降息之后。</strong> 新贷款的利率通常在几天内就会跟着变动。如果您本来就打算再融资，在降息后操作可以省下数千元。</li>
-                <li><strong>自您上次再融资以来房屋大幅升值时。</strong> 更多的净值意味着更多选择，通常也能拿到更好的利率档位。</li>
-                <li><strong>在您计划以更高利率为一笔大额支出融资之前。</strong> 再融资几乎总是比个人贷款、HELOC 提款或信用卡债务更划算。</li>
+                <li><strong>在房贷期限的最后 4 个月内。</strong> 大多数贷款机构允许您在这段时间提前续约或再融资而不收罚金。建议在到期日前约 120 天开始比较利率。</li>
+                <li><strong>当您的利率比目前最优的 5 年期固定利率至少高出 0.75%–1% 时。</strong> 利差小于这个幅度时，省下的钱通常会被违约金抵消。</li>
+                <li><strong>加拿大央行（BoC）降息之后。</strong> 新贷款的利率通常会在几天内随之调整。如果您本来就打算再融资，选择在降息后办理可以省下数千元。</li>
+                <li><strong>房屋较上次再融资时大幅升值。</strong> 净值越多，选择就越多，通常也能拿到更优惠的利率档位。</li>
+                <li><strong>在您打算以更高利率借钱支付一笔大额开支之前。</strong> 再融资几乎总是比个人贷款、HELOC 提款或信用卡欠款更划算。</li>
               </ul>
               <div class="callout" style="border-left: 3px solid var(--accent); padding-left: 22px; margin-top: 16px;">
-                <strong>经验法则。</strong> 如果再融资在 2、3 年内省下的钱超过违约金加交接成本，通常就是划算的。超过这个期限，越早再融资省得越多。
+                <strong>经验法则。</strong> 如果再融资在 2、3 年内省下的钱超过违约金与交接费用之和，通常就是划算的。若着眼于更长的期限，则越早再融资，省得越多。
               </div>
             </div>
           </details>
@@ -106,14 +106,14 @@ const hreflangAlternates = [
             <summary>具体怎么做？</summary>
             <div class="mc-collapsible-body">
               <ol class="bullets" style="list-style: decimal; padding-left: 20px;">
-                <li><strong>拿到您目前房贷的详细信息。</strong> 剩余余额、当前利率、到期日，以及提前解约的确切罚金（致电贷款机构，要求书面说明）。</li>
-                <li><strong>至少从 3 个渠道获取利率报价。</strong> 您目前的贷款机构、一位贷款经纪，以及另一家银行。贷款经纪可以一次比较几十家贷款机构，只花您一个小时。</li>
-                <li><strong>把数字输入这个计算器。</strong> 对比 3 种方案与您目前的还款额、每月变化，以及新摊销期内的总利息成本。</li>
-                <li><strong>加总交接成本。</strong> 违约金 + 律师/解押费（约 $500 至 $1,500）+ 评估费（约 $300 至 $500）+ 如需要的产权保险。从预计节省额中减去这些费用。</li>
-                <li><strong>如果算下来划算，</strong> 就向胜出的贷款机构申请。您需要重新审核资格：收入核实、信用检查、房屋评估。批准通常需要 1 到 3 周。</li>
-                <li><strong>完成交接。</strong> 您的律师会登记新贷款、还清旧贷款，并将任何额外提取的现金存入您的银行账户。</li>
+                <li><strong>了解您目前房贷的详细情况。</strong> 包括贷款余额、当前利率、到期日，以及提前解约的确切罚金（请致电贷款机构，并要求对方提供书面说明）。</li>
+                <li><strong>至少向 3 个渠道索取利率报价。</strong> 包括您目前的贷款机构、一位贷款经纪，以及另一家银行。贷款经纪可以一次比较数十家贷款机构，而您只需花一个小时。</li>
+                <li><strong>把数字输入本计算器。</strong> 将 3 种方案与您目前的还款额进行对比，查看每月的变化，以及新摊还期内的利息总成本。</li>
+                <li><strong>把各项交接费用加总。</strong> 违约金 + 律师费/解除抵押费（约 $500 至 $1,500）+ 评估费（约 $300 至 $500）+ 产权保险（如需要），再从预计节省的金额中减去这些费用。</li>
+                <li><strong>如果算下来划算，</strong> 就向条件最优的贷款机构提出申请。您需要重新通过资格审核：收入核实、信用审查和房屋评估。审批通常需要 1 到 3 周。</li>
+                <li><strong>完成交接。</strong> 您的律师会登记新贷款、还清旧贷款，并把额外提取的现金存入您的银行账户。</li>
               </ol>
-              <p><strong>值得一用的工具：</strong> 用<a href="/chinese/mortgage-calculator">按揭计算器</a>来模拟不同房价方案下的新月供，如果您在权衡 HELOC 与全额再融资之间的选择，可以参考我的<a href="/chinese/blog/heloc">HELOC 指南</a>。</p>
+              <p><strong>值得一用的工具：</strong> 您可以用<a href="/chinese/mortgage-calculator">房贷计算器</a>模拟不同房价方案下的新月供；如果您正在 HELOC 与全额再融资之间权衡，可以参考我的<a href="/chinese/blog/heloc">HELOC 指南</a>。</p>
             </div>
           </details>
 
@@ -121,23 +121,23 @@ const hreflangAlternates = [
             <summary>再融资的计算原理</summary>
             <div class="mc-collapsible-body">
               <ul class="bullets">
-                <li><strong>余额不变，利率变、摊销期变。</strong> 再融资是用一笔新利率的新贷款取代您现有的贷款。如果您把摊销期重新拉长，每月还款会下降，但贷款期内支付的总利息会增加。</li>
-                <li><strong>加拿大式复利。</strong> 所有计算均采用半年复利（加拿大的惯例），再换算为您选择的还款频率。</li>
-                <li><strong>留意违约金。</strong> 在期限中途解约通常会产生罚金（3 个月利息或利率差额 IRD，以较高者为准）。本计算器不包含这笔罚金，转贷前请向您目前的贷款机构询问确切数字。</li>
-                <li><strong>需要另外加上的费用。</strong> 律师/解押费（约 $500–$1,500）、评估费（约 $300–$500），以及如新贷款机构要求的产权保险。</li>
-                <li><strong>经验法则。</strong> 如果 2 到 3 年内省下的钱超过违约金加新贷款的交接成本，再融资通常是划算的。建议请贷款经纪根据您的具体数字进行测算。</li>
+                <li><strong>余额不变，变的是利率和摊还期。</strong> 再融资就是用一笔新利率的新贷款，取代您现有的贷款。如果重新拉长摊还期，每月还款会减少，但整个贷款期内支付的利息总额会增加。</li>
+                <li><strong>加拿大式复利。</strong> 所有计算均采用半年复利（加拿大的惯例），再换算成您选择的还款频率。</li>
+                <li><strong>留意违约金。</strong> 在房贷期限中途解约，通常需要支付罚金（3 个月利息或利率差额 IRD，以较高者为准）。本计算器未计入这笔罚金，转贷前请向您目前的贷款机构问清确切金额。</li>
+                <li><strong>需要另外计入的费用。</strong> 律师费/解除抵押费（约 $500–$1,500）、评估费（约 $300–$500），以及新贷款机构要求时的产权保险。</li>
+                <li><strong>经验法则。</strong> 如果 2 到 3 年内省下的钱超过违约金与新贷款的交接费用之和，再融资通常是划算的。建议请贷款经纪根据您的具体数字进行测算。</li>
               </ul>
             </div>
           </details>
 
-          <p class="calc-disclaimer">仅供参考。加拿大房贷为半年复利。实际利率、罚金（三个月利息或 IRD）与贷款审批因人而异。本计算器不包含您的违约金、律师费、评估费或 CMHC 保险变化。在进行再融资前，请咨询持牌贷款专业人士。 页面预填的利率仅为示例，截至 {RATE_DEFAULTS_AS_OF.zh}；实际利率以您的贷款机构为准。</p>
+          <p class="calc-disclaimer">仅供参考。加拿大的房贷按半年复利计息。实际利率、罚金（三个月利息或 IRD）和贷款审批结果因人而异。本计算器未计入您的违约金、律师费、评估费或 CMHC 保险的变化。办理再融资前，请咨询持牌贷款专业人士。页面预填的利率仅为示例，截至 {RATE_DEFAULTS_AS_OF.zh}；实际利率以您的贷款机构为准。</p>
 
         </div>
       </div>
     </div>
   </section>
 
-  <ChineseCTASection heading="在考虑再融资吗?" lead="利率在变，您的情况也在变。如果您的房贷快到续约期，或者想知道提前解约是否划算，告诉我您的具体数字，我会为您对接一位值得信赖的经纪人。" />
+  <ChineseCTASection heading="正在考虑再融资？" lead="利率在变，您的情况也在变。如果您的房贷即将续约，或者想知道提前解约是否划算，请把具体数字告诉我，我会为您对接一位值得信赖的贷款经纪。" />
   <ChineseFooter />
 
   <script>
@@ -173,7 +173,7 @@ const hreflangAlternates = [
       b: { rate: +(DEF + 0.25).toFixed(2), amort: 20, freq: 12 },
       c: { rate: +(DEF + 0.5).toFixed(2), amort: 15, freq: 12 },
     };
-    const freqLabel = { 12: '/月', 24: '/半月', 26: '/双周', 52: '/周' };
+    const freqLabel = { 12: '/月', 24: '/半月', 26: '/两周', 52: '/周' };
 
     function buildScenario(id, def) {
       return `
@@ -181,7 +181,7 @@ const hreflangAlternates = [
           <div class="mc-scenario-header"><h3>方案 ${id.toUpperCase()}</h3><span class="mc-scenario-tag" data-tag="${id}">${def.rate}% · ${def.amort} 年</span></div>
           <div class="mc-row"><label for="fld-${id}-rate">利率（%） <span class="hint">${SITE_RATES.HINT.zh}</span></label><input id="fld-${id}-rate" type="text" data-input="${id}-rate" value="${def.rate}" inputmode="decimal" autocomplete="off"></div>
           <div class="mc-row-pair">
-            <div class="mc-row"><label for="fld-${id}-amort">摊销期</label>
+            <div class="mc-row"><label for="fld-${id}-amort">摊还期</label>
               <select id="fld-${id}-amort" data-input="${id}-amort">
                 <option value="25" ${def.amort === 25 ? 'selected' : ''}>25 年</option>
                 <option value="30" ${def.amort === 30 ? 'selected' : ''}>30 年</option>
@@ -193,15 +193,15 @@ const hreflangAlternates = [
             <div class="mc-row"><label for="fld-${id}-freq">还款频率</label>
               <select id="fld-${id}-freq" data-input="${id}-freq">
                 <option value="12" selected>每月</option>
-                <option value="24">半月</option>
-                <option value="26">双周</option>
+                <option value="24">每半月</option>
+                <option value="26">每两周</option>
                 <option value="52">每周</option>
               </select>
             </div>
           </div>
           <div class="mc-row mc-output"><label>新还款额</label><span class="value" data-output="${id}-pmt">$0</span></div>
-          <div class="mc-row mc-output"><label>较目前变化</label><span class="value" data-output="${id}-change">$0</span></div>
-          <div class="mc-row mc-output"><label>总利息成本</label><span class="value" data-output="${id}-int">$0</span></div>
+          <div class="mc-row mc-output"><label>与目前相比的变化</label><span class="value" data-output="${id}-change">$0</span></div>
+          <div class="mc-row mc-output"><label>利息总成本</label><span class="value" data-output="${id}-int">$0</span></div>
           <div class="mc-row mc-payment"><label>月供</label><span class="value" data-output="${id}-monthly">$0</span><span class="freq" data-output="${id}-freq-label">/月</span></div>
         </div>`;
     }

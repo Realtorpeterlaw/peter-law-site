@@ -8,8 +8,8 @@ import ChineseCTASection from '../../../components/ChineseCTASection.astro';
 export const prerender = true;
 
 const publishedDate = '2026-10-06';
-const articleTitle = '风水：入门篇';
-const articleDescription = '写给多伦多新房主和租客的通俗风水指南，逐个房间讲解：大门、卧室、厨房、五行、八卦图，以及买家常听到的说法。';
+const articleTitle = '风水入门：新手指南';
+const articleDescription = '一份写给多伦多新房主和租客的风水入门指南，通俗易懂，逐个房间为您讲解：大门、卧室、厨房、五行、八卦图，以及买家看房时常听到的各种说法。';
 const articleUrl = 'https://www.realtorpeterlaw.com/chinese/blog/feng-shui-for-beginners';
 
 const jsonLd = {
@@ -27,7 +27,7 @@ const jsonLd = {
   datePublished: publishedDate,
   dateModified: '2026-10-08',
   mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
-  keywords: '风水入门, 新家风水, 多伦多风水, 大门风水, 卧室床位摆放, 厨房炉灶水槽, 五行, 八卦图, 公寓风水, 带4楼层, 丁字路口, 尖角煞, 安省买房',
+  keywords: '风水入门, 新家风水, 多伦多风水, 大门风水, 卧室床位摆放, 厨房炉灶水槽, 五行, 八卦图, 公寓风水, 带 4 的楼层, 丁字路口, 尖角煞, 安省买房',
 };
 
 const hreflangAlternates = [
@@ -38,51 +38,51 @@ const hreflangAlternates = [
 ];
 
 const quickWins = [
-  { title: '断舍离。', text: '东西越少，气越通畅，住起来也更舒服。' },
-  { title: '擦干净窗户。', text: '白天拉开窗帘，晚上拉上。' },
-  { title: '修好坏掉的东西。', text: '坏掉的灯泡、裂开的瓷砖、卡住的门。' },
-  { title: '添置植物。', text: '要健康的植物。枯萎或快死的要马上清理。' },
-  { title: '检查镜子。', text: '镜子应反射光线或美好的景致。不要对着大门，也不要对着床。' },
+  { title: '断舍离。', text: '东西越少，气的流动就越顺畅，住起来也更舒心。' },
+  { title: '把窗户擦干净。', text: '白天拉开窗帘，晚上再拉上。' },
+  { title: '修好坏掉的东西。', text: '比如不亮的灯泡、开裂的瓷砖、开关不顺的门。' },
+  { title: '添几盆植物。', text: '要选长势健康的；枯萎或快要枯死的植物，请及时清理掉。' },
+  { title: '检查镜子的位置。', text: '镜子里映出的应当是光线或赏心悦目的景致，不要正对大门，也不要正对床。' },
 ];
 
 const elements = [
   { key: 'wood',  glyph: '木', name: '木', color: '#2f7d4a', how: '植物、木质家具、绿色调。' },
-  { key: 'fire',  glyph: '火', name: '火', color: '#c0392b', how: '蜡烛、壁炉、红色或橙色点缀、良好的照明。' },
+  { key: 'fire',  glyph: '火', name: '火', color: '#c0392b', how: '蜡烛、壁炉、红色或橙色的点缀、充足的照明。' },
   { key: 'earth', glyph: '土', name: '土', color: '#b07a3c', how: '陶罐、石材、米色和棕色调。' },
-  { key: 'metal', glyph: '金', name: '金', color: '#7f8a94', how: '金属框架、灰色与白色、圆形。' },
+  { key: 'metal', glyph: '金', name: '金', color: '#7f8a94', how: '金属边框、灰色与白色、圆形物件。' },
   { key: 'water', glyph: '水', name: '水', color: '#2c5f8a', how: '小型喷泉、镜子、蓝色或黑色点缀。' },
 ];
 
 const bagua = [
   { name: '财富', hint: '植物、喷泉、紫色与金色' },
   { name: '名誉', hint: '奖项、证书、红色点缀' },
-  { name: '爱情', hint: '成双的物品，粉、红、白' },
+  { name: '爱情', hint: '成双成对的物品，粉色、红色、白色' },
   { name: '家庭与健康', hint: '全家福、植物、绿色' },
-  { name: '中宫', hint: '保持整洁空旷' },
+  { name: '中宫', hint: '保持整洁、不堆杂物' },
   { name: '子女与创意', hint: '艺术品、音乐、粉彩色' },
-  { name: '知识', hint: '书籍、书桌、蓝与绿' },
+  { name: '知识', hint: '书籍、书桌、蓝色与绿色' },
   { name: '事业', hint: '水景、黑色、深蓝' },
-  { name: '贵人', hint: '旅行照片、白与灰' },
+  { name: '贵人', hint: '旅行照片、白色与灰色' },
 ];
 
 const hear = [
-  { term: '数字', meaning: '“四”与“死”谐音，所以不少买家会避开；“八”与“发”谐音，因此很受欢迎。多伦多许多公寓楼会跳过带 4 的楼层。' },
-  { term: '丁字路口', meaning: '位于丁字路口正对面的房子常被避开。气和车流直冲而来。这也有现实的一面：车灯、噪音，以及汽车闯停车标志的小概率风险。' },
-  { term: '坡度', meaning: '平地意味着稳定。屋后有缓坡被视为有靠山。陡峭的下坡地块较不受青睐。' },
-  { term: '周边建筑', meaning: '有些买家会避开紧邻医院、殡仪馆或墓地的房子。' },
-  { term: '尖角', meaning: '邻居的屋脊或建筑物的尖角直指您的大门，称为“尖角煞”。一株植物、一道树篱或一面屏风就能化解。' },
+  { term: '数字', meaning: '“四”与“死”谐音，所以有些买家会刻意避开；“八”与“发”谐音，因此很受欢迎。多伦多有不少公寓楼干脆跳过了带 4 的楼层。' },
+  { term: '丁字路口', meaning: '正对丁字路口的房子，往往会被买家避开，因为气和车流都是迎面直冲而来。这种说法也有现实的一面：车灯直射、噪音干扰，以及车辆不停车直接冲过停车标志的风险，尽管概率很小。' },
+  { term: '坡度', meaning: '平坦的地势象征安稳；屋后地势缓缓升高，被视为有“靠山”；而陡峭的下坡地块则不太受欢迎。' },
+  { term: '周边建筑', meaning: '有些买家会避开紧挨着医院、殡仪馆或墓地的房子。' },
+  { term: '尖角', meaning: '邻居家的屋脊线或建筑物的转角如果直指您家大门，就是所谓的“尖角煞”。摆一盆植物、种一排树篱或立一面屏风，就可以化解。' },
 ];
 
 const checklist = [
-  '清理通往大门的路径',
-  '擦干净窗户',
-  '检查床的摆放：躺在床上能看到门吗？',
-  '关上卫生间门，盖上马桶盖',
+  '清理通往大门的通道',
+  '把窗户擦干净',
+  '检查床的摆放位置：躺在床上能看到房门吗？',
+  '关好卫生间的门，盖上马桶盖',
   '修好滴水的水龙头',
-  '检查每个炉头是否都能点燃',
+  '检查每个炉头是否都能正常使用',
   '清理枯萎的植物',
-  '清空家的中心区域',
-  '检查镜子对着哪里',
+  '把家的中心区域清理出来',
+  '检查镜子都对着哪里',
   '再拆一个搬家纸箱',
 ];
 ---
@@ -101,7 +101,7 @@ const checklist = [
       <div class="wrap">
         <div class="eyebrow"><a href="/chinese/blog" class="back-link"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" style="vertical-align:-1px;margin-right:5px;" aria-hidden="true"><path d="M13 7H1M6 12L1 7l5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>博客</a> · 家居生活</div>
         <h1>{articleTitle}</h1>
-        <p class="article-lead">风水是一门古老的中国传统，讲的是如何布置家居，让空间感觉平衡、安宁。您不必相信“气”的说法也能用上它。</p>
+        <p class="article-lead">风水是中国一门古老的传统学问，讲究通过合理的布置，让家显得平衡而安宁。即使您并不相信“气”的说法，也一样可以从中受益。</p>
         <div class="article-byline">
           <span>作者 <a href="/chinese/about">Peter Law</a></span>
           <span class="dot">·</span>
@@ -118,7 +118,7 @@ const checklist = [
           <aside class="prose-side">
             <h2 class="side-h">本页内容</h2>
             <ul>
-              <li><a href="#meaning">风水到底是什么意思</a></li>
+              <li><a href="#meaning">风水到底是什么</a></li>
               <li><a href="#five-things">如果只做五件事</a></li>
               <li><a href="#front-door">大门</a></li>
               <li><a href="#bedroom">卧室</a></li>
@@ -128,21 +128,21 @@ const checklist = [
               <li><a href="#elements">五行</a></li>
               <li><a href="#bagua">八卦图</a></li>
               <li><a href="#hear">您可能会听到的说法</a></li>
-              <li><a href="#checklist">您的第一个周末</a></li>
+              <li><a href="#checklist">入住后的第一个周末</a></li>
               <li><a href="#honest">实话实说</a></li>
             </ul>
           </aside>
 
           <div class="prose-body">
 
-            <p>在多伦多，很多人遵循风水。更多的人只是喜欢其中的理念，因为它们确实能让家更宜居。这份指南将带您逐个房间看一遍。</p>
+            <p>在多伦多，有很多人讲究风水；也有很多人只是单纯喜欢其中的理念，因为照着做，家里确实会住得更舒服。这份指南将带您逐个房间了解一遍。</p>
 
             <details class="b60-section-toggle" id="meaning">
-              <summary class="b60-section-toggle-summary">风水到底是什么意思</summary>
+              <summary class="b60-section-toggle-summary">风水到底是什么</summary>
               <div class="b60-section-body">
                 <p>风水，字面意思就是“风”与“水”。</p>
-                <p>道理很简单：一种被称为<strong>“气”</strong>的能量在家中流动，就像空气和水一样。您希望它流得顺畅。不要被阻挡，也不要直冲而过。</p>
-                <p>这就是全部的核心概念。这份指南里的所有内容都由此而来。</p>
+                <p>道理其实很简单：有一种被称为<strong>“气”</strong>的能量，像空气和水一样在家中流动。理想的状态是让它顺畅地流动，既不受阻滞，也不至于横冲直撞、一穿而过。</p>
+                <p>这就是风水的核心理念，本指南中的所有内容都由此延伸而来。</p>
               </div>
             </details>
 
@@ -165,55 +165,55 @@ const checklist = [
                  FRONT DOOR
                  ============================================================ -->
             <h2 id="front-door">大门</h2>
-            <p>大门最为重要。风水称之为“气口”，是能量进入家中的地方。</p>
+            <p>大门最为重要。风水上称之为“气口”，是能量进入家中的入口。</p>
 
             <div class="fs-dodont">
               <div class="fs-col fs-do">
                 <h3 class="fs-col-h">这样做</h3>
                 <ul>
-                  <li>保持通往大门的路径畅通。修剪灌木，移走杂物。</li>
-                  <li>确保门能完全打开，不会碰到任何东西。</li>
-                  <li>保持门的清洁。修好吱吱作响的合页或坏掉的把手。</li>
-                  <li>加强照明，让入口在夜晚也明亮。</li>
+                  <li>保持通往大门的通道畅通：修剪灌木，清走杂物。</li>
+                  <li>确保大门可以完全打开，不会被任何东西挡住。</li>
+                  <li>保持大门干净整洁，修好吱呀作响的合页或损坏的门把手。</li>
+                  <li>增加照明，让入口处在夜晚也明亮。</li>
                   <li>在门边放一盆健康的植物或一束鲜花。</li>
                 </ul>
               </div>
               <div class="fs-col fs-dont">
                 <h3 class="fs-col-h">注意避免</h3>
                 <ul>
-                  <li><strong>大门与后门正对。</strong>气进来就直接出去了。在两者之间放一盆植物、一道屏风或一块地毯来减缓气流。</li>
-                  <li><strong>镜子正对大门。</strong>它会把气反射出去。改挂在侧墙上。</li>
+                  <li><strong>大门与后门正对。</strong>这样气一进来就直接流走了。可以在两门之间摆一盆植物、立一道屏风或铺一块地毯，让气流缓下来。</li>
+                  <li><strong>镜子正对大门。</strong>镜子会把气反射出去，建议改挂到侧面的墙上。</li>
                   <li><strong>卫生间正对大门。</strong>请保持卫生间门关闭。</li>
                 </ul>
               </div>
             </div>
 
-            <div class="callout fs-tip"><strong>住在公寓（condo）？</strong>您的单元门就是您的大门，适用同样的规则。在改动门本身、阳台或任何公共区域之前，请先查阅公寓的规定。</div>
+            <div class="callout fs-tip"><strong>住在公寓（Condo）？</strong>您的单元门就是您的大门，同样的原则一样适用。不过，在对门本身、阳台或任何公共区域做改动之前，请先查阅所在公寓的规则。</div>
 
             <!-- ============================================================
                  BEDROOM
                  ============================================================ -->
             <h2 id="bedroom">卧室</h2>
-            <p>这是您休息的地方，应该让人感到安全、平静。</p>
+            <p>卧室是您休息的地方，应当让人感到安全而平静。</p>
 
             <div class="fs-dodont">
               <div class="fs-col fs-do">
                 <h3 class="fs-col-h">床的摆放</h3>
                 <ul>
-                  <li>躺在床上应能看到卧室门。</li>
+                  <li>躺在床上时，应当能看到卧室的门。</li>
                   <li>床不要正对房门，偏向一侧更好。</li>
-                  <li>床头靠实墙，不要靠窗。</li>
-                  <li>使用结实的床头板，木质或金属都可以。</li>
+                  <li>床头要靠着实墙，不要靠窗。</li>
+                  <li>选用结实的床头板，木质或金属的都可以。</li>
                   <li>床的两侧留出空间，各放一个床头柜。</li>
-                  <li>不要在床底下堆放杂物，气需要流动的空间。</li>
+                  <li>床底下不要堆放杂物，要给气留出流动的空间。</li>
                 </ul>
               </div>
               <div class="fs-col fs-dont">
-                <h3 class="fs-col-h">同时避免</h3>
+                <h3 class="fs-col-h">还应避免</h3>
                 <ul>
                   <li>在床头上方挂厚重的画作或大画框。</li>
                   <li>镜子正对床。</li>
-                  <li>在卧室里办公。尽量不放书桌，不放文件。</li>
+                  <li>在卧室里办公。尽量不要在卧室放书桌和文件。</li>
                 </ul>
               </div>
             </div>
@@ -224,36 +224,36 @@ const checklist = [
             <h2 id="kitchen">厨房</h2>
             <p>在风水中，厨房代表健康与财富。</p>
             <ul class="bullets">
-              <li><strong>保持炉灶清洁、运作正常。</strong>每个炉头都应能点燃。</li>
-              <li><strong>做饭的人不应背对房间。</strong>如果炉灶面朝墙壁，可以挂一面小镜子或一块金属板，让您能看到身后。</li>
-              <li><strong>不要让炉灶紧挨水槽。</strong>水火相冲。如果已经并排，就在两者之间放一件木质物品，比如砧板。</li>
-              <li><strong>冰箱和储物柜保持充足。</strong>空荡荡的架子给人匮乏的感觉。</li>
-              <li><strong>修好滴水的水龙头。</strong>在风水里，滴水意味着钱财流失。</li>
+              <li><strong>保持炉灶清洁、能正常使用。</strong>每一个炉头都应当点得着。</li>
+              <li><strong>做饭的人不宜背对整个房间。</strong>如果炉灶面朝墙壁，可以挂一面小镜子或装一块金属板，这样您就能看到身后的情况。</li>
+              <li><strong>炉灶不要紧挨着水槽。</strong>水火相冲。如果两者已经并排，可以在中间放一件木质物品，比如砧板。</li>
+              <li><strong>冰箱和食品储物柜要保持充实。</strong>空荡荡的架子会给人一种匮乏的感觉。</li>
+              <li><strong>修好滴水的水龙头。</strong>在风水中，滴水象征着钱财外流。</li>
             </ul>
 
             <!-- ============================================================
                  BATHROOM
                  ============================================================ -->
             <h2 id="bathroom">卫生间</h2>
-            <p>风水认为卫生间是能量流失的地方。两个简单的办法就能解决几乎全部问题。</p>
+            <p>风水认为，卫生间是能量流失的地方。不过，两个简单的习惯就能解决绝大部分问题。</p>
 
             <ol class="fs-steps">
               <li><span class="fs-step-num" aria-hidden="true">1</span><span>保持卫生间门关闭。</span></li>
               <li><span class="fs-step-num" aria-hidden="true">2</span><span>盖上马桶盖。</span></li>
             </ol>
 
-            <p>除此之外，修好漏水处，保持房间干净、干燥。如果有光线，放一盆植物。</p>
+            <p>除此之外，还要修好漏水的地方，保持卫生间干净、干爽。如果采光允许，可以放一盆植物。</p>
 
             <!-- ============================================================
                  LIVING ROOM
                  ============================================================ -->
             <h2 id="living-room">客厅</h2>
-            <p>这是家人和朋友聚会的地方。</p>
+            <p>客厅是家人和朋友相聚的地方。</p>
             <ul class="bullets">
-              <li><strong>座位的安排要让人们能看到彼此。</strong>围成圆形或方形，比排成一排更好。</li>
-              <li><strong>任何人都不应背对主门而坐。</strong></li>
-              <li><strong>留出畅通的走道。</strong>别让客人在家具之间挤着走。</li>
-              <li><strong>圆形或边角柔和的桌子更好，</strong>避免尖角对着座位。</li>
+              <li><strong>座位的摆放要让大家能互相看到。</strong>围成圆形或方形，比排成一排更好。</li>
+              <li><strong>不要让任何人背对着正门而坐。</strong></li>
+              <li><strong>留出畅通的走道。</strong>不要让客人在家具之间侧身挤过。</li>
+              <li><strong>选用圆形或边角圆润的桌子更好，</strong>避免尖角正对着座位。</li>
               <li><strong>确保房间光线充足。</strong></li>
             </ul>
 
@@ -261,9 +261,9 @@ const checklist = [
                  FIVE ELEMENTS
                  ============================================================ -->
             <h2 id="elements">五行</h2>
-            <p>风水讲究五种元素：<strong>木、火、土、金、水</strong>。目标是平衡。五行俱全的房间让人感觉完整；某一种过多，就会感觉不对劲。</p>
+            <p>风水讲究五行，也就是五种元素：<strong>木、火、土、金、水</strong>。五行贵在平衡：五行俱全的房间让人感觉圆满；某一种元素过多，就会让人觉得哪里不对劲。</p>
 
-            <ul class="fs-elements" aria-label="五行及简单的添加方法">
+            <ul class="fs-elements" aria-label="五行及简单的补充方法">
               {elements.map((el) => (
                 <li class="fs-el" style={`--el:${el.color}`}>
                   <div class="fs-el-top">
@@ -274,19 +274,19 @@ const checklist = [
               ))}
             </ul>
 
-            <p>并非每个房间都需要五行俱全。环顾四周，看看缺了什么。如果无法摆放实物，一幅相关的图画也可以。</p>
-            <div class="callout fs-tip"><strong>不要让某一种元素过多。</strong>水太多会显得沉重，火太多会让人紧张，土太多会显得沉闷。平衡才是重点。</div>
+            <p>并不是每个房间都必须五行俱全。您可以环顾四周，看看缺了哪一种。如果不方便摆放实物，挂一幅相关的图画也可以。</p>
+            <div class="callout fs-tip"><strong>任何一种元素都不宜过多。</strong>水太多会显得沉重，火太多会让人紧张，土太多则显得沉闷。平衡才是关键。</div>
 
             <!-- ============================================================
                  BAGUA
                  ============================================================ -->
             <h2 id="bagua">八卦图</h2>
-            <p>八卦图是一张能量地图。把它覆盖在您的平面图上，就能把家分成九个区域，每个区域对应人生的一个方面。常见的有两种版本。</p>
+            <p>八卦图是一张能量分布图。把它叠放在您家的平面图上，就可以把整个家划分为九个区域，每个区域对应人生的一个方面。常见的版本有两种。</p>
             <ul class="bullets">
-              <li><strong>西方八卦（简易版）。</strong>把九宫格对齐大门所在的那面墙，大门会落在最下面一排的三格之一。这是公寓的常用选择。</li>
-              <li><strong>传统八卦。</strong>需要在大门处用罗盘测量方位，需要更多练习。</li>
+              <li><strong>西方八卦（简易版）。</strong>将九宫格与大门所在的那面墙对齐，大门就会落在最下面一排三格中的某一格。公寓通常采用这种方法。</li>
+              <li><strong>传统八卦。</strong>需要在大门处用罗盘测定方位，掌握起来要多花一些功夫。</li>
             </ul>
-            <p>下面是西方九宫格，以及每个区域简单的布置方法。</p>
+            <p>下面是西方八卦的九宫格，以及每个区域的简单布置方法。</p>
 
             <div class="fs-bagua-wrap">
               <ol class="fs-bagua" aria-label="西方八卦图，九个区域">
@@ -300,20 +300,20 @@ const checklist = [
               <div class="fs-bagua-door"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M7 1v12M2 8l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg> 大门所在的墙</div>
             </div>
 
-            <div class="callout fs-tip"><strong>从小处开始。</strong>挑一两个您现在最在意的区域就好，不必九个全做。</div>
+            <div class="callout fs-tip"><strong>从小处着手。</strong>先挑一两个您眼下最看重的区域就好，不必九个区域全都布置。</div>
 
             <!-- ============================================================
                  THINGS YOU MAY HEAR
                  ============================================================ -->
             <h2 id="hear">您可能会听到的说法</h2>
-            <p>看房时常会听到一些风水说法。它们的意思如下。</p>
+            <p>看房时，您常会听到一些与风水有关的说法，它们的含义如下。</p>
 
             <div class="fs-table-wrap">
               <table class="fs-table">
                 <thead>
                   <tr>
                     <th scope="col">常见说法</th>
-                    <th scope="col">意思是</th>
+                    <th scope="col">含义</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -327,13 +327,13 @@ const checklist = [
               </table>
             </div>
 
-            <div class="callout fs-tip"><strong>如果您的家有以上情况，不必惊慌。</strong>大多数都可以用简单的改动化解，而且很多买家根本不讲究风水。</div>
+            <div class="callout fs-tip"><strong>如果您家恰好有上述某种情况，也不必担心。</strong>其中很多都可以通过简单的调整来化解，况且有不少买家根本不讲究风水。</div>
 
             <!-- ============================================================
                  CHECKLIST
                  ============================================================ -->
-            <h2 id="checklist">您的第一个周末</h2>
-            <p>纸箱还没拆完也能做的十件事。做完一项勾一项。</p>
+            <h2 id="checklist">入住后的第一个周末</h2>
+            <p>下面这十件事，纸箱还没拆完就可以动手做。每完成一项，就打一个勾。</p>
             <ul class="fs-checklist">
               {checklist.map((item, i) => (
                 <li>
@@ -346,18 +346,18 @@ const checklist = [
             <!-- ============================================================
                  HONEST NOTE
                  ============================================================ -->
-            <h2 id="honest">实话实说：</h2>
+            <h2 id="honest">实话实说</h2>
             <div class="fs-honest">
-              <p>风水是一种传统，不是科学。没有证据表明它能改变您的运气、健康或房屋的价值。</p>
-              <p>它真正做到的，是推动您拥有一个干净、明亮、整洁、动线顺畅的家。单凭这一点，就值得去做。</p>
-              <p><strong>采纳对您有意义的部分，其余的跳过即可。</strong></p>
+              <p>风水是一种传统，而不是科学。目前没有证据表明它能改变您的运势、健康或房屋的价值。</p>
+              <p>它真正能做到的，是促使您把家收拾得干净、明亮、整洁，走动起来也顺畅。单凭这一点，就值得一试。</p>
+              <p><strong>您觉得有道理的部分不妨采纳，其余的略过即可。</strong></p>
             </div>
 
             <div class="fs-disclaimer">
               <h3>免责声明</h3>
-              <p>我是注册房地产经纪，不是风水师、室内设计师、承包商或验房师。</p>
-              <p>本指南是关于一种文化传统的一般性信息，不构成对任何房产的价值、状况或适用性的建议，也不构成客户关系。风水是一种信仰习俗。本文不主张它会影响房产价值、转售、健康或财务。</p>
-              <p>在改动您的家之前，请咨询合适的专业人士：结构方面找承包商，房屋状况找合格的验房师，如需对空间进行完整的风水勘察，请找有资质的风水顾问。如果您住在公寓，在改动大门、阳台或任何共用部分之前，请先查阅公寓法团的声明、细则和规定。</p>
+              <p>我是注册房地产经纪（Broker），不是风水师、室内设计师、承包商或验房师。</p>
+              <p>本指南仅就一种文化传统提供一般性信息，不构成对任何房产的价值、状况或适用性的建议，也不因此建立客户关系。风水属于一种信仰习俗，本文并不主张它会影响房产价值、转售、健康或财务状况。</p>
+              <p>在对住宅进行任何改动之前，请咨询相应的专业人士：涉及结构的问题请找承包商，房屋状况请找合格的验房师，如需对空间进行完整的风水勘察，请找具备资质的风水顾问。如果您住在公寓，在改动大门、阳台或任何公共部分之前，请先查阅公寓管理法团的声明、章程与规则。</p>
             </div>
 
             <div class="seo-tags" role="group" aria-label="关键词">
@@ -384,7 +384,7 @@ const checklist = [
     </section>
   </article>
 
-  <ChineseCTASection heading="看房时也想顾及风水？" lead="如果楼层数字、街道格局或床与门的位置对您或家人很重要，请提前告诉我。在预约看房之前，我会先替您筛选房源。没有压力，也不推销。" />
+  <ChineseCTASection heading="找房时也想兼顾风水？" lead="如果楼层数字、街道格局或床与门的相对位置对您或家人很重要，请提前告诉我。在预约看房之前，我会先按这些要求为您筛选房源。零压力，也绝不推销。" />
   <ChineseFooter />
 
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />

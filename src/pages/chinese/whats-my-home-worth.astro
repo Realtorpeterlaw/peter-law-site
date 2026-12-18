@@ -15,7 +15,7 @@ const hreflangAlternates = [
 ---
 <BaseLayout
   title="免费房屋估值：您的多伦多房产现在值多少？ | Peter Law"
-  description="获取一份免费、无义务的多伦多房产市场估值。由熟悉您所在社区的经纪在 48 小时内提供详细 CMA 报告。"
+  description="免费评估您的多伦多房产目前的市场价值，无需任何承诺。详细的市场比较分析（CMA）报告将在 48 小时内送达。"
   bodyClass="calc-page"
   zh={true}
   hreflangAlternates={hreflangAlternates}
@@ -26,8 +26,8 @@ const hreflangAlternates = [
   <section class="page-hero">
     <div class="wrap">
       <div class="eyebrow">免费房屋估值</div>
-      <h1>您的房子今天到底值多少？</h1>
-      <p>由熟悉您所在社区的多伦多经纪出具的详细市场比对分析（CMA）。免费，无义务，48 小时内送达。</p>
+      <h1>您的房子现在究竟值多少？</h1>
+      <p>由熟悉您所在社区的多伦多房地产经纪，为您出具一份详细的市场比较分析（CMA）。完全免费，无需任何承诺，48 小时内送达。</p>
     </div>
   </section>
 
@@ -63,12 +63,12 @@ const hreflangAlternates = [
                   <select id="fhe-type" name="property_type">
                     <option value="">请选择</option>
                     <option value="Condo apartment">公寓（Condo）</option>
-                    <option value="Condo townhouse">Condo 镇屋</option>
+                    <option value="Condo townhouse">公寓式镇屋（Condo Townhouse）</option>
                     <option value="Loft">Loft 公寓</option>
-                    <option value="Freehold townhouse">永久产权镇屋</option>
+                    <option value="Freehold townhouse">独立产权镇屋</option>
                     <option value="Semi-detached house">半独立屋</option>
                     <option value="Detached house">独立屋</option>
-                    <option value="Pre-construction / assignment">楼花 / 转让</option>
+                    <option value="Pre-construction / assignment">楼花（期房）/ 转让</option>
                     <option value="Other">其他</option>
                   </select>
                 </div>
@@ -79,24 +79,24 @@ const hreflangAlternates = [
                     <option value="Sale / Assignment">出售 / 转让</option>
                     <option value="Rent / Lease">出租</option>
                     <option value="Rent / Lease with Property Management">出租并委托物业管理</option>
-                    <option value="Both Sale and Rent / Lease">出售与出租都考虑</option>
+                    <option value="Both Sale and Rent / Lease">出售和出租都在考虑</option>
                   </select>
                 </div>
                 <div class="calc-field">
-                  <label for="fhe-beds">卧室</label>
+                  <label for="fhe-beds">卧室数量</label>
                   <select id="fhe-beds" name="bedrooms">
                     <option value="">请选择</option>
                     <option value="Bachelor / Studio">开间（Studio）</option>
                     <option value="1 Bedroom">1 卧</option>
-                    <option value="1 Bedroom + Den / Solarium / Study">1 卧 + 书房 / 阳光房</option>
+                    <option value="1 Bedroom + Den / Solarium / Study">1 卧 + 书房（Den）/ 阳光房</option>
                     <option value="2 Bedroom">2 卧</option>
-                    <option value="2 Bedroom + Den / Solarium / Study">2 卧 + 书房 / 阳光房</option>
+                    <option value="2 Bedroom + Den / Solarium / Study">2 卧 + 书房（Den）/ 阳光房</option>
                     <option value="3 Bedroom">3 卧</option>
                     <option value="4 Bedroom +">4 卧及以上</option>
                   </select>
                 </div>
                 <div class="calc-field">
-                  <label for="fhe-baths">卫生间</label>
+                  <label for="fhe-baths">卫生间数量</label>
                   <select id="fhe-baths" name="bathrooms">
                     <option value="">请选择</option>
                     <option value="1">1</option>
@@ -106,47 +106,47 @@ const hreflangAlternates = [
                   </select>
                 </div>
                 <div class="calc-field">
-                  <label for="fhe-sqft">大约面积（平方英尺）</label>
+                  <label for="fhe-sqft">大致面积（平方英尺）</label>
                   <input id="fhe-sqft" name="sqft" type="number" min="100" step="10" placeholder="例如 750" inputmode="numeric">
                 </div>
                 <div class="calc-field">
-                  <label for="fhe-condition">单位状况</label>
+                  <label for="fhe-condition">房屋状况</label>
                   <select id="fhe-condition" name="condition">
                     <option value="">请选择</option>
-                    <option value="Excellent">极好</option>
+                    <option value="Excellent">非常好</option>
                     <option value="Good">良好</option>
                     <option value="Fair">一般</option>
                   </select>
                 </div>
                 <div class="calc-field">
-                  <label for="fhe-occupancy">房产目前</label>
+                  <label for="fhe-occupancy">房屋目前状态</label>
                   <select id="fhe-occupancy" name="occupancy">
                     <option value="">请选择</option>
                     <option value="Owner occupied">业主自住</option>
-                    <option value="Tenant occupied">租客居住</option>
+                    <option value="Tenant occupied">租客居住中</option>
                     <option value="Vacant or unoccupied">空置</option>
                   </select>
                 </div>
                 <div class="fhe-spacer" aria-hidden="true"></div>
                 <fieldset class="fhe-group calc-field-full fhe-half">
-                  <legend>是否拥有车位？</legend>
+                  <legend>是否带有车位？</legend>
                   <div class="fhe-opts">
                     <label class="fhe-opt"><input type="radio" name="parking" value="Yes"> 是</label>
                     <label class="fhe-opt"><input type="radio" name="parking" value="No"> 否</label>
                   </div>
                 </fieldset>
                 <fieldset class="fhe-group calc-field-full fhe-half">
-                  <legend>是否拥有储物柜？</legend>
+                  <legend>是否带有储物间（Locker）？</legend>
                   <div class="fhe-opts">
                     <label class="fhe-opt"><input type="radio" name="locker" value="Yes"> 是</label>
                     <label class="fhe-opt"><input type="radio" name="locker" value="No"> 否</label>
                   </div>
                 </fieldset>
                 <div class="calc-field calc-field-full">
-                  <label for="fhe-notes">其他有用信息 <span class="hint">（近期装修、升级、景观等）</span></label>
+                  <label for="fhe-notes">其他有助于估值的信息 <span class="hint">（近期装修、设施升级、景观等）</span></label>
                   <textarea id="fhe-notes" name="notes" rows="3"></textarea>
                 </div>
-                <h3 class="fhe-h calc-field-full">个人信息</h3>
+                <h3 class="fhe-h calc-field-full">您的联系信息</h3>
                 <div class="calc-field">
                   <label for="fhe-name">姓名 <span class="hint">*</span></label>
                   <input id="fhe-name" name="name" type="text" required autocomplete="name">
@@ -156,11 +156,11 @@ const hreflangAlternates = [
                   <input id="fhe-phone" name="phone" type="tel" required autocomplete="tel">
                 </div>
                 <div class="calc-field">
-                  <label for="fhe-email">邮箱 <span class="hint">*</span></label>
+                  <label for="fhe-email">电子邮箱 <span class="hint">*</span></label>
                   <input id="fhe-email" name="email" type="email" required autocomplete="email">
                 </div>
                 <div class="calc-field">
-                  <label for="fhe-timeline">计划搬出时间</label>
+                  <label for="fhe-timeline">预计搬出时间</label>
                   <select id="fhe-timeline" name="timeline">
                     <option value="Just curious">只是了解一下</option>
                     <option value="Within 3 months">3 个月内</option>
@@ -170,20 +170,20 @@ const hreflangAlternates = [
                   </select>
                 </div>
                 <fieldset class="fhe-group calc-field-full">
-                  <legend>联系方式（可多选）</legend>
+                  <legend>希望的联系方式（电子邮件和 / 或面谈）</legend>
                   <div class="fhe-opts">
-                    <label class="fhe-opt"><input type="checkbox" name="contact_by[]" value="Email"> 邮件</label>
+                    <label class="fhe-opt"><input type="checkbox" name="contact_by[]" value="Email"> 电子邮件</label>
                     <label class="fhe-opt"><input type="checkbox" name="contact_by[]" value="Schedule a personal meeting"> 预约面谈</label>
                   </div>
                 </fieldset>
                 <div class="calc-field calc-field-full">
-                  <label for="fhe-heard">您是如何知道我的？</label>
+                  <label for="fhe-heard">您是通过什么渠道了解到我的？</label>
                   <input id="fhe-heard" name="heard_from" type="text" placeholder="例如：朋友推荐、小红书、Instagram、传单">
                 </div>
                 <fieldset class="fhe-group calc-field-full">
                   <legend class="visually-hidden">更新</legend>
                   <div class="fhe-opts fhe-stack">
-                    <label class="fhe-opt"><input type="checkbox" name="monthly_sales_statistics" value="Yes"> 将我加入每月销售数据（Monthly Sales Statistics）邮件列表</label>
+                    <label class="fhe-opt"><input type="checkbox" name="monthly_sales_statistics" value="Yes"> 请将我加入每月成交数据（Monthly Sales Statistics）的邮件订阅名单</label>
                   </div>
                 </fieldset>
                 <div class="hp-field" aria-hidden="true">
@@ -194,7 +194,7 @@ const hreflangAlternates = [
                 <input type="hidden" name="_next" value="https://www.realtorpeterlaw.com/chinese/contact/thanks">
               </div>
               <button type="submit" class="btn-primary" style="margin-top: 24px;">
-                点击这里，了解我的房屋价值
+                提交申请，了解我的房屋价值
                 <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
             </form>

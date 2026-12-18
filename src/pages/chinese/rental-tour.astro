@@ -30,8 +30,8 @@ const hreflangAlternates = [
 ];
 ---
 <BaseLayout
-  title="看房视频，多伦多租房实地走访 | Peter Law"
-  description="预约看房之前，先走一遍多伦多市中心、湖滨、大多伦多的租赁房源。Peter 的 TikTok 每天更新。"
+  title="看房视频，多伦多租赁房源实拍 | Peter Law"
+  description="预约看房之前，先通过视频看一遍多伦多市中心、湖滨及大多伦多地区的租赁房源。Peter 的 TikTok 每天更新。"
   bodyClass="tour-page"
   zh={true}
   hreflangAlternates={hreflangAlternates}
@@ -43,8 +43,8 @@ const hreflangAlternates = [
   <section class="page-hero">
     <div class="wrap">
       <div class="eyebrow">看房视频</div>
-      <h1>开门之前，先看清每一间房。</h1>
-      <p>本月我走访过的多伦多租赁房源短视频。看到喜欢的，点一下问我详情。每天都有新视频更新在 <a href={TIKTOK_PROFILE} target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px;">@rentwithpeter</a> TikTok 频道。</p>
+      <h1>还没推门，先把每个房间看清楚。</h1>
+      <p>这里是我本月实地看过的多伦多租赁房源短视频。看到喜欢的房子，点一下即可向我咨询详情。我的 TikTok 账号 <a href={TIKTOK_PROFILE} target="_blank" rel="noopener" style="text-decoration: underline; text-underline-offset: 3px;">@rentwithpeter</a> 每天都会更新视频。</p>
     </div>
   </section>
 
@@ -54,7 +54,7 @@ const hreflangAlternates = [
         {tours.map((t) => (
           <div class="tour-card">
             <div class="tour-embed">
-              <button class="tour-play-btn" type="button" data-video-id={t.id} aria-label={`播放看房视频:${t.title}`}>
+              <button class="tour-play-btn" type="button" data-video-id={t.id} aria-label={`播放看房视频：${t.title}`}>
                 <span class="tour-play-icon" aria-hidden="true">
                   <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M7 5l12 7-12 7V5z" fill="currentColor"/></svg>
                 </span>
@@ -75,15 +75,15 @@ const hreflangAlternates = [
 
       <div class="tour-bottom">
         <a href={TIKTOK_PROFILE} target="_blank" rel="noopener" class="btn-primary">
-          在 TikTok 上看全部视频
+          在 TikTok 上观看全部视频
           <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M1 7h12M8 2l5 5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </a>
-        <p class="tour-disclosure">仅供推广与信息参考。房源、价格、申请要求可能变动。各房东的具体材料要求不同。本页不针对已签约客户进行招揽。</p>
+        <p class="tour-disclosure">本页内容仅供推广及知识分享之用。房源是否仍可出租、价格及申请要求均可能变动，各房东对申请材料的要求也不尽相同。本页无意招揽已与其他经纪签约的客户。</p>
       </div>
     </div>
   </section>
 
-  <ChineseCTASection heading="看上其中一套?" lead="这些单元大多数几天之内就会被租走。告诉我您看中的是哪一套，我马上确认是否还可租，并陪您实地看房。" />
+  <ChineseCTASection heading="看中了其中一套？" lead="这些房子大多几天之内就会租出去。请告诉我您看中的是哪一套，我会确认是否仍可出租，并陪您实地看房。" />
   <ChineseFooter />
 
   <script>

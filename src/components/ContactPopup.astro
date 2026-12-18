@@ -6,7 +6,7 @@ interface Props { lang?: 'en' | 'zh' | 'fr'; }
 const { lang = 'en' } = Astro.props;
 const T = {
   en: { title: 'Inquiries about Real Estate?', sub: 'Call or message me directly.', call: 'Call', close: 'Close' },
-  zh: { title: '有房地产问题？', sub: '欢迎直接致电或发消息给我。', call: '致电', close: '关闭' },
+  zh: { title: '有房地产方面的问题？', sub: '欢迎直接给我打电话或发消息。', call: '致电', close: '关闭' },
   fr: { title: 'Des questions en immobilier?', sub: 'Appelez-moi ou écrivez-moi directement.', call: 'Appeler', close: 'Fermer' },
 }[lang];
 ---

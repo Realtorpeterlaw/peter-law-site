@@ -52,7 +52,7 @@ EXAMPLE (copy inside the array below and edit):
     role: 'tenant',
     photo: '/photos/example-residences.jpg',
     details_en: 'Secured in under 48 hours for a relocating professional.',
-    details_zh: '为一位外地来多伦多工作的客户在 48 小时内完成签约。',
+    details_zh: '不到 48 小时，就为一位因工作搬迁的专业人士成功租下。',
     details_fr: 'Conclu en moins de 48 heures pour un professionnel en relocalisation.',
     date: '2026-09',
   },

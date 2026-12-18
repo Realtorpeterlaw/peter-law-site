@@ -52,7 +52,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$2,200',
     note_en: 'RECORD BREAKING: rental search secured in less than 48 hours.',
-    note_zh: '刷新纪录：不到 48 小时就完成找房并成功签约。',
+    note_zh: '刷新纪录：不到 48 小时就为客户找到房子并成功签约。',
     note_fr: 'RECORD BATTU : recherche locative conclue en moins de 48 heures.',
   },
   {
@@ -65,7 +65,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$2,500',
     note_en: 'Secured another amazing CORNER unit in the cozy CITY PLACE neighbourhood.',
-    note_zh: '为客户再次拿下 CITY PLACE 街区一套绝佳转角单位，温馨舒适。',
+    note_zh: '又一次为客户在温馨宜居的 CITY PLACE 社区租下一套出色的转角户型。',
     note_fr: "Autre unité de COIN exceptionnelle sécurisée dans le charmant quartier de CITY PLACE.",
   },
   {
@@ -78,7 +78,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$2,700',
     note_en: 'Secured an amazing CORNER unit in a desirable condo, competing with MULTIPLE offers at the asking price.',
-    note_zh: '为客户拿下一套抢手大楼的绝佳转角单位，多组竞价情况下按叫价成交。',
+    note_zh: '在多份出价（Offer）的竞争中，以挂牌价为客户租下热门公寓楼里一套出色的转角户型。',
     note_fr: "Unité de COIN exceptionnelle dans une copropriété recherchée, obtenue face à PLUSIEURS offres, au prix demandé.",
   },
   {
@@ -91,7 +91,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$1,750',
     note_en: "Another one… Fastest search ever. Secured a unit less than 72 hours! Thank you for the REFERRAL, Nav!",
-    note_zh: '又一单……史上最快找房 · 72 小时内锁定房源 · 感谢您的推荐，Nav!',
+    note_zh: '又成一单……我经手过最快的一次找房 · 不到 72 小时就租下房子 · 感谢 Nav 的推荐！',
     note_fr: "Encore une… La recherche la plus rapide à ce jour. Unité sécurisée en moins de 72 heures! Merci pour la RÉFÉRENCE, Nav!",
   },
   {
@@ -104,7 +104,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$1,750',
     note_en: "Brutal market for international students. 10+ viewings, secured a unit within 7 days before occupancy date. Congratulations, your new chapter begins!",
-    note_zh: '国际学生市场异常艰难 · 10+ 次看房，在入住日期前 7 天成功锁定房源 · 恭喜您开启新篇章！',
+    note_zh: '留学生租房市场竞争异常激烈 · 看房 10+ 次，在入住日期前 7 天内成功租下房子 · 恭喜您开启人生新篇章！',
     note_fr: "Marché impitoyable pour les étudiants internationaux. 10+ visites, unité sécurisée dans les 7 jours avant la date d'occupation. Félicitations, un nouveau chapitre commence!",
   },
   {
@@ -117,7 +117,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$2,250',
     note_en: "HOT Season…RENTED 1 week before the Tenant move-out day. 4 DAYS on the market. $100 over asking. Thanks for your trust!",
-    note_zh: '旺季再战……在原租客搬走前一周就完成签约 · 上市仅 4 天 · 高出叫价 $100 成交 · 感谢您的信任！',
+    note_zh: '租房旺季……在原租客搬走前一周就已租出 · 挂牌仅 4 天 · 高出挂牌价 $100 成交 · 感谢您的信任！',
     note_fr: "Pleine saison…LOUÉ une semaine avant le départ du locataire. 4 JOURS sur le marché. 100 $ au-dessus du prix demandé. Merci de votre confiance!",
     status_en: 'Represented Landlord',
     status_zh: '代表房东方',
@@ -133,7 +133,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$2,450',
     note_en: "HOT Season…Sniped a 1Bed + Den before September 1st! Situated by St Lawrence Market. Nofrills below!",
-    note_zh: '旺季厮杀……九月一号前抢到这套 1 房 + 书房！位于 St Lawrence Market 旁，楼下就是 Nofrills!',
+    note_zh: '租房旺季……赶在九月一日前抢下这套 1 卧 + 书房（Den）！紧邻 St Lawrence Market，楼下就是 Nofrills！',
     note_fr: "Pleine saison…1 chambre + den arraché avant le 1er septembre! Situé près du St Lawrence Market. Nofrills en bas!",
   },
   {
@@ -146,7 +146,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$2,850',
     note_en: 'Perfect layout for two. Corner unit, with a grocery store on the ground floor!',
-    note_zh: '两人居住的理想户型 · 转角单元 · 楼下即有超市！',
+    note_zh: '非常适合两人居住的户型 · 转角户型 · 楼下就有超市！',
     note_fr: 'Aménagement parfait pour deux. Unité de coin, avec épicerie au rez-de-chaussée!',
   },
   {
@@ -159,7 +159,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$6,600',
     note_en: 'Desirable neighbourhood, 3,000+ sq ft of living space.',
-    note_zh: '热门社区 · 逾 3,000 平方英尺居住面积。',
+    note_zh: '热门社区 · 居住面积超过 3,000 平方英尺。',
     note_fr: 'Quartier prisé, plus de 3 000 pi² d\'espace habitable.',
   },
   {
@@ -172,7 +172,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$3,300',
     note_en: 'Secured a AAA tenant for my landlord client. Headache-free.',
-    note_zh: '为业主客户成功签下 AAA 级租客 · 全程省心。',
+    note_zh: '为我的房东客户找到一位 AAA 级租客 · 全程省心。',
     note_fr: 'Locataire AAA obtenu pour mon client propriétaire. Sans tracas.',
     status_en: 'Represented Landlord',
     status_zh: '代表房东方',
@@ -188,7 +188,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Markham, Ontario',
     rent: '$2,500',
     note_en: 'Rare find. Soaring 10+ ft ceilings. Spacious 1 bedroom + den with parking.',
-    note_zh: '难得房源 · 10 英尺以上超高天花板 · 宽敞一房加书房，带车位。',
+    note_zh: '难得一遇的好房 · 层高超过 10 英尺 · 宽敞的 1 卧 + 书房（Den），带车位。',
     note_fr: 'Trouvaille rare. Plafonds de plus de 10 pieds. Spacieux 1 chambre + bureau avec stationnement.',
   },
   {
@@ -201,7 +201,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$2,050',
     note_en: 'International Worker, secured First and Last months Rent ONLY!',
-    note_zh: '国际背景租客 · 仅以首月加末月租金完成签约。',
+    note_zh: '外籍工作人士 · 仅凭首月和末月租金即成功签约！',
     note_fr: 'Travailleur international · signé uniquement avec premier et dernier mois de loyer.',
   },
   {
@@ -214,7 +214,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$2,200',
     note_en: 'Easy and Smooth Transaction. Brand-new, Never lived in Unit',
-    note_zh: '流程顺畅，签约轻松 · 全新户型，从未入住。',
+    note_zh: '整个交易轻松顺利 · 全新房屋，从未有人入住。',
     note_fr: 'Transaction fluide et rapide. Unité neuve, jamais habitée.',
   },
   {
@@ -227,7 +227,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Markham, Ontario',
     rent: '$2,300',
     note_en: 'Secured AAA tenant for my 1 Bedroom + Den listing at Markham. Reliable · Immediate move-in!',
-    note_zh: '为万锦市的一房加书房房源签下 AAA 级租客 · 可靠 · 立即入住！',
+    note_zh: '为我在万锦挂牌的 1 卧 + 书房（Den）房源找到一位 AAA 级租客 · 可靠 · 立即入住！',
     note_fr: 'Locataire AAA obtenu pour mon 1 chambre + bureau à Markham. Fiable · emménagement immédiat!',
     status_en: 'Represented Landlord',
     status_zh: '代表房东方',
@@ -243,7 +243,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$2,400',
     note_en: 'Secured this home for a lovely returning client! Gorgeous upgrades, Porcelain bath-tub, and Never lived-in! Negotiated less than listed price.',
-    note_zh: '为回头客户成功签约这套住宅 · 精装升级 · 陶瓷浴缸 · 全新未入住 · 低于挂牌价签下。',
+    note_zh: '为一位再次合作的老客户租下这套房子 · 装修升级十分漂亮 · 陶瓷浴缸 · 全新、从未有人入住 · 最终以低于挂牌价的租金签约。',
     note_fr: 'Signé pour un(e) client(e) fidèle! Améliorations superbes, baignoire en porcelaine, jamais habitée. Négocié sous le prix affiché.',
   },
   {
@@ -256,7 +256,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$4,100',
     note_en: 'Secured a lovely home for an Ambitious family, at a great value!',
-    note_zh: '为一户有抱负的家庭签下心仪的住宅 · 性价比出色。',
+    note_zh: '为一个积极进取的家庭租下一套温馨的住宅，性价比很高！',
     note_fr: 'Belle résidence signée pour une famille ambitieuse, à un excellent rapport qualité-prix!',
   },
   {
@@ -269,7 +269,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$2,500',
     note_en: 'Desired Building, International Worker, New Credit, First and Last ONLY!',
-    note_zh: '理想的物业 · 国际背景租客 · 新建立信用记录 · 仅以首月加末月租金完成签约。',
+    note_zh: '心仪的大楼 · 外籍工作人士 · 信用记录刚刚建立 · 仅凭首月和末月租金即成功签约！',
     note_fr: 'Immeuble recherché · travailleur international · crédit récent · premier et dernier mois seulement.',
   },
   {
@@ -282,7 +282,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$3,350',
     note_en: 'Secured this gem for my mature clients. Great layout, new build, with great taste in design.',
-    note_zh: '为成熟客户成功签约这套精品单元 · 户型出色 · 新建项目 · 设计品味卓越。',
+    note_zh: '为我的年长客户租下这套难得的好房 · 户型出色 · 新建大楼 · 设计很有品味。',
     note_fr: 'Ce bijou signé pour des client(e)s exigeant(e)s. Superbe aménagement, construction neuve, design soigné.',
   },
   {
@@ -295,7 +295,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$2,400',
     note_en: 'International Worker, secured First and Last months Rent ONLY! +$450 Discount!!',
-    note_zh: '国际背景租客 · 仅以首月加末月租金完成签约 · 协议每月减租 $450。',
+    note_zh: '外籍工作人士 · 仅凭首月和末月租金即成功签约 · 另外争取到 $450 的优惠！',
     note_fr: 'Travailleur international · signé avec premier et dernier mois seulement · réduction négociée de 450 $/mois!',
   },
   {
@@ -308,7 +308,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$2,000',
     note_en: 'Great catch. Limited supplies. Negotiated $100 from listed price!!',
-    note_zh: '难得好房，房源紧俏。在挂牌价基础上谈下每月 $100。',
+    note_zh: '难得的好房，房源紧缺。成功在挂牌价的基础上议价减少 $100！',
     note_fr: 'Belle prise. Offre limitée. Négocié 100 $ de moins que le prix affiché!',
   },
   {
@@ -321,7 +321,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Hamilton, Ontario',
     rent: '$1,850',
     note_en: 'Secured this unit for a Newcomer Client. Couple days new to Canada. Never-lived in, Brand-new Unit!',
-    note_zh: '为刚抵加几天的新移民客户成功签约 · 全新户型，从未入住。',
+    note_zh: '为一位刚到加拿大没几天的新移民客户租下这套房子 · 全新房屋，从未有人入住！',
     note_fr: "Signé pour un(e) client(e) nouvel(le) arrivant(e) au Canada depuis quelques jours. Unité neuve, jamais habitée!",
   },
   {
@@ -334,7 +334,7 @@ export const dealsRaw: DealRaw[] = [
     city_fr: 'Toronto, Ontario',
     rent: '$3,600',
     note_en: 'Secured this unit for a Married Couple. Smooth and easy transition for my clients! Convenience and AAA Location',
-    note_zh: '为一对已婚夫妇成功签约 · 流程顺畅 · 黄金地段 · AAA 级位置。',
+    note_zh: '为一对夫妇租下这套房子 · 客户的搬迁过程轻松顺利 · 生活便利，AAA 级地段。',
     note_fr: 'Signé pour un couple marié. Transition facile et fluide pour mes clients! Emplacement AAA très pratique.',
   },
 ];

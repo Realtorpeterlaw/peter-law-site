@@ -60,13 +60,13 @@ const _labelMaps: Record<string, Record<string, string>> = {
   zh: {
     chinese: '中文', blog: '博客', 'rental-history': '租赁记录', about: '关于我',
     'buyer-guide': '买家指南', 'for-renters': '租客须知', 'for-landlords': '房东须知',
-    'rental-tour': '看房视频', 'rent-renewal': '租金续约',
-    'n-forms': 'N 类表格', 'land-transfer-tax': '土地转让税',
-    'mortgage-calculator': '按揭计算器', 'closing-costs': '交房费用',
+    'rental-tour': '看房视频', 'rent-renewal': '租约续签',
+    'n-forms': 'N 表格', 'land-transfer-tax': '土地转让税',
+    'mortgage-calculator': '房贷计算器', 'closing-costs': '交接费用',
     'buy-calculator': 'BUY 计算器', 'buy-condo-calculator': 'BUY 公寓计算器', 'rental-calculator': '租房计算器',
     'rent-vs-buy-calculator': '租房 vs 买房计算器', 'refinance-calculator': '再融资计算器',
-    'whats-my-home-worth': '免费房屋估值', apply: '申请',
-    terms: '服务条款', privacy: '隐私政策', disclaimer: '免责声明', accessibility: '无障碍声明', contact: '联系', thanks: '谢谢',
+    'whats-my-home-worth': '免费房屋估值', apply: '租房申请',
+    terms: '服务条款', privacy: '隐私政策', disclaimer: '免责声明', accessibility: '无障碍声明', contact: '联系我', thanks: '留言已发送',
   },
   fr: {
     french: 'Français', blog: 'Blog', 'rental-history': 'Historique des locations', about: 'À propos',
@@ -380,7 +380,7 @@ const _breadcrumbLd = _crumbs.length > 1 ? {
        then show an inline confirmation in the page's language. Without JavaScript the form still posts normally. */
     (function () {
       var lang = location.pathname.indexOf('/chinese') === 0 ? 'zh' : location.pathname.indexOf('/french') === 0 ? 'fr' : 'en';
-      var msg = { en: 'Thanks! Check your inbox (and spam folder) for a confirmation email.', zh: '感谢订阅！请查看邮箱（含垃圾邮件文件夹）中的确认邮件。', fr: 'Merci! Vérifiez votre boîte de réception (et vos pourriels) pour le courriel de confirmation.' }[lang];
+      var msg = { en: 'Thanks! Check your inbox (and spam folder) for a confirmation email.', zh: '感谢您的订阅！请到您的邮箱（包括垃圾邮件文件夹）查收确认邮件。', fr: 'Merci! Vérifiez votre boîte de réception (et vos pourriels) pour le courriel de confirmation.' }[lang];
       document.addEventListener('submit', function (e) {
         var f = e.target;
         if (!f || f.tagName !== 'FORM' || e.defaultPrevented) return;

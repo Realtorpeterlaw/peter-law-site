@@ -6,15 +6,15 @@ import ChineseFooter from '../../../components/ChineseFooter.astro';
 import ChineseCTASection from '../../../components/ChineseCTASection.astro';
 
 const publishedDate = '2026-06-03';
-const articleTitle = '安省 Bill 60:租客与房东必须知道的事';
-const articleDescription = '通俗讲解安省 Bill 60 的四项租房规则变化，前后对比一目了然，以及作为租客或房东您该怎么做。';
+const articleTitle = '安省 Bill 60：租客与房东必须了解的变化';
+const articleDescription = '用通俗的语言为您讲解安省 Bill 60：四项租房规则的变化、新旧规则逐项对照，以及作为租客或房东应当如何应对。';
 const articleUrl = 'https://www.realtorpeterlaw.com/chinese/blog/bill-60-ontario';
 
 const changes = [
-  { n: 1, label: '欠租了？可补缴的时间变短了。', old: '原来房东向 LTB 申请前，您有 14 天补缴。', newR: '现在只有 7 天。', helps: '房东' },
-  { n: 2, label: '房东要自住？不用再赔一个月租金了。', old: '若房东以自用（N12）让您搬走，需向您赔付一个月租金。', newR: '若房东提前 120 天通知，无需赔付。60 天的 N12 仍需赔付。', helps: '房东' },
-  { n: 3, label: '欠租听证中提出维修问题，要先付钱。', old: '在欠租听证中，租客可以免费把维修问题作为抗辩理由。', newR: '租客须在听证前先支付房东所主张欠租的 50%，才能提出这些问题。', helps: '房东' },
-  { n: 4, label: '申请 LTB 复审裁决的时间变短了。', old: '原来有 30 天申请复审。', newR: '现在只有 15 天（个别情况下 LTB 仍可给予更多时间）。', helps: '房东' },
+  { n: 1, label: '拖欠租金？补缴期限缩短了。', old: '过去，在房东向 LTB 提出申请之前，您有 14 天时间补缴。', newR: '现在只有 7 天。', helps: '房东' },
+  { n: 2, label: '房东收回自住？不一定再补偿一个月租金。', old: '房东若以自用为由（N12）要求您搬走，须向您支付一个月租金作为补偿。', newR: '房东若提前 120 天发出通知，则无需支付补偿；提前 60 天的通知仍须支付。', helps: '房东' },
+  { n: 3, label: '在欠租听证中提出维修问题，须先付款。', old: '过去，租客在欠租听证中可以将维修问题作为抗辩理由，无需支付任何费用。', newR: '租客须在听证前先支付房东所主张欠租金额的 50%，才能提出这些问题。', helps: '房东' },
+  { n: 4, label: '申请 LTB 复审裁决的期限缩短了。', old: '过去有 30 天时间申请复审。', newR: '现在只有 15 天（在个别情况下，LTB 仍可酌情延长）。', helps: '房东' },
 ];
 
 const jsonLd = {
@@ -52,7 +52,7 @@ const hreflangAlternates = [
       <div class="wrap">
         <div class="eyebrow"><a href="/chinese/blog" class="back-link"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" style="vertical-align:-1px;margin-right:5px;" aria-hidden="true"><path d="M13 7H1M6 12L1 7l5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>博客</a> · 立法</div>
         <h1>{articleTitle}</h1>
-        <p class="article-lead">安省在 2025 年底通过了一部新法，Bill 60。它改变了租房的规则。大部分变化对房东有利。租客时间更短、保护更少。本文用最简单的话讲清楚。</p>
+        <p class="article-lead">安省在 2025 年底通过了一部名为 Bill 60 的新法，对租房规则作出了调整。其中大部分变化对房东有利，而租客可用的时间更短、话语权也更弱。本文用最通俗的话，为您讲清楚到底改了什么。</p>
         <div class="article-byline">
           <span>作者 <a href="/chinese/about">Peter Law</a></span>
           <span class="dot">·</span>
@@ -83,20 +83,20 @@ const hreflangAlternates = [
 
           <div class="prose-body">
             <h2 id="what">Bill 60 是什么？</h2>
-            <p>Bill 60 的全名是 <em>Fighting Delays, Building Faster Act, 2025</em>（《加快建设、减少拖延法，2025》）。这是“综合性”法案，即一部法律同时修改其他多部法律。Bill 60 一次性修改了 16 部法律。</p>
-            <p>政府声明的目标有两个：</p>
+            <p>Bill 60 的全名是 <em>Fighting Delays, Building Faster Act, 2025</em>（《加快建设、减少拖延法，2025》）。政府称之为“综合性”（omnibus）法案，意思是用一部法律同时修改其他多部法律。Bill 60 一次性修改了 16 部法律。</p>
+            <p>政府表示，这部法律有两个目标：</p>
             <ul class="bullets">
-              <li>加快新住房建设。</li>
-              <li>加快房东与租客委员会（LTB）的处理速度。LTB 是处理租赁纠纷的机构。</li>
+              <li>加快新建住房的建设速度。</li>
+              <li>提高安省房东与租客委员会（LTB）的办案效率。LTB 是负责审理租赁纠纷的裁决机构。</li>
             </ul>
-            <p>为此，Bill 60 缩短了时间线、移除了一些原本租客拥有的程序。大部分变化对房东有利。</p>
+            <p>为此，Bill 60 缩短了多项期限，并取消了租客原先可以使用的部分程序。大部分规则变化都对房东有利。</p>
 
-            <p><strong>一句话回答：</strong>Bill 60 是安省的一部新法。它修改了租房规则。对房东更便利、流程更快。对租客时间更紧、保护更少。法律于 2025 年 11 月 24 日通过。租房相关条款已于 2026 年生效：缩短的复审期限自 7 月 1 日起，其余自 9 月 21 日起。租约到期后仍会自动转为按月续租，这一点没有改变。</p>
+            <p><strong>一句话回答：</strong>Bill 60 是安省的一部新法，修改了租房规则：对房东而言，流程更快、更省事；对租客而言，时间更紧、保护更少。该法于 2025 年 11 月 24 日通过，与租房相关的条款已在 2026 年生效：缩短后的复审期限自 7 月 1 日起实施，其余条款自 9 月 21 日起实施。租约到期后仍会自动转为按月续租，这一点没有改变。</p>
 
-            <div class="b60-stats" role="group" aria-label="Bill 60 一图速览">
+            <div class="b60-stats" role="group" aria-label="Bill 60 数字速览">
               <div class="b60-stat">
                 <div class="b60-stat-num">7</div>
-                <div class="b60-stat-cap">天：N4 欠租后可补缴的窗口 <span>（原为 14）</span></div>
+                <div class="b60-stat-cap">天：收到 N4 欠租通知后可补缴的期限 <span>（原为 14）</span></div>
               </div>
               <div class="b60-stat">
                 <div class="b60-stat-num">15</div>
@@ -104,22 +104,22 @@ const hreflangAlternates = [
               </div>
               <div class="b60-stat">
                 <div class="b60-stat-num">50<span class="b60-stat-pct">%</span></div>
-                <div class="b60-stat-cap">听证前需先支付的所主张欠租比例，才能提出其他问题</div>
+                <div class="b60-stat-cap">须在听证前先支付房东所主张欠租的这一比例，才能提出其他问题</div>
               </div>
               <div class="b60-stat">
                 <div class="b60-stat-num">120</div>
-                <div class="b60-stat-cap">天：N12 达此通知期可免一个月赔付</div>
+                <div class="b60-stat-cap">天：N12 通知期达到这一天数，即可免付一个月租金的补偿</div>
               </div>
             </div>
 
-            <div class="callout"><strong>提醒：</strong>Bill 60 是安省过去十年间对租房法律最大的一次调整。一年前的规则今天已经不同。发出或回应任何通知前，请先咨询 LTB 或持牌法律助理（paralegal）。</div>
+            <div class="callout"><strong>提醒：</strong>Bill 60 是安省十年来对租房法律作出的最大一次调整，一年前的规则如今已不再适用。在发出或回应任何通知之前，请务必先向 LTB 或持牌法律助理（paralegal）核实。</div>
 
             <h2 id="diagram">新旧规则对照</h2>
-            <p>共有 4 项变化。这里一目了然。</p>
+            <p>一共有 4 项变化，下面逐项对照，一目了然。</p>
 
-            <div class="b60-intro">四项规则变了。三项削减租客时间或保护。一项免除了房东原本要付的补偿。下表一目了然，详细解释见下文。</div>
+            <div class="b60-intro">共有四项规则发生变化：其中三项缩短了租客的时间或削弱了对租客的保护，另一项则免除了房东原本须支付的补偿。下表可供快速浏览，详细说明见后文。</div>
 
-            <div class="b60-table-wrap" tabindex="0" role="region" aria-label="表格">
+            <div class="b60-table-wrap" tabindex="0" role="region" aria-label="新旧规则对照表">
               <table class="b60-table">
                 <thead>
                   <tr><th scope="col">规则</th><th scope="col">Bill 60 之前</th><th scope="col">Bill 60 之后</th></tr>
@@ -139,81 +139,81 @@ const hreflangAlternates = [
             <h2 id="five">4 项变化详解</h2>
 
             <details class="b60-change">
-              <summary class="b60-change-summary">1. 欠租了？可以补缴的时间变短了。</summary>
+              <summary class="b60-change-summary">1. 拖欠租金？补缴的期限缩短了。</summary>
               <div class="b60-change-body">
-                <p>如果您没付租金，房东会向您发出一份叫 N4 的表格。它要求您补齐租金，或者搬走。</p>
-              <p>原来：有 14 天。现在：只有 7 天。</p>
-              <p>该怎么做：设置租金自动扣款。可补缴的时间只有原来一半。一次忘记缴费，驱逐倒计时就启动了。</p>
+                <p>如果您没有按时支付租金，房东会向您发出一份名为 N4 的表格，要求您补缴租金，否则就要搬走。</p>
+              <p>过去：您有 14 天时间。现在：只有 7 天。</p>
+              <p>应对建议：为租金设置自动转账。如今的补缴宽限期只有原来的一半，哪怕只是一次疏忽忘记缴费，驱逐程序的倒计时就可能就此启动。</p>
               </div>
             </details>
 
             <details class="b60-change">
-              <summary class="b60-change-summary">2. “我要自用”的驱逐对房东更省钱了。</summary>
+              <summary class="b60-change-summary">2. 房东以“收回自住”为由驱逐租客，成本更低了。</summary>
               <div class="b60-change-body">
-                <p>N12 通知是：房东本人（或买家、或近亲属）想自己住进这套房子。房东要给您书面通知，让您搬走。</p>
-              <p>原来：房东必须赔付您一个月租金作为搬家补偿，或者提供另一套同等条件的住房。</p>
-              <p>现在：如果房东提前 120 天通知（4 个月），无需任何赔付。60 天的 N12 仍然需要赔付一个月。</p>
-              <p>该怎么做：收到 N12，不要默认它是真的。假 N12 是最常见的房东骗局。Paralegal 审一份大约 $200 到 $500：远低于丢掉房子的代价。一旦在 LTB 被认定虚假，房东最高可处 $50,000 罚款。</p>
+                <p>N12 通知适用于房东本人（或买家、或房东的近亲属）打算自己入住该房屋的情形。房东必须向您发出书面通知，要求您搬离。</p>
+              <p>过去：房东必须向您支付一个月租金作为搬迁补偿，或者为您提供另一处条件相近的住房。</p>
+              <p>现在：如果房东提前 120 天（4 个月）发出通知，就无需向您支付补偿；提前 60 天发出的 N12，仍须支付一个月租金的补偿。</p>
+              <p>应对建议：收到 N12 时，不要想当然地认为它一定属实。虚假的 N12 是房东最常用的欺骗手段。请持牌法律助理（paralegal）审阅一份通知，费用大约为 $200 到 $500，远低于失去住处的代价。一旦 LTB 认定通知属于虚假，房东最高可被罚款 $50,000。</p>
               </div>
             </details>
 
             <details class="b60-change">
-              <summary class="b60-change-summary">3. 在欠租听证中投诉维修问题，先要付钱。</summary>
+              <summary class="b60-change-summary">3. 在欠租听证中提出维修方面的投诉，须先付款。</summary>
               <div class="b60-change-body">
-                <p>常见情况：租客欠了租。房东把他告到 LTB。听证上，租客说：“房子有问题，我不应该全额付租。” 这往往会拖延流程。</p>
-              <p>原来：租客可以免费把维修问题作为抗辩。</p>
-              <p>现在：对于 2026 年 9 月 21 日及之后提交的申请，租客须在听证前先支付房东所主张欠租的 50%，才能提出这些问题。</p>
-              <p>该怎么做：如果您确有维修问题，实时存证。给房东发文字请求（邮件或短信）。拍带日期的照片。不要等到听证才开始收集。</p>
+                <p>一种常见的情形是：租客拖欠租金，房东向 LTB 提出申请；到了听证会上，租客提出：“房子有问题，我不应该付全额租金。”这样的抗辩往往会拖慢整个流程。</p>
+              <p>过去：租客可以将维修问题作为抗辩理由，无需支付任何费用。</p>
+              <p>现在：对于 2026 年 9 月 21 日及之后提交的申请，租客必须在听证前先支付房东所主张欠租金额的 50%，才能提出这些问题。</p>
+              <p>应对建议：如果房屋确实存在维修问题，请在问题出现时就及时留存证据：以书面形式（电子邮件或短信）向房东提出维修要求，并拍下带有日期的照片。不要等到听证时才开始收集证据。</p>
               </div>
             </details>
 
             <details class="b60-change">
-              <summary class="b60-change-summary">4. 申请 LTB 复审裁决的时间变短了。</summary>
+              <summary class="b60-change-summary">4. 申请 LTB 复审裁决的期限缩短了。</summary>
               <div class="b60-change-body">
-                <p>如果您不同意 LTB 的裁决，可以申请 LTB 复审。</p>
-              <p>原来：30 天。现在：15 天。如情况合理，LTB 仍可延长期限。</p>
-              <p>该怎么做：收到不利裁决的当周内就找 paralegal。不要拖。</p>
+                <p>如果您对 LTB 的裁决有异议，可以申请 LTB 进行复审。</p>
+              <p>过去：30 天。现在：15 天。如果从具体情况来看属于公平合理，LTB 仍可延长期限。</p>
+              <p>应对建议：如果收到自己不认同的裁决，请在当周之内就联系持牌法律助理（paralegal），切勿拖延。</p>
               </div>
             </details>
 
-            <div class="callout"><strong>没有改变的一点：租约仍会自动续租。</strong>早期方案曾打算取消固定租期结束后自动转为按月续租的规定，但这一想法已被删除。租约到期后，仍按原条款自动按月续租。您不必签新租约，也不必搬走；涨租仍按常规规则（每 12 个月一次，提前 90 天书面通知）。</div>
+            <div class="callout"><strong>没有改变的一点：租约仍会自动续租。</strong>早期的方案曾打算取消“固定期限租约到期后自动转为按月续租”的做法，但这一设想最终被放弃。租约到期后，仍会按原有条款自动转为按月续租。您不必签订新租约，也不必搬走；租金上涨仍须遵守原有规定（每 12 个月最多一次，并提前 90 天书面通知）。</div>
 
             <h2 id="status">Bill 60 现在生效了吗？</h2>
-            <p>已生效。Bill 60 于 2025 年 11 月 24 日通过，租房相关条款在 2026 年分两步生效：</p>
+            <p>已经生效。Bill 60 于 2025 年 11 月 24 日通过，与租房相关的条款在 2026 年分两步开始实施：</p>
             <ul class="bullets">
-              <li><strong>2026 年 7 月 1 日：</strong>申请 LTB 复审裁决的期限改为 15 天（原 30 天）。</li>
-              <li><strong>2026 年 9 月 21 日：</strong>7 天 N4、欠租听证中提出其他问题前须先付 50%、以及提前 120 天通知可免赔付的 N12。</li>
+              <li><strong>2026 年 7 月 1 日：</strong>申请 LTB 复审裁决的期限改为 15 天（原为 30 天）。</li>
+              <li><strong>2026 年 9 月 21 日：</strong>N4 的补缴期限缩短为 7 天；在欠租听证中提出其他问题之前须先支付 50%；以及提前 120 天通知即可免付补偿的 N12。</li>
             </ul>
-            <p>新规则适用于在上述日期及之后发出的通知和提交的申请。</p>
-            <div class="callout"><strong>采取行动前：</strong>请使用 LTB 最新版表格。表格过时或日期错误，整个案件可能作废。租客也一样：收到看起来奇怪或仓促的通知，先咨询，不要默认它有效。</div>
+            <p>新规则适用于在上述日期当天及之后送达的通知和提交的申请。</p>
+            <div class="callout"><strong>采取任何行动之前：</strong>请使用 LTB 的最新版表格。表格版本过时或日期填写有误，都可能导致整个案件被驳回。租客也是一样：如果收到的通知看起来不对劲或过于仓促，请先寻求专业意见，不要想当然地认为它有效。</div>
 
             <details class="b60-section-toggle" id="tenants">
               <summary class="b60-section-toggle-summary">如果您是多伦多的租客</summary>
               <ul class="bullets">
-                <li><strong>开启租金自动扣款。</strong>7 天 N4 太短。一次忘记缴费就可能引发驱逐流程。</li>
-                <li><strong>租约仍会自动续租。</strong>固定租期结束后，您可以按原条款按月续住，不必签新租约。</li>
-                <li><strong>保存维修证据。</strong>所有请求都用邮件或短信。带日期的照片要留。日后可能用得上。</li>
-                <li><strong>N12 不一定是真的。</strong>收到就找 paralegal。常见审阅费 $200 到 $500。</li>
-                <li><strong>不同意 LTB 的裁决，立刻行动。</strong>申请复审只有 15 天。</li>
+                <li><strong>为租金开通自动转账。</strong>N4 只给 7 天的补缴期限，时间很短，别让一次忘记缴费引发驱逐程序。</li>
+                <li><strong>租约仍会自动续租。</strong>固定租期届满后，您可以按原有条款以按月续租的方式继续居住，不必签订新租约。</li>
+                <li><strong>保留维修方面的证据。</strong>所有维修要求都通过电子邮件或短信提出，并保存好带有日期的照片，日后可能用得上。</li>
+                <li><strong>N12 不一定属实。</strong>收到 N12 后，请咨询持牌法律助理（paralegal），审阅费用一般在 $200 到 $500 之间。</li>
+                <li><strong>如果 LTB 的裁决对您不利，请尽快行动。</strong>15 天的期限很短。</li>
               </ul>
             </details>
 
             <details class="b60-section-toggle" id="landlords">
               <summary class="b60-section-toggle-summary">如果您是多伦多的房东</summary>
               <ul class="bullets">
-                <li><strong>使用最新的 LTB 表格和日期。</strong>新规则只适用于生效日期及之后发出的通知和提交的申请。表格用错，案件可能作废。</li>
-                <li><strong>当作明天就要上 LTB 一样存档。</strong>维修记录、租客往来、房屋状况报告：全部保留。</li>
-                <li><strong>固定期限租约仍会自动续租。</strong>Bill 60 没有改变这一点。租期结束后，除非依法终止，租约按月继续。</li>
-                <li><strong>120 天无赔付 N12 只在情况真实时才值得用。</strong>恶意 N12 在 LTB 现在动辄罚款 5 万以上。</li>
+                <li><strong>使用 LTB 的最新版表格，并核对日期。</strong>新规则只适用于在生效日期当天及之后送达的通知和提交的申请。一旦用错表格，整个案件都可能前功尽弃。</li>
+                <li><strong>像明天就可能要上 LTB 一样做好记录。</strong>维修记录、与租客的往来邮件、房屋状况报告，都要妥善保存。</li>
+                <li><strong>固定期限租约仍会自动续租。</strong>Bill 60 没有改变这一点。租期届满后，除非租约依法终止，否则租赁关系将按月延续。</li>
+                <li><strong>提前 120 天通知、无需补偿的 N12，只有在理由真实的情况下才值得使用。</strong>如今，虚假的 N12 在 LTB 会招致 5 万加元以上的罚款。</li>
               </ul>
             </details>
 
             <h2 id="why">为什么重要</h2>
-            <p>Bill 60 是安省过去十年间最偏向房东的一部租房立法。政府的判断是：更宽松的驱逐规则会让更多房东把空置房屋投入出租市场，从而增加供应。</p>
-            <p>批评者认为，这部法律削弱了租客保护，却没有解决更深层的问题：租金过高。</p>
-            <p>两边的说法都各有道理。对您今天最重要的是，搞清楚自己正在参与的游戏规则。</p>
+            <p>Bill 60 是安省十多年来最偏向房东的一部租房法律。政府的考量是：驱逐规则放宽之后，会有更多房东愿意把空置的房屋拿出来出租，租赁市场的供应也会随之增加。</p>
+            <p>批评者则认为，这部法律削弱了对租客的保护，却没有解决更深层的问题，那就是租金过高。</p>
+            <p>双方的说法可能都有一定道理。就眼下而言，最重要的是弄清楚您现在所要面对的规则。</p>
 
-            <p class="legal-note">本文仅供信息参考，不构成法律意见。Bill 60 内容复杂，LTB 的表格和规则也可能变化。具体情况请咨询在安省律师公会注册的 paralegal、联系 LTB，或前往社区法律诊所。本文参考资料：Tribunals Ontario 实施指引、Canadian Centre for Housing Rights、Globe and Mail 对该法的报道、OntarioLandlord.ca 实施追踪。2026 年 11 月 26 日更新：反映已生效的条款，并更正此前关于固定期限租约的错误说法。我是注册房地产经纪，不是律师。</p>
+            <p class="legal-note">本文仅供参考，不构成法律意见。Bill 60 内容复杂，LTB 的表格和规则也可能发生变化。如需了解您的具体情况，请咨询在安省律师公会（Law Society of Ontario）注册的持牌法律助理（paralegal）、联系 LTB，或前往社区法律诊所。本文参考资料：Tribunals Ontario 的实施说明、Canadian Centre for Housing Rights、Globe and Mail 对该法案的报道，以及 OntarioLandlord.ca 的实施进度追踪。本文于 2026 年 11 月 26 日更新，以反映已生效的条款，并更正此前有关固定期限租约的一处表述。我是注册房地产经纪（Broker），不是律师。</p>
 
             <div class="seo-tags" role="group" aria-label="关键词">
               <h2 class="seo-tags-h">关键词</h2>
@@ -236,7 +236,7 @@ const hreflangAlternates = [
     </section>
   </article>
 
-  <ChineseCTASection heading="对 Bill 60 有问题?" lead="刚收到通知的租客，或想搞清楚目前哪些规则已生效的房东，把您手上的资料发给我。我能讲清的部分我会讲清，需要更深入的我会推荐我信任的 paralegal。" />
+  <ChineseCTASection heading="对 Bill 60 有疑问？" lead="无论您是刚收到通知的租客，还是想弄清楚哪些规则已经生效的房东，都欢迎把手头的资料发给我。我会就我所了解的部分为您说明；如果您需要更深入的协助，我会为您推荐我信任的持牌法律助理（paralegal）。" />
   <ChineseFooter />
 
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />

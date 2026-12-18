@@ -6,8 +6,8 @@ import ChineseFooter from '../../../components/ChineseFooter.astro';
 import ChineseCTASection from '../../../components/ChineseCTASection.astro';
 
 const publishedDate = '2026-06-03';
-const articleTitle = '电费大省：分时电价（Time of Use, TOU）';
-const articleDescription = '简单易懂的安省分时电价指南。三种电价分别是多少、什么时候用哪种，以及 7 个不改变生活方式就能省电费的方法。';
+const articleTitle = '电费省一大笔：读懂分时电价（Time of Use, TOU）';
+const articleDescription = '一篇通俗易懂的安省分时电价指南：三种电价各是多少、分别在哪些时段生效，以及 7 个不必改变生活方式就能降低电费的简单方法。';
 const articleUrl = 'https://www.realtorpeterlaw.com/chinese/blog/time-of-use-tou';
 
 const jsonLd = {
@@ -49,7 +49,7 @@ const hreflangAlternates = [
       <div class="wrap">
         <div class="eyebrow"><a href="/chinese/blog" class="back-link"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" style="vertical-align:-1px;margin-right:5px;" aria-hidden="true"><path d="M13 7H1M6 12L1 7l5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>博客</a> · 家居小贴士</div>
         <h1>{articleTitle}</h1>
-        <p class="article-lead">您的电费单上有三种电价。在对的时间用电，就能少付一大笔。用通俗的话讲清楚怎么操作。</p>
+        <p class="article-lead">您的电费账单上其实有三种电价。只要选对用电时间，就能省下一大笔。下面用最通俗的话，为您讲清楚其中的门道。</p>
         <div class="article-byline">
           <span>作者 <a href="/chinese/about">Peter Law</a></span>
           <span class="dot">·</span>
@@ -68,24 +68,24 @@ const hreflangAlternates = [
             <ul>
               <li><a href="#what">什么是 TOU</a></li>
               <li><a href="#prices">三种电价</a></li>
-              <li><a href="#when">什么时候用哪种</a></li>
+              <li><a href="#when">各时段对应哪种电价</a></li>
               <li><a href="#save">7 个省电费的方法</a></li>
-              <li><a href="#ulo">要不要换 ULO?</a></li>
+              <li><a href="#ulo">要不要换 ULO？</a></li>
               <li><a href="#math">简单算一笔账</a></li>
             </ul>
           </aside>
 
           <div class="prose-body">
-            <p><strong>一句话回答：</strong>安省的电价分三种。最便宜的是晚上和周末。最贵的是工作日白天。如果您把洗衣服、洗碗、给电动车充电这些事挪到便宜的时间做，一年下来能省不少钱。关键是要知道哪个时段用哪种电价。</p>
+            <p><strong>一句话回答：</strong>安省的电价分为三档：晚上和周末最便宜，工作日白天最贵。只要把洗衣服、开洗碗机、给电动车充电这些事挪到便宜的时段去做，就能省下不少钱。关键在于弄清楚每个时段对应的是哪一档电价。</p>
 
-            <div class="callout"><strong>这篇文章写给谁看：</strong>在多伦多或安省任何地方付电费、希望账单变小的人。不需要懂技术，不需要买新设备。</div>
+            <div class="callout"><strong>这篇文章写给谁看：</strong>所有在多伦多或安省其他地区缴电费、又希望账单少一点的人。您不需要懂技术，也不需要添置任何新设备。</div>
 
             <h2 id="what">什么是“分时电价”？</h2>
-            <p>分时电价（Time of Use，简称 TOU）是安省最常见的电价方式。价格随时间和季节变化。</p>
-            <p>可以把它想成一家热门餐厅。晚饭点人最多，价格最高。深夜没什么人，价格就低。电也是一样。大家都在用电的时候，价格高；大多数人睡着的时候，价格低。</p>
+            <p>分时电价（Time of Use，简称 TOU）是安省最常见的电费计价方式，电价会随一天中的时段和季节而变化。</p>
+            <p>您可以把它想象成一家热门餐厅：晚餐时段客人最多，价格也最高；深夜客人少，价格自然就低。用电也是同样的道理：大家都在用电的时候电价高，多数人入睡之后电价就低。</p>
 
             <h2 id="prices">三种电价（2026 年 11 月 1 日起）</h2>
-            <p>安省能源委员会（OEB）负责定价。示例价格如下：</p>
+            <p>电价由安省能源委员会（OEB）制定，示例价格如下：</p>
             <div class="tou-tiers">
               <div class="tou-tier tou-tier-off">
                 <div class="tou-tier-label">低谷</div>
@@ -93,7 +93,7 @@ const hreflangAlternates = [
                 <div class="tou-tier-sub">每千瓦时 · 最便宜</div>
               </div>
               <div class="tou-tier tou-tier-mid">
-                <div class="tou-tier-label">平时</div>
+                <div class="tou-tier-label">平段</div>
                 <div class="tou-tier-price">14.6<span class="tou-cents">¢</span></div>
                 <div class="tou-tier-sub">每千瓦时</div>
               </div>
@@ -103,12 +103,12 @@ const hreflangAlternates = [
                 <div class="tou-tier-sub">每千瓦时 · 最贵</div>
               </div>
             </div>
-            <p style="font-size:13px;color:var(--ink-mute);margin-top:-12px;">OEB 监管价格计划，2026 年 11 月 1 日起生效的电价（OEB 2026 年 10 月 16 日公布）。电价每年 5 月 1 日和 11 月 1 日调整，请以 OEB 官网当期价格为准。</p>
+            <p style="font-size:13px;color:var(--ink-mute);margin-top:-12px;">以上为 OEB 监管价格计划自 2026 年 11 月 1 日起生效的电价（OEB 于 2026 年 10 月 16 日公布）。电价每年 5 月 1 日和 11 月 1 日调整，请以 OEB 官网公布的当期价格为准。</p>
 
-            <p>高峰电价是低谷电价的 <strong>两倍多</strong>。这就是您可以利用的差价。</p>
+            <p>高峰电价是低谷电价的 <strong>两倍多</strong>，而这中间的差价，正是您可以省下来的钱。</p>
 
-            <h2 id="when">什么时候用哪种电价</h2>
-            <p>夏天和冬天的时间表不一样。这里讲简化版。</p>
+            <h2 id="when">各时段对应哪种电价</h2>
+            <p>夏季和冬季的时段划分正好相反，下面是简化版的说明。</p>
 
             <div class="tou-strip-wrap">
               <div class="tou-strip-row">
@@ -116,7 +116,7 @@ const hreflangAlternates = [
                 <div class="tou-strip">
                   <div class="tou-strip-seg tou-strip-off" style="flex:7"><span>低谷</span></div>
                   <div class="tou-strip-seg tou-strip-on" style="flex:4"><span>高峰</span></div>
-                  <div class="tou-strip-seg tou-strip-mid" style="flex:6"><span>平时</span></div>
+                  <div class="tou-strip-seg tou-strip-mid" style="flex:6"><span>平段</span></div>
                   <div class="tou-strip-seg tou-strip-on" style="flex:2"><span>高峰</span></div>
                   <div class="tou-strip-seg tou-strip-off" style="flex:5"><span>低谷</span></div>
                 </div>
@@ -125,16 +125,16 @@ const hreflangAlternates = [
                 <div class="tou-strip-label">夏季工作日</div>
                 <div class="tou-strip">
                   <div class="tou-strip-seg tou-strip-off" style="flex:7"><span>低谷</span></div>
-                  <div class="tou-strip-seg tou-strip-mid" style="flex:4"><span>平时</span></div>
+                  <div class="tou-strip-seg tou-strip-mid" style="flex:4"><span>平段</span></div>
                   <div class="tou-strip-seg tou-strip-on" style="flex:6"><span>高峰</span></div>
-                  <div class="tou-strip-seg tou-strip-mid" style="flex:2"><span>平时</span></div>
+                  <div class="tou-strip-seg tou-strip-mid" style="flex:2"><span>平段</span></div>
                   <div class="tou-strip-seg tou-strip-off" style="flex:5"><span>低谷</span></div>
                 </div>
               </div>
               <div class="tou-strip-row">
                 <div class="tou-strip-label">周末与节假日</div>
                 <div class="tou-strip">
-                  <div class="tou-strip-seg tou-strip-off" style="flex:24"><span>低谷：全天，全周末</span></div>
+                  <div class="tou-strip-seg tou-strip-off" style="flex:24"><span>低谷：周末全天</span></div>
                 </div>
               </div>
               <div class="tou-strip-hours" aria-hidden="true">
@@ -145,77 +145,77 @@ const hreflangAlternates = [
 
             <h3>冬季（11 月 1 日至 4 月 30 日）</h3>
             <ul class="bullets">
-              <li><strong>高峰（最贵）：</strong>工作日早上 7 点–11 点，以及下午 5 点–晚上 7 点。大家上班前和下班回家吃饭的时段。</li>
-              <li><strong>平时（中间）：</strong>工作日 11 点–下午 5 点。</li>
-              <li><strong>低谷（最便宜）：</strong>工作日晚上 7 点–次日早 7 点。所有周末、所有法定节日。</li>
+              <li><strong>高峰（最贵）：</strong>工作日早上 7 点–11 点，以及下午 5 点–晚上 7 点，也就是大家早上出门前和下班回家做晚饭的时段。</li>
+              <li><strong>平段（居中）：</strong>工作日上午 11 点–下午 5 点。</li>
+              <li><strong>低谷（最便宜）：</strong>工作日晚上 7 点–次日早上 7 点，以及所有周末和法定节假日全天。</li>
             </ul>
 
             <h3>夏季（5 月 1 日至 10 月 31 日）</h3>
             <ul class="bullets">
-              <li><strong>高峰（最贵）：</strong>工作日 11 点–下午 5 点。空调全开的炎热下午。</li>
-              <li><strong>平时（中间）：</strong>工作日早上 7 点–11 点，以及下午 5 点–晚上 7 点。</li>
-              <li><strong>低谷（最便宜）：</strong>工作日晚上 7 点–次日早 7 点。所有周末、所有法定节日。</li>
+              <li><strong>高峰（最贵）：</strong>工作日上午 11 点–下午 5 点，也就是空调全开的炎热午后。</li>
+              <li><strong>平段（居中）：</strong>工作日早上 7 点–11 点，以及下午 5 点–晚上 7 点。</li>
+              <li><strong>低谷（最便宜）：</strong>工作日晚上 7 点–次日早上 7 点，以及所有周末和法定节假日全天。</li>
             </ul>
 
-            <div class="callout"><strong>简单记法：</strong>周末和半夜永远是便宜的。夏天的中午、冬天的早晚高峰是最贵的。能把大件用电挪到晚上或周末做的，就能省钱。</div>
+            <div class="callout"><strong>简单记法：</strong>周末和夜间永远最便宜；夏季的午后、冬季的早晚高峰最贵。只要把耗电量大的家务挪到晚上或周末去做，就能省钱。</div>
 
                         <details class="b60-section-toggle" id="save">
-              <summary class="b60-section-toggle-summary">7 个简单省电费的方法</summary>
+              <summary class="b60-section-toggle-summary">7 个简单的省电费方法</summary>
               <div class="b60-section-body">
-  <h3>1. 洗碗机晚上 7 点之后开</h3>
-              <p>白天装碗，晚饭后按启动。同样的碗，价钱减半。</p>
+  <h3>1. 洗碗机留到晚上 7 点以后再开</h3>
+              <p>白天先把碗碟放进去，晚饭后再按下启动键。洗的是同样的碗，电费却只要一半。</p>
 
-              <h3>2. 周末洗衣服</h3>
-              <p>周六周日全天都是低谷价。把洗衣服攒到周末，烘干也一样。</p>
+              <h3>2. 衣服留到周末洗</h3>
+              <p>周六、周日全天都按低谷电价计费。把要洗的衣服攒到周末集中处理，烘干也是如此。</p>
 
-              <h3>3. 电动车晚上充</h3>
-              <p>睡前插上，早上充满。整夜都按低谷价收费。</p>
+              <h3>3. 电动车放在夜间充电</h3>
+              <p>睡前插上充电，早上醒来电已充满，整晚都按低谷电价计费。</p>
 
-              <h3>4. 提前给房子降温或升温</h3>
-              <p>夏天：上午 11 点前把房子降到舒适温度。11 点到下午 5 点的高峰时段把空调温度调高一点，房子凉气还在，空调可以歇一会儿。</p>
-              <p>冬天：下午 5 点前把房子升温。然后晚高峰时段把恒温器降 1 到 2 度。</p>
+              <h3>4. 提前给房屋降温或升温</h3>
+              <p>夏季：在上午 11 点前把室内降到舒适的温度，到了 11 点至下午 5 点的高峰时段，再把空调温度调高一些。屋里的凉气还在，空调可以趁机歇一歇。</p>
+              <p>冬季：在下午 5 点前把室内温度升上来，到了晚高峰时段，再把温控器调低 1 到 2 度。</p>
 
-              <h3>5. 装一个可编程恒温器</h3>
-              <p>设置一次，每天自动执行。基础款 $40 加币。智能款（Nest、ecobee）很快就能回本。</p>
+              <h3>5. 安装一个可编程温控器</h3>
+              <p>只需设置一次，之后每天自动运行。基础款约 $40 加元；智能款（如 Nest、ecobee）省下的电费，很快就能把成本赚回来。</p>
 
-              <h3>6. 拔掉“幽灵电源”</h3>
-              <p>电视、游戏机、咖啡机、充电器，关机后还在偷偷用电。买一个带开关的插线板。出门上班时一按就全关。</p>
+              <h3>6. 切断“待机耗电”</h3>
+              <p>电视、游戏机、咖啡机、充电器这类电器，即使关了机也还在悄悄耗电。买一个带开关的插线板，出门上班时按一下，就能全部断电。</p>
 
               <h3>7. 换 LED 灯泡</h3>
-              <p>LED 比老式灯泡省电约 80%，而且能用很多年。账单上每次都看得到节省。</p>
+              <p>LED 灯泡比老式灯泡省电约 80%，而且可以用上很多年，省下的钱在每一期账单上都能体现出来。</p>
               </div>
             </details>
 
 <details class="b60-section-toggle" id="ulo">
               <summary class="b60-section-toggle-summary">要不要换 ULO 计划？</summary>
               <div class="b60-section-body">
-  <p>ULO 是 "Ultra-Low Overnight"（超低夜间电价）。这是另一种电价方案，有四种价格而不是三种，但最便宜的时段更便宜：只在深夜（晚上 11 点到早上 7 点）。</p>
-              <p>什么时候适合？<strong>如果</strong>您在深夜给电动车充电、深夜开热水浴缸，或者大部分洗衣都在 11 点到 7 点之间，那 ULO 很划算。否则，ULO 的高峰价比普通 TOU 还要贵，反而可能多付钱。</p>
-              <p>简短结论：<strong>电动车车主可以考虑 ULO，其他人继续用普通 TOU 就好。</strong></p>
+  <p>ULO 是 “Ultra-Low Overnight”（超低夜间电价）的缩写。这是另一种电价方案，分为四档电价而不是三档，其中最便宜的那一档价格更低，但只在深夜（晚上 11 点到早上 7 点）生效。</p>
+              <p>它适合哪些人？<strong>如果</strong>您习惯在深夜给电动车充电、使用热水浴缸，或者大部分衣服都在晚上 11 点到早上 7 点之间洗，那么 ULO 会很划算。否则，由于 ULO 的高峰电价比普通 TOU 还要高，您反而可能多花钱。</p>
+              <p>一句话总结：<strong>电动车车主可以考虑 ULO，其他人继续使用普通 TOU 即可。</strong></p>
               </div>
             </details>
 
 <details class="b60-section-toggle" id="math">
               <summary class="b60-section-toggle-summary">简单算一笔账</summary>
               <div class="b60-section-body">
-  <p>假设您一周用烘干机 3 次，每次用电 3 千瓦时，一周共 9 千瓦时。</p>
+  <p>假设您每周使用烘干机 3 次，每次耗电 3 千瓦时，一周合计 9 千瓦时。</p>
               <ul class="bullets">
                 <li>高峰时段烘干：9 × 18.9 分 = <strong>每周 $1.70</strong></li>
                 <li>低谷时段烘干：9 × 9.1 分 = <strong>每周 $0.82</strong></li>
-                <li>仅烘干机这一项，<strong>一年大约能省 $45</strong>,只是因为等到晚上 7 点之后再开。</li>
+                <li>仅烘干机这一项，<strong>一年大约就能省下 $45</strong>，而您要做的只是等到晚上 7 点以后再开机。</li>
               </ul>
-              <p>再加上洗碗机、洗衣机、电动车、空调提前降温：真正的节省 1 到 2 个月就能看到。</p>
+              <p>如果再加上洗碗机、洗衣机、电动车充电和空调提前降温，只需 1 到 2 个月，您就能在账单上看到实实在在的节省。</p>
               </div>
             </details>
 
-<p class="legal-note">所示价格为安省能源委员会（OEB）居民监管价格计划（RPP）分时电价示例，仅供参考。每年 5 月 1 日和 11 月 1 日调整。最新费率请查询您的供电公司网站。OEB 负责定价，本地供电公司（Toronto Hydro、Hydro One 等）负责出账单。本文为通用信息，不构成财务意见。</p>
+<p class="legal-note">文中所列价格为安省能源委员会（OEB）监管价格计划（RPP）分时电价的示例，仅供参考。实际电价每年 5 月 1 日和 11 月 1 日调整，当期费率请查询 OEB 或您所属供电公司的网站。电价由 OEB 制定，账单则由本地供电公司（Toronto Hydro、Hydro One 等）出具。本文仅为一般性信息，不构成财务建议。</p>
 
             <div class="seo-tags" role="group" aria-label="关键词">
               <h2 class="seo-tags-h">关键词</h2>
               <ul>
                 <li>安省 分时电价</li>
                 <li>TOU 电价 安省 2026</li>
-                <li>降低多伦多 电费</li>
+                <li>多伦多 降低电费</li>
                 <li>低谷电价 安省</li>
                 <li>Toronto Hydro TOU</li>
                 <li>Ultra-Low Overnight ULO</li>
@@ -231,7 +231,7 @@ const hreflangAlternates = [
     </section>
   </article>
 
-  <ChineseCTASection heading="最近在买房或租房?" lead="水电费、物业管理费、取暖费：加起来不是小数目。我们一起算一下您正在考虑的那个房子真正每月要花多少，而不只是租金或月供。" />
+  <ChineseCTASection heading="近期打算买房或租房？" lead="电费、管理费、取暖费，加起来可不是一笔小数目。欢迎与我聊一聊，一起算清楚您看中的房子每月的真实开销，而不只是租金或房贷月供。" />
   <ChineseFooter />
 
   <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />

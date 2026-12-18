@@ -5,14 +5,14 @@ const { id = 'rental-questionnaire', subject = '新租房问卷 (中文版)' } =
 ---
 <form id={id} class="quiz-form rental-quiz" method="POST" action="https://formspree.io/f/xnjrzgda" style="scroll-margin-top:100px">
           <div class="quiz-eyebrow">租房问卷</div>
-          <h2 class="quiz-heading">您在找什么样的房子？</h2>
+          <h2 class="quiz-heading">您想找什么样的房子？</h2>
           <p class="quiz-sub">（最短租期 1 年）</p>
           <div class="quiz-fields">
             <div class="quiz-field">
               <label for="quiz-beds">卧室*</label>
               <select id="quiz-beds" name="bedrooms" required>
                 <option value="">请选择…</option>
-                <option>单间公寓 Studio</option>
+                <option>开间（Studio）</option>
                 <option>1 卧</option>
                 <option>1 卧 + 书房</option>
                 <option>2 卧</option>
@@ -21,7 +21,7 @@ const { id = 'rental-questionnaire', subject = '新租房问卷 (中文版)' } =
               </select>
             </div>
             <div class="quiz-field">
-              <label for="quiz-baths">卫浴*</label>
+              <label for="quiz-baths">卫生间*</label>
               <select id="quiz-baths" name="bathrooms" required>
                 <option value="">请选择…</option>
                 <option>1</option>
@@ -42,7 +42,7 @@ const { id = 'rental-questionnaire', subject = '新租房问卷 (中文版)' } =
               </select>
             </div>
             <div class="quiz-field">
-              <label for="quiz-budget">月预算*</label>
+              <label for="quiz-budget">每月预算*</label>
               <input id="quiz-budget" name="budget" type="text" required autocomplete="off" placeholder="例如 $2,000 至 $2,200">
             </div>
             <div class="quiz-field">
@@ -50,7 +50,7 @@ const { id = 'rental-questionnaire', subject = '新租房问卷 (中文版)' } =
               <input id="quiz-movein" name="move_in_date" type="date" required>
             </div>
             <div class="quiz-field">
-              <label for="quiz-notice">已向房东发出 60 天通知*</label>
+              <label for="quiz-notice">是否已向房东发出 60 天通知*</label>
               <select id="quiz-notice" name="landlord_notice_60_days" required>
                 <option value="">请选择…</option>
                 <option>是</option>
@@ -59,7 +59,7 @@ const { id = 'rental-questionnaire', subject = '新租房问卷 (中文版)' } =
               </select>
             </div>
             <div class="quiz-field quiz-field-full">
-              <label>偏好地区* <span class="quiz-hint">（可多选）</span></label>
+              <label>意向区域* <span class="quiz-hint">（可多选）</span></label>
               <div class="quiz-checkboxes" data-checkbox-group="location">
                 <label class="quiz-check"><input type="checkbox" name="location[]" value="多伦多市中心(Yonge &amp; Dundas 街)"> 多伦多市中心（Yonge &amp; Dundas 街）</label>
                 <label class="quiz-check"><input type="checkbox" name="location[]" value="Yonge & Bloor / Yorkville"> Yonge & Bloor / Yorkville</label>
@@ -69,7 +69,7 @@ const { id = 'rental-questionnaire', subject = '新租房问卷 (中文版)' } =
                 <label class="quiz-check"><input type="checkbox" name="location[]" value="Other (near work address)" data-other-toggle> 其他</label>
               </div>
               <div class="quiz-other-wrap" hidden>
-                <label for="quiz-work-address">输入希望靠近的工作地址</label>
+                <label for="quiz-work-address">请填写您希望就近居住的工作地址或其他地点</label>
                 <input id="quiz-work-address" name="work_address" type="text" autocomplete="street-address" placeholder="例如 100 King St W, Toronto" disabled>
               </div>
             </div>
@@ -82,7 +82,7 @@ const { id = 'rental-questionnaire', subject = '新租房问卷 (中文版)' } =
               <input id="quiz-last-name" name="last_name" type="text" required autocomplete="family-name" placeholder="例如：陈">
             </div>
             <div class="quiz-field">
-              <label for="quiz-email">电子邮件*</label>
+              <label for="quiz-email">电子邮箱*</label>
               <input id="quiz-email" name="email" type="email" required autocomplete="email" placeholder="您的邮箱@example.com">
             </div>
             <div class="quiz-field">
@@ -120,7 +120,7 @@ const { id = 'rental-questionnaire', subject = '新租房问卷 (中文版)' } =
       var cbs = form.querySelectorAll('input[name="location[]"]');
       if (cbs.length && ![].some.call(cbs, function(cb){ return cb.checked; })) {
         e.preventDefault();
-        alert('请至少选择一个偏好地区。');
+        alert('请至少选择一个意向区域。');
         cbs[0].focus();
       }
     });

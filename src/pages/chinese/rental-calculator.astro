@@ -16,7 +16,7 @@ const hreflangAlternates = [
 ---
 <BaseLayout
   title="租房计算器：这个租金您真的负担得起吗？ | Peter Law"
-  description="一页搞定。输入月收入、租金以及基础生活开支，立即看出这个租金是否在安全区、有点吃紧、还是超出承受。"
+  description="一页全部算清。输入月收入、租金和基本生活开支，即可看出这个租金是处于安全区、略显吃紧，还是超出了承受能力。"
   bodyClass="calc-page"
   zh={true}
   hreflangAlternates={hreflangAlternates}
@@ -27,8 +27,8 @@ const hreflangAlternates = [
   <section class="page-hero">
     <div class="wrap">
       <div class="eyebrow">租房计算器</div>
-      <h1>租房可负担性</h1>
-      <p>请在下方输入变量。</p>
+      <h1>租房负担能力</h1>
+      <p>请在下方输入您的数字。</p>
     </div>
   </section>
 
@@ -39,19 +39,19 @@ const hreflangAlternates = [
         <!-- 输入 -->
         <div class="ac-inputs">
           <div class="ac-input-group">
-            <label for="rc-income">1. 您一个月赚多少？ <span class="hint">税前。</span></label>
+            <label for="rc-income">1. 您的月收入是多少？ <span class="hint">税前金额。</span></label>
             <div class="input-prefix"><input type="number" id="rc-income" value="6500" min="0" step="100" inputmode="decimal" /></div>
           </div>
 
           <div class="ac-input-group">
-            <label for="rc-rent">2. 每月租金支出</label>
+            <label for="rc-rent">2. 每月租金</label>
             <div class="input-prefix"><input type="number" id="rc-rent" value="2200" min="0" step="50" inputmode="decimal" /></div>
           </div>
 
           <div class="ac-section-h ac-inline-h">每月开支</div>
 
           <div class="ac-input-group">
-            <label for="rc-internet">3. <span class="rc-icon-label"><span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 8.5C5 5.5 8.5 4 12 4s7 1.5 10 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 12c2-2 4.5-3 7-3s5 1 7 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 15.5c1-1 2.2-1.5 3.5-1.5s2.5 0.5 3.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg></span><span>网络</span></span> <span class="hint">网络费用大约每月 $55 至 $100。</span></label>
+            <label for="rc-internet">3. <span class="rc-icon-label"><span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2 8.5C5 5.5 8.5 4 12 4s7 1.5 10 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M5 12c2-2 4.5-3 7-3s5 1 7 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M8.5 15.5c1-1 2.2-1.5 3.5-1.5s2.5 0.5 3.5 1.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="12" cy="19" r="1.4" fill="currentColor"/></svg></span><span>网络</span></span> <span class="hint">网络费大约每月 $55 至 $100。</span></label>
             <div class="input-prefix"><input type="number" id="rc-internet" value="80" min="0" step="5" inputmode="decimal" /></div>
           </div>
 
@@ -61,11 +61,11 @@ const hreflangAlternates = [
           </div>
 
           <div class="ac-input-group">
-            <label for="rc-utilities">5. <span class="rc-icon-label"><span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></svg></span><span>水电煤气</span></span> <span class="hint">水电费用大约每月 $60 至 $100。*</span></label>
+            <label for="rc-utilities">5. <span class="rc-icon-label"><span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13 3L5 14h6l-1 7 8-11h-6l1-7z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" fill="none"/></svg></span><span>水电燃气费</span></span> <span class="hint">水电燃气费大约每月 $60 至 $100。*</span></label>
             <div class="input-prefix"><input type="number" id="rc-utilities" value="100" min="0" step="5" inputmode="decimal" /></div>
           </div>
 
-          <p class="rc-hint-note">*每套公寓都不同，但同栋楼所有单元的水电供应商相同。<br /><br />部分共管公寓或出租公寓可能包含暖气、水、家具，极少数情况下也包含网络或全部水电。请与您的房产经纪再次确认。</p>
+          <p class="rc-hint-note">*每栋公寓的情况各不相同，但同一栋楼内所有单元的水电燃气供应商是相同的。<br /><br />部分公寓（Condo）或出租公寓的租金可能已包含暖气、水费和家具，极少数情况下还包含网络，甚至全部水电燃气费。请向您的房地产经纪再次确认。</p>
         </div>
 
         <!-- 结果 -->
@@ -73,7 +73,7 @@ const hreflangAlternates = [
           <!-- 可负担性进度条 -->
           <div class="rc-meter-card">
             <div class="rc-meter-head">
-              <div class="rc-meter-title">住房占收入比例</div>
+              <div class="rc-meter-title">住房支出占收入的比例</div>
               <div class="rc-meter-pct"><span id="rc-meter-pct">0%</span></div>
             </div>
             <div class="rc-meter-bar" aria-hidden="true">
@@ -93,7 +93,7 @@ const hreflangAlternates = [
             <div class="ac-headline-item">
               <div class="ac-headline-label">每月住房总支出</div>
               <div class="ac-headline-value" id="rc-out-total">$0</div>
-              <div class="ac-headline-sub">租金 + 网络 + 保险 + 水电。</div>
+              <div class="ac-headline-sub">租金 + 网络 + 保险 + 水电燃气费。</div>
             </div>
             <div class="ac-headline-item">
               <div class="ac-headline-label">每月开支（不含租金）</div>
@@ -106,50 +106,50 @@ const hreflangAlternates = [
             <div class="rc-verdict-icon" id="rc-verdict-icon" aria-hidden="true"></div>
             <div class="rc-verdict-body">
               <div class="rc-verdict-title" id="rc-verdict-title">请在上方输入数字。</div>
-              <div class="rc-verdict-sub" id="rc-verdict-sub">住房占收入 30% 以内是安全区；30-40% 有点吃紧；超过 40%，大多数房东会不批。</div>
+              <div class="rc-verdict-sub" id="rc-verdict-sub">住房支出占收入的 30% 以内属于安全区；30-40% 略显吃紧；超过 40%，大多数房东不会批准。</div>
             </div>
           </div>
 
-          <h2 class="ac-section-h">钱都去了哪里</h2>
+          <h2 class="ac-section-h">钱都花在哪里</h2>
           <div class="ac-breakdown">
             <div class="ac-row"><span>租金</span><strong id="rc-out-rent">$0</strong></div>
             <div class="ac-row"><span>网络</span><strong id="rc-out-internet">$0</strong></div>
             <div class="ac-row"><span>租客责任险</span><strong id="rc-out-insurance">$0</strong></div>
-            <div class="ac-row"><span>水电煤气</span><strong id="rc-out-utilities">$0</strong></div>
+            <div class="ac-row"><span>水电燃气费</span><strong id="rc-out-utilities">$0</strong></div>
             <div class="ac-row ac-row-total"><span>每月住房总支出</span><strong id="rc-out-total-2">$0</strong></div>
           </div>
 
-          <h2 class="ac-section-h">现实检查</h2>
+          <h2 class="ac-section-h">实际情况核对</h2>
           <div class="ac-checks">
             <div class="ac-check">
-              <div class="ac-check-label">住房占收入比例</div>
+              <div class="ac-check-label">住房支出占收入的比例</div>
               <div class="ac-check-value" id="rc-pct">0%</div>
-              <div class="ac-check-sub">租金 + 网络 + 保险 + 水电，除以月收入。30% 以内为安全区。</div>
+              <div class="ac-check-sub">租金 + 网络 + 保险 + 水电燃气费，再除以月收入。30% 以内属于安全区。</div>
             </div>
             <div class="ac-check">
               <div class="ac-check-label">30% 收入门槛</div>
               <div class="ac-check-value" id="rc-30line">$0/月</div>
-              <div class="ac-check-sub">安全区上限。若每月住房总支出不超过此值，您就在舒适区内。</div>
+              <div class="ac-check-sub">安全区的上限。只要每月住房总支出不超过这个数字，您就处于舒适范围内。</div>
             </div>
             <div class="ac-check">
-              <div class="ac-check-label">让您留在安全区的租金上限</div>
+              <div class="ac-check-label">保持在安全区内的租金上限</div>
               <div class="ac-check-value" id="rc-approve">$0</div>
-              <div class="ac-check-sub">根据您其他开支自动算出、让住房比例保持在 30% 的最高租金。仅供参考，非承诺。</div>
+              <div class="ac-check-sub">根据您的其他开支自动算出、能让住房支出比例保持在 30% 的最高租金。仅供参考，不构成任何承诺。</div>
             </div>
             <div class="ac-check">
               <div class="ac-check-label">距离安全区的余量</div>
               <div class="ac-check-value" id="rc-cushion">$0</div>
-              <div class="ac-check-sub">正值 = 还有余地；负值 = 每月超出 30% 门槛这个金额。</div>
+              <div class="ac-check-sub">正值表示还有余地；负值表示每月超出 30% 门槛的金额。</div>
             </div>
           </div>
 
-          <p class="calc-disclaimer">数字仅供参考。多伦多多数房东以月总收入的 30-33% 为可负担门槛；担保人、良好信用、多月预付或公司租赁可适度突破。水电费因楼盘而异，签约前请务必确认租金含哪些项目。本页仅为筛选工具，不代表租房申请获批。签约前请与持牌代表沟通您的具体情况。完整说明见<a href="/chinese/disclaimer#calculators">免责声明</a>。</p>
+          <p class="calc-disclaimer">数字仅供参考。多伦多的多数房东以月总收入的 30-33% 作为可负担门槛；如有担保人、信用良好、预付多个月租金或以公司名义租赁，门槛可适当放宽。水电燃气费因大楼而异，签约前请务必确认租金包含哪些项目。本页仅为初步筛选工具，不代表租房申请一定获批。签约前，请与持牌经纪沟通您的具体情况。完整说明见<a href="/chinese/disclaimer#calculators">免责声明</a>。</p>
         </div>
       </div>
     </div>
   </section>
 
-  <ChineseCTASection heading="不确定某套房源适不适合您?" lead="把地址和收入告诉我，我会实话告诉您房东会不会批、价格是否合理、以及是否值得压价。" />
+  <ChineseCTASection heading="不确定某套房源是否适合您？" lead="把地址和您的收入告诉我，我会如实告诉您房东会不会批准、价格是否合理，以及现在是不是议价的好时机。" />
 
   <ChineseFooter />
 
@@ -210,27 +210,27 @@ const hreflangAlternates = [
 
         if (income <= 0 || rent <= 0) {
           vTitle = '请在上方输入数字。';
-          vSub = '住房占收入 30% 以内是安全区；30-40% 有点吃紧；超过 40%，大多数房东会不批。';
+          vSub = '住房支出占收入的 30% 以内属于安全区；30-40% 略显吃紧；超过 40%，大多数房东不会批准。';
           vClass = 'rc-verdict-neutral';
           vIcon = '';
         } else if (pct <= 30) {
           vTitle = '可以：您能负担这个租金。';
-          vSub = '住房占收入 ' + pct.toFixed(1) + '%，在安全区内。这样的申请房东通常都会批。';
+          vSub = '住房支出占收入的 ' + pct.toFixed(1) + '%，处于安全区内。这样的申请，房东通常都会批准。';
           vClass = 'rc-verdict-green';
           vIcon = ICON_CHECK;
         } else if (pct <= 40) {
-          vTitle = '有点吃紧，能承受但会感到压力。';
-          vSub = '住房占收入 ' + pct.toFixed(1) + '%，已越过 30% 舒适线，但仍在能力范围内。购物、通勤、储蓄空间会变紧；房东可能要求担保人或多月预付。';
+          vTitle = '略显吃紧：可以承受，但会感到压力。';
+          vSub = '住房支出占收入的 ' + pct.toFixed(1) + '%，已超过 30% 的舒适线，但仍在可承受范围内。购物、通勤和储蓄的预算都会变紧；房东可能会要求提供担保人或预付多个月租金。';
           vClass = 'rc-verdict-yellow';
           vIcon = ICON_WARN;
         } else if (pct < 80) {
-          vTitle = '可能，但请与代表沟通。';
-          vSub = '住房占收入 ' + pct.toFixed(1) + '%，大多数房东在此比例会拒批。特殊情况可争取：担保人、多月预付、公司租赁、良好信用。申请前请与持牌代表沟通。';
+          vTitle = '有可能获批，但请先与经纪沟通。';
+          vSub = '住房支出占收入的 ' + pct.toFixed(1) + '%，在这一比例下，大多数房东会拒绝申请。特殊情况下仍可争取：提供担保人、预付租金、以公司名义租赁，或信用良好。申请前请与持牌经纪沟通。';
           vClass = 'rc-verdict-red';
           vIcon = ICON_CROSS;
         } else {
-          vTitle = '很遗憾，您的收入与租金比过高，在目前市场条件下难以获批。';
-          vSub = '住房支出占收入的 ' + pct.toFixed(1) + '%，在这一比例下，几乎没有房东会批准。业内通行的上限约为 33-40%。建议考虑租金更低的单元、增加担保人，或在申请前提升可证明的收入。';
+          vTitle = '很遗憾，您的租金与收入之比过高，在目前的市场条件下难以获批。';
+          vSub = '住房支出占收入的 ' + pct.toFixed(1) + '%，在这一比例下，几乎没有房东会批准。业内通行的上限约为 33-40%。建议考虑租金更低的单元、增加担保人，或在申请前提高可证明的收入。';
           vClass = 'rc-verdict-red';
           vIcon = ICON_CROSS;
         }
