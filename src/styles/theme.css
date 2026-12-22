@@ -605,3 +605,9 @@ html details:is(.mc-collapsible, .means-collapse) { background: var(--surface) !
 /* Small text and tap targets: table headings and meter labels at 11px minimum; tour links tall enough to tap. */
 .oesp-table th, .rc-meter-tick-label { font-size: 11px; }
 .tour-cta { min-height: 32px; }
+
+/* Affiliations band: label centred above the logos (it now sits above the booking section). */
+.affiliations-band .affiliations { flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.affiliations-band .affiliations-list { justify-content: center; }
+@media (max-width: 720px) { .affiliations-band .affiliations { align-items: center; gap: 14px; } }
+main thead th { font-size: 11px; }
