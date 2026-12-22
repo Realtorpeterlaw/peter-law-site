@@ -1,40 +1,25 @@
 ---
-// Small "Inquiries about Real Estate?" card, bottom-right (bottom on phones).
+// Chat bubble with Peter's photo, bottom-right. Same design in English, Chinese and French.
 // Shows once per visit, after 10 seconds or once the visitor scrolls 40% of the page.
 // Closing it (x) hides it for 7 days. Never on thank-you pages. Nothing is collected.
 interface Props { lang?: 'en' | 'zh' | 'fr'; }
 const { lang = 'en' } = Astro.props;
 const T = {
-  en: { title: 'Inquiries about Real Estate?', sub: 'Call or message me directly.', call: 'Call', close: 'Close' },
-  zh: { title: '有房地产方面的问题？', sub: '欢迎直接给我打电话或发消息。', call: '致电', close: '关闭' },
-  fr: { title: 'Des questions en immobilier?', sub: 'Appelez-moi ou écrivez-moi directement.', call: 'Appeler', close: 'Fermer' },
+  en: { text: "Difficulty securing a Rental unit? You've met the right guy😏", link: 'Message Peter', avatar: 'Message Peter on WhatsApp', close: 'Close' },
+  zh: { text: '租房屡屡碰壁？您找对人了😏', link: '给 Peter 发消息', avatar: '通过 WhatsApp 给 Peter 发消息', close: '关闭' },
+  fr: { text: 'Du mal à obtenir un logement à louer? Vous êtes au bon endroit😏', link: 'Écrire à Peter', avatar: 'Écrire à Peter sur WhatsApp', close: 'Fermer' },
 }[lang];
 ---
-{lang === 'en' ? (
-<aside class="cp cpc" id="contact-popup" aria-label="Message Peter" hidden>
+<aside class="cp cpc" id="contact-popup" aria-label={T.link} hidden>
   <div class="cpc-bubble">
     <button type="button" class="cpc-x" aria-label={T.close} data-cp-close>&times;</button>
-    <p class="cpc-text">Difficult in securing a Rental unit? You've met the right guy😏</p>
-    <a class="cpc-link" href="https://wa.me/16478888472" target="_blank" rel="noopener">Message Peter &rarr;</a>
+    <p class="cpc-text">{T.text}</p>
+    <a class="cpc-link" href="https://wa.me/16478888472" target="_blank" rel="noopener">{T.link} &rarr;</a>
   </div>
-  <a class="cpc-avatar" href="https://wa.me/16478888472" target="_blank" rel="noopener" aria-label="Message Peter on WhatsApp">
+  <a class="cpc-avatar" href="https://wa.me/16478888472" target="_blank" rel="noopener" aria-label={T.avatar}>
     <img src="/photos/peter-avatar.webp" alt="Peter Law" width="64" height="64" loading="lazy" decoding="async">
   </a>
 </aside>
-) : (
-<aside class="cp" id="contact-popup" aria-label={T.title} hidden>
-  <button type="button" class="cp-x" aria-label={T.close} data-cp-close>&times;</button>
-  <p class="cp-title">{T.title}</p>
-  <a class="cp-phone" href="tel:+16478888472">647-888-8472</a>
-  <p class="cp-sub">{T.sub}</p>
-  <div class="cp-btns">
-    <a href="tel:+16478888472">{T.call}</a>
-    <a href="https://wa.me/16478888472" target="_blank" rel="noopener">WhatsApp</a>
-    <a href="https://t.me/+16478888472" target="_blank" rel="noopener">Telegram</a>
-    <a href="sms:+16478888472">iMessage</a>
-  </div>
-</aside>
-)}
 
 <script is:inline>
   (function () {
@@ -67,37 +52,11 @@ const T = {
 </script>
 
 <style>
-  .cp { position: fixed; right: 16px; bottom: 16px; z-index: 900; width: 200px; max-width: calc(100vw - 24px);
-        background: var(--surface, var(--surface)); color: var(--ink, var(--ink)); border: 1px solid var(--rule, var(--rule));
-        border-radius: 2px; box-shadow: none; padding: 10px 10px 10px; text-align: center;
+  .cp { position: fixed; right: 16px; bottom: 16px; z-index: 900; width: 300px; max-width: calc(100vw - 24px);
+        display: flex; flex-direction: column; align-items: flex-end; gap: 12px; text-align: left; color: var(--ink);
         opacity: 0; transform: translateY(12px); transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease); }
   .cp.cp-in { opacity: 1; transform: none; }
   .cp[hidden] { display: none; }
-  .cp-x { position: absolute; top: 2px; right: 2px; width: 24px; height: 24px; border: 0; background: none;
-          font-size: 18px; line-height: 1; color: var(--ink-soft, var(--ink)); cursor: pointer; border-radius: 2px; }
-  .cp-x:hover { color: var(--ink, var(--ink)); }
-  .cp-title { font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; font-size: 13px; line-height: 1.25; margin: 2px 16px 3px; }
-  .cp-phone { display: inline-block; font-size: 16px; font-weight: 600; color: var(--ink, var(--ink)); text-decoration: none; margin-bottom: 2px; }
-  .cp-phone:hover { text-decoration: underline; }
-  .cp-sub { font-size: 11px; color: var(--ink-soft, var(--ink)); margin: 0 0 7px; }
-  .cp-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
-  .cp-btns a { display: block; padding: 4px 4px; border: 1px solid var(--rule, var(--rule)); border-radius: 2px; font-size: 12px;
-               font-weight: 500; color: var(--ink, var(--ink)); text-decoration: none; background: var(--bg); }
-  .cp-btns a:hover { border-color: var(--ink, var(--rule)); }
-  @media (max-width: 560px) { .cp { right: 10px; bottom: 10px; } }
-  /* Desktop: 2x size */
-  @media (min-width: 901px) {
-    .cp { width: 400px; padding: 20px; border-radius: 2px; }
-    .cp-x { top: 6px; right: 6px; width: 40px; height: 40px; font-size: 30px; }
-    .cp-title { font-size: 26px; margin: 4px 32px 6px; }
-    .cp-phone { font-size: 32px; margin-bottom: 4px; }
-    .cp-sub { font-size: 18px; margin: 0 0 14px; }
-    .cp-btns { gap: 10px; }
-    .cp-btns a { padding: 10px 8px; font-size: 20px; border-radius: 2px; }
-  }
-  /* English: speech-bubble version with Peter's photo (no card frame). */
-  .cp.cpc { width: 300px; padding: 0; background: none; border: 0; text-align: left; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
-  .cp.cpc[hidden] { display: none; }
   .cpc-bubble { position: relative; background: var(--bubble); color: var(--ink); border: 1px solid var(--rule); border-radius: 2px; padding: 14px 40px 14px 16px; }
   .cpc-bubble::after { content: ''; position: absolute; right: 24px; bottom: -7px; width: 12px; height: 12px; background: var(--bubble);
                        border-right: 1px solid var(--rule); border-bottom: 1px solid var(--rule); transform: rotate(45deg); }
@@ -109,7 +68,7 @@ const T = {
   .cpc-avatar { display: block; width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--chat-green); overflow: hidden; background: var(--surface); }
   .cpc-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .cpc-avatar:focus-visible, .cpc-link:focus-visible, .cpc-x:focus-visible { outline: 2px solid var(--peri); outline-offset: 2px; }
-  @media (max-width: 560px) { .cp.cpc { width: 260px; } .cpc-avatar { width: 56px; height: 56px; } }
+  @media (max-width: 560px) { .cp { right: 10px; bottom: 10px; width: 260px; } .cpc-avatar { width: 56px; height: 56px; } }
   @media (prefers-reduced-motion: reduce) { .cp { transition: none; } }
   @media print { .cp { display: none; } }
 </style>
