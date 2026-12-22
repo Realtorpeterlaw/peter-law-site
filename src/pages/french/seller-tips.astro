@@ -1,0 +1,302 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TopBar from '../../components/FrenchTopBar.astro';
+import Header from '../../components/FrenchHeader.astro';
+import Footer from '../../components/FrenchFooter.astro';
+import LCTA from '../../components/FrenchCTASection.astro';
+
+export const prerender = true;
+
+const publishedDate = '2026-12-16';
+const articleTitle = 'Vendre sa propriété en Ontario : soirée d’offres, offre préventive (bully offer), mise en valeur, divulgation et offres conditionnelles';
+const articleDescription = 'Vous vendez votre propriété en Ontario? Comment décider pour la soirée d’offres, les offres préventives, la mise en valeur, la divulgation et les offres conditionnelles, en faisant passer l’intérêt du vendeur en premier.';
+const articleUrl = 'https://www.realtorpeterlaw.com/french/seller-tips';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: articleTitle,
+  description: articleDescription,
+  inLanguage: 'fr-CA',
+  author: { '@type': 'Person', name: 'Peter Law', url: 'https://www.realtorpeterlaw.com/french/about' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Peter Law, Immobilier Toronto',
+    logo: { '@type': 'ImageObject', url: 'https://www.realtorpeterlaw.com/photos/peter-cn-tower.jpg', width: 1500, height: 1887 },
+  },
+  datePublished: publishedDate,
+  dateModified: publishedDate,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+  keywords: 'vendre sa propriété en Ontario, soirée d’offres, offre préventive, bully offer, offre conditionnelle, mise en valeur, home staging, divulgation du vendeur Ontario, SPIS, clause échappatoire',
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'fr-CA',
+  mainEntity: [
+    { '@type': 'Question', name: 'Dois-je accepter une offre préventive avant la soirée d’offres?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Non. Vous décidez par écrit du traitement des offres hâtives. Vous pouvez choisir de ne pas les voir du tout, d’être informé de leur existence ou de ne voir que les offres qui respectent vos conditions.' } },
+    { '@type': 'Question', name: 'La Déclaration du vendeur sur la propriété (SPIS) est-elle obligatoire en Ontario?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Non. Elle est facultative. Vous devez toutefois divulguer les vices cachés connus qui rendent la propriété inhabitable ou dangereuse.' } },
+    { '@type': 'Question', name: 'Devrais-je accepter une offre conditionnelle à la vente de la propriété de l’acheteur?',
+      acceptedAnswer: { '@type': 'Answer', text: 'Cela peut fonctionner si vous vous protégez avec une clause échappatoire et un délai court. Demandez à votre agent et à votre avocat d’en examiner le libellé exact.' } },
+  ],
+};
+
+const hreflangAlternates = [
+  { hreflang: 'en-CA', href: 'https://www.realtorpeterlaw.com/seller-tips' },
+  { hreflang: 'zh-CN', href: 'https://www.realtorpeterlaw.com/chinese/seller-tips' },
+  { hreflang: 'fr-CA', href: 'https://www.realtorpeterlaw.com/french/seller-tips' },
+  { hreflang: 'x-default', href: 'https://www.realtorpeterlaw.com/seller-tips' },
+];
+---
+<BaseLayout
+  title="Conseils aux vendeurs : vendre sa propriété en Ontario | Peter Law"
+  description={articleDescription}
+  lang="fr"
+  bodyClass="fr guide-page article-page"
+  hreflangAlternates={hreflangAlternates}
+>
+  <TopBar />
+  <Header active="sellers" />
+
+  <article>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="eyebrow">Conseils aux vendeurs</div>
+        <h1>{articleTitle}</h1>
+        <p class="article-lead">Prenez chaque décision en pensant d’abord à votre propre intérêt.</p>
+        <div class="article-byline">
+          <span>Par <a href="/french/about">Peter Law</a>, courtier immobilier (Broker), HomeLife Golconda Realty Inc., Brokerage</span>
+          <span class="dot">·</span>
+          <span>Dernière mise à jour : <time datetime={publishedDate}>décembre 2026</time></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="major" style="padding-top:32px;">
+      <div class="wrap">
+        <div class="prose-grid">
+          <aside class="prose-side">
+            <h2 class="side-h">Sur cette page</h2>
+            <ul>
+              <li><a href="#control">Votre pouvoir de décision comme vendeur</a></li>
+              <li><a href="#offer-night">Soirée d’offres</a></li>
+              <li><a href="#bully-offer">Offres préventives</a></li>
+              <li><a href="#staging">Mise en valeur</a></li>
+              <li><a href="#disclosure">Divulgation</a></li>
+              <li><a href="#conditional">Offres conditionnelles</a></li>
+              <li><a href="#compare">Comparer les offres</a></li>
+              <li><a href="#faq">FAQ</a></li>
+              <li><a href="#next">Prochaines étapes</a></li>
+            </ul>
+          </aside>
+
+          <div class="prose-body">
+            <p>Une fois votre propriété inscrite en Ontario, les grandes décisions arrivent vite : tenir ou non une soirée d’offres, quoi faire d’une offre préventive reçue d’avance, faire ou non une mise en valeur, quoi divulguer et comment évaluer une offre conditionnelle. Chaque choix peut augmenter ou réduire la somme qui vous restera au bout du compte. Ce guide explique chacun de ces choix en termes simples, pour que vous preniez chaque décision en pensant d’abord à votre propre intérêt.</p>
+
+            <details class="b60-section-toggle st-toggle" id="control">
+              <summary class="b60-section-toggle-summary">Quel pouvoir de décision avez-vous une fois votre propriété inscrite?</summary>
+              <div class="b60-section-body">
+              <p>Plus que bien des vendeurs ne le croient. Votre agent suit vos directives écrites, et la législation immobilière de l’Ontario vous donne de vrais choix :</p>
+              <ul class="bullets">
+                <li><strong>Vous choisissez le moment où les offres sont examinées.</strong> Vous pouvez accepter des offres en tout temps ou fixer une date de présentation des offres ultérieure.</li>
+                <li><strong>Vous décidez du traitement des offres hâtives.</strong> Vos directives doivent être écrites et précises.</li>
+                <li><strong>Vous décidez de ce que les acheteurs apprennent.</strong> Votre agent doit indiquer à chaque acheteur qui présente une offre écrite combien il y a d’offres concurrentes. Depuis le 1er décembre 2023, vous pouvez aussi demander par écrit à votre agent de communiquer une partie ou la totalité du contenu des offres, sans les renseignements personnels.</li>
+                <li><strong>Vous choisissez l’offre à accepter,</strong> ou décidez de négocier ou non avec un seul acheteur.</li>
+              </ul>
+              <p>Le reste de ce guide explique comment bien utiliser ce pouvoir.</p>
+              </div>
+            </details>
+
+            <details class="b60-section-toggle st-toggle" id="offer-night">
+              <summary class="b60-section-toggle-summary">Devriez-vous tenir une soirée d’offres?</summary>
+              <div class="b60-section-body">
+              <p>Tenir une soirée d’offres, c’est inscrire la propriété en annonçant une date et une heure précises auxquelles vous examinerez les offres. Le but est de donner à de nombreux acheteurs le temps de visiter la propriété pour qu’ils se fassent concurrence le même soir.</p>
+              <p>Le Conseil ontarien de l’immobilier (RECO), l’organisme qui réglemente les agents, énumère les avantages possibles : plus de visibilité, plus d’acheteurs intéressés et peut-être un meilleur prix et de meilleures conditions. Il énumère aussi les risques :</p>
+              <ul class="bullets">
+                <li>des acheteurs motivés qui ne veulent pas attendre peuvent acheter autre chose,</li>
+                <li>certains acheteurs n’aiment pas cette façon de faire et restent à l’écart,</li>
+                <li>si aucune offre n’arrive, la propriété peut sembler trop chère et rester plus longtemps sur le marché.</li>
+              </ul>
+              <p>Le RECO est clair : aucune stratégie ne garantit des offres concurrentes ni le prix le plus élevé. Le succès d’une soirée d’offres dépend de la demande dans votre secteur en ce moment, et non de l’habitude.</p>
+              <p>Avant d’en accepter une, demandez à votre agent des données locales : combien de temps les propriétés semblables des environs mettent à se vendre, et comment leurs prix de vente se comparent à leurs prix demandés depuis quelques mois. Convenez ensuite d’un plan B par écrit. Décidez dès maintenant à quel prix, et à quel moment, vous remettriez la propriété en vente si la soirée n’amenait aucune offre. Prendre cette décision calmement, avant l’inscription, vous évite de la prendre sous pression plus tard.</p>
+              </div>
+            </details>
+
+            <details class="b60-section-toggle st-toggle" id="bully-offer">
+              <summary class="b60-section-toggle-summary">Que faire d’une offre préventive?</summary>
+              <div class="b60-section-body">
+              <p>Une offre préventive (bully offer), parfois appelée offre d’intimidation, arrive avant votre date de présentation des offres. Son délai d’irrévocabilité est habituellement très court. C’est le temps que l’acheteur vous laisse pour accepter avant que l’offre expire. L’acheteur cherche à obtenir la propriété avant que quiconque d’autre puisse faire une offre.</p>
+              <p>Le RECO exige que vous indiquiez par écrit à votre agent comment traiter ces offres. Vous pouvez notamment :</p>
+              <ul class="bullets">
+                <li>attendre votre date de présentation des offres et ne pas être informé du tout des offres hâtives,</li>
+                <li>être informé qu’une offre hâtive existe, sans en voir les détails,</li>
+                <li>ne voir que les offres hâtives qui dépassent un prix que vous fixez ou qui ne comportent pas certaines conditions.</li>
+              </ul>
+              <p>Si vous décidez d’examiner une offre préventive, votre agent doit aviser par écrit chaque acheteur intéressé qu’une offre hâtive a été reçue et lui indiquer à quel moment les offres seront désormais examinées. En pratique, cela incite souvent d’autres acheteurs à se manifester rapidement.</p>
+              <p>Pour décider, comparez l’offre préventive aux prix auxquels des propriétés semblables se sont réellement vendues récemment, et pas seulement à votre prix demandé. Mettez ensuite les deux risques en balance :</p>
+
+              <h3 class="sc-table-h">Peser une offre préventive</h3>
+              <div class="sc-table-wrap st-even">
+                <table class="oesp-table" tabindex="0">
+                  <thead><tr><th scope="col">Si vous acceptez maintenant</th><th scope="col">Si vous attendez la soirée d’offres</th></tr></thead>
+                  <tbody>
+                    <tr><td>Vous vous assurez un prix et des conditions connus</td><td>Vous pourriez obtenir davantage si plusieurs acheteurs se font concurrence</td></tr>
+                    <tr><td>Vous ne saurez jamais ce que la soirée d’offres aurait pu donner</td><td>L’auteur de l’offre préventive peut se retirer pour de bon</td></tr>
+                    <tr><td>Moins de visites et moins de dérangement</td><td>Si la soirée n’amène aucune offre, vous pourriez finir par obtenir moins</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="sc-source">Résumé fondé sur le RECO Bulletin 4.2 (offres différées) et le Bulletin 4.3 (offres préventives), en vigueur depuis le 1er décembre 2023.</p>
+              <p>Ne regardez pas que le prix. Un dépôt solide, l’absence de conditions et une date de clôture qui vous convient peuvent faire d’une offre préventive légèrement plus basse la meilleure affaire.</p>
+              </div>
+            </details>
+
+            <details class="b60-section-toggle st-toggle" id="staging">
+              <summary class="b60-section-toggle-summary">La mise en valeur vaut-elle son coût?</summary>
+              <div class="b60-section-body">
+              <p>La mise en valeur (home staging) consiste à préparer votre propriété, avec des meubles, de la décoration et un aménagement soigné, pour qu’elle paraisse bien en photo et pendant les visites. Il peut s’agir d’une courte consultation où l’on utilise vos propres meubles, ou de la location d’un mobilier complet pour une propriété vide.</p>
+
+              <h3 class="sc-table-h">Mise en valeur : coût, avantage et risque</h3>
+              <div class="sc-table-wrap st-label">
+                <table class="oesp-table" tabindex="0">
+                  <thead><tr><th scope="col">Facteur</th><th scope="col">Ce qu’il faut savoir</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>Coût</strong></td><td>Habituellement des frais d’installation, plus la location mensuelle des meubles. Plus votre propriété reste longtemps sur le marché, plus vous payez. Obtenez une soumission écrite qui indique le tarif mensuel et la durée minimale.</td></tr>
+                    <tr><td><strong>Avantage</strong></td><td>Surtout utile dans les propriétés vacantes, où les pièces vides peuvent sembler petites et froides, et pour les photos en ligne, là où la plupart des acheteurs voient votre propriété pour la première fois.</td></tr>
+                    <tr><td><strong>Risque</strong></td><td>Il n’existe aucun chiffre officiel en Ontario sur ce que la mise en valeur ajoute à un prix de vente. Les promesses d’un rendement élevé et fixe viennent généralement de l’industrie de la mise en valeur elle-même. Une vente lente signifie aussi plus de mois de location.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="sc-source">Résumé de Peter Law à l’intention des vendeurs. Aucune statistique de marché n’est utilisée, car il n’existe pas de données fiables pour l’Ontario.</p>
+              <p>Si votre propriété est déjà bien meublée, un léger rafraîchissement peut suffire : désencombrer, faire un grand ménage, effectuer de petites réparations et améliorer l’éclairage. Demandez à votre agent quel niveau convient à votre propriété, et pourquoi.</p>
+              <p>Demandez aussi si votre agent reçoit une commission de recommandation ou s’il entretient une relation d’affaires avec le spécialiste de la mise en valeur qu’il propose. Les agents de l’Ontario doivent divulguer les conflits d’intérêts. Vous méritez une recommandation fondée sur votre propriété, et non sur un partenariat.</p>
+              </div>
+            </details>
+
+            <details class="b60-section-toggle st-toggle" id="disclosure">
+              <summary class="b60-section-toggle-summary">Que devez-vous divulguer aux acheteurs?</summary>
+              <div class="b60-section-body">
+              <p>C’est ici que les vendeurs se font le plus mal, souvent après la clôture.</p>
+              <ul class="bullets">
+                <li><strong>Le formulaire de divulgation est facultatif.</strong> La Déclaration du vendeur sur la propriété (SPIS) est un formulaire que bien des agents utilisent, mais elle n’est pas obligatoire en Ontario.</li>
+                <li><strong>Les défauts graves et cachés doivent être divulgués.</strong> Selon le RECO, le vendeur doit divulguer les vices cachés (latent defects). Ce sont des défauts qui ne sont généralement pas visibles lors d’une inspection raisonnable et qui rendent la propriété inhabitable, dangereuse ou potentiellement dangereuse.</li>
+                <li><strong>C’est à l’acheteur de repérer les défauts visibles.</strong> On les appelle des vices apparents (patent defects). Vous n’avez pas à les signaler, mais vous ne devez pas les cacher.</li>
+                <li><strong>Dissimuler engage votre responsabilité.</strong> Cacher un défaut, ou choisir de ne pas vérifier un défaut que vous soupçonnez, peut engager votre responsabilité après la clôture.</li>
+              </ul>
+              <p>Un conseil comme « n’en parlez pas, ça va faire peur aux acheteurs » vous met à risque, vous, et non la personne qui le donne. Le risque juridique demeure le vôtre après la clôture. Si vous ne savez pas si un problème constitue un vice caché, le RECO suggère d’obtenir un avis juridique. Notez ce que vous savez, rassemblez les reçus de réparation et les permis, et laissez votre avocat décider de la façon de le divulguer. Votre agent a aussi ses propres obligations de divulgation en vertu de la législation ontarienne.</p>
+              </div>
+            </details>
+
+            <details class="b60-section-toggle st-toggle" id="conditional">
+              <summary class="b60-section-toggle-summary">Comment lire une offre conditionnelle?</summary>
+              <div class="b60-section-body">
+              <p>Une offre conditionnelle ne devient ferme que si certaines conditions sont remplies ou levées avant une date limite. Ne rejetez pas toutes les offres conditionnelles par réflexe. Dans un marché plus lent, c’est peut-être la meilleure offre que vous recevrez. Lisez plutôt chaque condition attentivement.</p>
+
+              <h3 class="sc-table-h">Conditions courantes dans les offres en Ontario</h3>
+              <div class="sc-table-wrap st-label">
+                <table class="oesp-table" tabindex="0">
+                  <thead><tr><th scope="col">Condition</th><th scope="col">Ce que cela signifie pour vous, le vendeur</th></tr></thead>
+                  <tbody>
+                    <tr><td>Financement</td><td>L’acheteur doit obtenir l’approbation de son prêt hypothécaire. Demandez quelle est la solidité de sa préapprobation.</td></tr>
+                    <tr><td>Inspection</td><td>L’acheteur peut se retirer après une inspection. Des délais courts limitent votre risque.</td></tr>
+                    <tr><td><a href="/french/blog/status-certificate-ontario">Certificat d’information</a> (condos)</td><td>L’avocat de l’acheteur examine le dossier financier et juridique du condo.</td></tr>
+                    <tr><td>Vente de la propriété de l’acheteur</td><td>La plus risquée. L’acheteur doit d’abord vendre sa propre propriété. Protégez-vous avec une clause échappatoire.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="sc-source">Sources : Woitzik Polsinelli LLP, « Escape Clauses in Ontario Real Estate », 30 mars 2026; Siskinds LLP, sur les dépôts et les conditions; consultées en décembre 2026.</p>
+              <p>Une clause échappatoire (escape clause) vous permet de continuer à mettre la propriété en marché pendant que la condition est en suspens. Si une autre offre acceptable arrive, vous en avisez le premier acheteur. Celui-ci dispose alors d’un court délai, généralement de 48 à 72 heures, pour rendre son offre ferme ou vous libérer.</p>
+              <p>Sachez aussi ce qu’il advient du dépôt. Selon le libellé standard, si l’acheteur ne confirme pas avant la date limite que la condition est remplie ou levée, la transaction devient nulle et le dépôt est remis à l’acheteur. Le RECO conseille aux maisons de courtage de ne remettre un dépôt que sur présentation d’une libération mutuelle (mutual release) signée par les deux parties, ou d’une ordonnance du tribunal.</p>
+              <p>Pour chaque offre conditionnelle, posez ces questions à votre agent :</p>
+              <ul class="bullets">
+                <li>Quelle est la date limite exacte de chaque condition?</li>
+                <li>À combien s’élève le dépôt, et quand est-il exigible?</li>
+                <li>Y a-t-il une clause échappatoire, et comment fonctionne-t-elle?</li>
+                <li>Les visites se poursuivront-elles pendant que la condition est en suspens?</li>
+              </ul>
+              </div>
+            </details>
+
+            <details class="b60-section-toggle st-toggle" id="compare">
+              <summary class="b60-section-toggle-summary">Comment comparer les offres côte à côte?</summary>
+              <div class="b60-section-body">
+              <p>Le prix le plus élevé n’est pas toujours la meilleure offre. Comparez toutes les offres sur les mêmes points : le prix, le dépôt, les conditions et leurs dates limites, la date de clôture, ce qui est inclus et la durée de validité de l’offre. Une offre sans complications et bien financée vous protège souvent mieux qu’une offre plus élevée, mais chargée de conditions.</p>
+              </div>
+            </details>
+
+            <h2 id="faq" class="st-h">Foire aux questions</h2>
+            <details class="b60-section-toggle st-toggle">
+              <summary class="b60-section-toggle-summary">Dois-je accepter une offre préventive avant la soirée d’offres?</summary>
+              <div class="b60-section-body">
+                <p>Non. Vous décidez par écrit du traitement des offres hâtives. Vous pouvez choisir de ne pas les voir du tout, d’être informé de leur existence ou de ne voir que les offres qui respectent vos conditions.</p>
+              </div>
+            </details>
+            <details class="b60-section-toggle st-toggle">
+              <summary class="b60-section-toggle-summary">La Déclaration du vendeur sur la propriété (SPIS) est-elle obligatoire en Ontario?</summary>
+              <div class="b60-section-body">
+                <p>Non. Elle est facultative. Vous devez toutefois divulguer les vices cachés connus qui rendent la propriété inhabitable ou dangereuse.</p>
+              </div>
+            </details>
+            <details class="b60-section-toggle st-toggle">
+              <summary class="b60-section-toggle-summary">Devrais-je accepter une offre conditionnelle à la vente de la propriété de l’acheteur?</summary>
+              <div class="b60-section-body">
+                <p>Cela peut fonctionner si vous vous protégez avec une clause échappatoire et un délai court. Demandez à votre agent et à votre avocat d’en examiner le libellé exact.</p>
+              </div>
+            </details>
+
+
+            <h2 id="next" class="st-h">Que faire maintenant?</h2>
+            <p>Avant l’inscription, assoyez-vous avec votre agent et fixez par écrit votre plan pour les offres, vos directives sur les offres hâtives, votre niveau de mise en valeur et votre divulgation. Les décisions prises avant que la pression commence sont presque toujours de meilleures décisions.</p>
+            <p><strong>Vous avez d’autres questions? <a href="mailto:Info@RealtorPeterLaw.com">Écrivez-moi</a> ou <a href="tel:+16478888472">appelez-moi</a>.</strong></p>
+
+            <p class="legal-note">Cet article est de l’information générale et ne constitue pas un conseil juridique. Les obligations de divulgation et les conditions d’une offre sont des questions juridiques qui dépendent de votre propriété et du libellé exact de votre convention. Consultez un avocat en droit immobilier de l’Ontario avant de décider quoi divulguer ou quelles conditions accepter. Rien dans cet article ne prédit les prix de vente ni les résultats du marché.</p>
+
+            <div class="seo-tags" role="group" aria-label="Mots-clés">
+              <h2 class="seo-tags-h">Mots-clés</h2>
+              <ul>
+                <li>Vendre sa propriété en Ontario</li>
+                <li>Soirée d’offres</li>
+                <li>Offre préventive (bully offer)</li>
+                <li>Offre d’intimidation Ontario</li>
+                <li>Offre conditionnelle</li>
+                <li>Mise en valeur (home staging)</li>
+                <li>Divulgation du vendeur Ontario</li>
+                <li>Vice caché</li>
+                <li>SPIS Ontario</li>
+                <li>Clause échappatoire</li>
+                <li>Conseils aux vendeurs Toronto</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <LCTA heading="Vous songez à vendre?" lead="Un appel de 15 minutes. Parlez-moi de votre propriété et de votre échéancier, et je vous dirai comment je planifierais l’inscription, la stratégie d’offres et la divulgation." />
+  <Footer />
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)} />
+</BaseLayout>
+
+<style>
+  /* Compact drop-down sections: smaller headings, tighter spacing. */
+  .st-toggle { margin: 10px 0; }
+  .st-toggle .b60-section-toggle-summary { font-size: 18px; padding: 13px 18px; }
+  .st-toggle .b60-section-toggle-summary::after { font-size: 22px; }
+  .st-toggle > .b60-section-body { padding: 16px 20px 20px; }
+  .st-toggle .sc-table-h { font-size: 16px; }
+  .prose-body h2.st-h { font-size: 22px; margin: 34px 0 10px; }
+  .sc-table-h { font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; font-weight: 500; font-size: 18px; margin: 18px 0 8px; color: var(--ink); }
+  .sc-table-wrap { max-width: 660px; margin: 0 0 8px; }
+  .sc-table-wrap table { max-width: 660px; }
+  .sc-table-wrap td { white-space: normal; line-height: 1.45; vertical-align: top; }
+  .sc-table-wrap.st-even td { width: 50%; }
+  .sc-table-wrap.st-label td:first-child { width: 24%; }
+  .sc-source { font-size: 13px; font-style: italic; color: var(--ink-mute); margin: 0 0 18px; }
+</style>
+

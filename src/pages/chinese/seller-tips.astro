@@ -1,0 +1,302 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ChineseTopBar from '../../components/ChineseTopBar.astro';
+import ChineseHeader from '../../components/ChineseHeader.astro';
+import ChineseFooter from '../../components/ChineseFooter.astro';
+import ChineseCTASection from '../../components/ChineseCTASection.astro';
+
+export const prerender = true;
+
+const publishedDate = '2026-12-16';
+const articleTitle = '在安省卖房：统一收取出价日（Offer Night）、抢先出价（Bully Offer）、房屋布置、披露与附条件出价';
+const articleDescription = '准备在安省卖房？本文始终把卖家的利益放在第一位，为您讲清楚出价日、抢先出价、房屋布置、披露和附条件出价该如何决定。';
+const articleUrl = 'https://www.realtorpeterlaw.com/chinese/seller-tips';
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: articleTitle,
+  description: articleDescription,
+  inLanguage: 'zh-CN',
+  author: { '@type': 'Person', name: 'Peter Law', url: 'https://www.realtorpeterlaw.com/chinese/about' },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Peter Law 多伦多房地产',
+    logo: { '@type': 'ImageObject', url: 'https://www.realtorpeterlaw.com/photos/peter-cn-tower.jpg', width: 1500, height: 1887 },
+  },
+  datePublished: publishedDate,
+  dateModified: publishedDate,
+  mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
+  keywords: '安省卖房, 出价日 Offer Night, 抢先出价 Bully Offer, 附条件出价, 房屋布置 Staging, 安省卖家披露, SPIS, 退出条款',
+};
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  inLanguage: 'zh-CN',
+  mainEntity: [
+    { '@type': 'Question', name: '出价日之前收到抢先出价，我必须接受吗？',
+      acceptedAnswer: { '@type': 'Answer', text: '不必。提前到来的出价如何处理，由您以书面形式决定。您可以选择完全不看这类出价，可以只让经纪告知您有这样的出价，也可以只看符合您所定条件的出价。' } },
+    { '@type': 'Question', name: '在安省，卖方物业信息声明（SPIS）是必须填写的吗？',
+      acceptedAnswer: { '@type': 'Answer', text: '不是，这份表格可填可不填。但对于您已知的、会使房屋不适合居住或存在危险的隐蔽缺陷，您仍然必须披露。' } },
+    { '@type': 'Question', name: '买家的出价以卖掉自己的房子为条件，我应该接受吗？',
+      acceptedAnswer: { '@type': 'Answer', text: '只要用退出条款和较短的期限保护好自己，这样的出价是可以考虑的。请让您的经纪和律师审阅条款的具体措辞。' } },
+  ],
+};
+
+const hreflangAlternates = [
+  { hreflang: 'en-CA', href: 'https://www.realtorpeterlaw.com/seller-tips' },
+  { hreflang: 'zh-CN', href: 'https://www.realtorpeterlaw.com/chinese/seller-tips' },
+  { hreflang: 'fr-CA', href: 'https://www.realtorpeterlaw.com/french/seller-tips' },
+  { hreflang: 'x-default', href: 'https://www.realtorpeterlaw.com/seller-tips' },
+];
+---
+<BaseLayout
+  title="卖家须知：在安省卖房 | Peter Law"
+  description={articleDescription}
+  bodyClass="guide-page article-page"
+  zh={true}
+  hreflangAlternates={hreflangAlternates}
+>
+  <ChineseTopBar />
+  <ChineseHeader active="sellers" />
+
+  <article>
+    <section class="page-hero">
+      <div class="wrap">
+        <div class="eyebrow">卖家须知</div>
+        <h1>{articleTitle}</h1>
+        <p class="article-lead">每一个决定，都先从您自己的利益出发。</p>
+        <div class="article-byline">
+          <span>作者 <a href="/chinese/about">Peter Law</a>，房地产经纪（Broker），HomeLife Golconda Realty Inc., Brokerage</span>
+          <span class="dot">·</span>
+          <span>最后更新：<time datetime={publishedDate}>2026 年 12 月</time></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="major" style="padding-top:32px;">
+      <div class="wrap">
+        <div class="prose-grid">
+          <aside class="prose-side">
+            <h2 class="side-h">本页内容</h2>
+            <ul>
+              <li><a href="#control">卖家手中的决定权</a></li>
+              <li><a href="#offer-night">出价日</a></li>
+              <li><a href="#bully-offer">抢先出价</a></li>
+              <li><a href="#staging">房屋布置</a></li>
+              <li><a href="#disclosure">披露</a></li>
+              <li><a href="#conditional">附条件出价</a></li>
+              <li><a href="#compare">比较出价</a></li>
+              <li><a href="#faq">常见问题</a></li>
+              <li><a href="#next">下一步怎么做</a></li>
+            </ul>
+          </aside>
+
+          <div class="prose-body">
+            <p>在安省，房子一旦挂牌，几个重要的决定很快就会摆在您面前：要不要设定出价日，提前收到抢先出价该怎么办，要不要做房屋布置，哪些情况需要披露，以及怎样判断一份附条件出价。每一个选择，都可能让您最终到手的钱多一些或少一些。本文用通俗的语言把这些问题逐一讲清楚，帮助您在做每一个决定时，都先从自己的利益出发。</p>
+
+            <details class="b60-section-toggle st-toggle" id="control">
+              <summary class="b60-section-toggle-summary">房子挂牌之后，您手中有哪些决定权？</summary>
+              <div class="b60-section-body">
+              <p>比许多卖家以为的要多。您的经纪按照您的书面指示办事，而安省的房地产法规也给了您实实在在的选择：</p>
+              <ul class="bullets">
+                <li><strong>何时审阅出价，由您选择。</strong>您可以随时接受出价，也可以把收取出价的日期定在稍后的某一天。</li>
+                <li><strong>提前到来的出价如何处理，由您决定。</strong>您的指示必须以书面形式给出，而且要具体明确。</li>
+                <li><strong>让买家了解多少信息，由您决定。</strong>您的经纪必须告知每一位提交书面出价的买家，目前共有多少份竞争出价。自 2023 年 12 月 1 日起，您还可以书面指示经纪公开出价的部分或全部内容，但不包括个人信息。</li>
+                <li><strong>接受哪一份出价，由您选择，</strong>是否只与其中一位买家谈判，也由您决定。</li>
+              </ul>
+              <p>本文接下来要讲的，就是如何把这些决定权用好。</p>
+              </div>
+            </details>
+
+            <details class="b60-section-toggle st-toggle" id="offer-night">
+              <summary class="b60-section-toggle-summary">要不要设定出价日？</summary>
+              <div class="b60-section-body">
+              <p>所谓出价日，就是您在挂牌时公布一个确定的日期和时间，到时再统一审阅所有出价。这样做的目的，是让更多买家有时间看房，然后在同一个晚上相互竞争。</p>
+              <p>负责监管经纪的安省房地产管理局（RECO）列出了这种做法可能带来的好处：房子得到更多曝光，感兴趣的买家更多，价格和条件也可能更理想。同时，它也列出了其中的风险：</p>
+              <ul class="bullets">
+                <li>有诚意但不愿意等的买家，可能转头去买别的房子；</li>
+                <li>有些买家不喜欢这种方式，干脆不参与；</li>
+                <li>如果到时一份出价都没有，房子会显得定价过高，在市场上停留的时间也会更长。</li>
+              </ul>
+              <p>RECO 说得很清楚：没有任何一种策略能保证出现竞争出价，或者保证卖到最高价。出价日能否奏效，取决于您所在区域眼下的需求，而不是取决于惯例。</p>
+              <p>在同意设定出价日之前，请先让您的经纪拿出本地的依据：附近同类房屋目前需要多久才能卖出，过去几个月里它们的成交价与挂牌价相比如何。然后，双方以书面形式商定一套备用方案：万一出价日当晚没有收到任何出价，您准备以什么价格、在什么时候重新挂牌，现在就定下来。在挂牌之前冷静地做好这个决定，可以避免您日后在压力之下仓促决定。</p>
+              </div>
+            </details>
+
+            <details class="b60-section-toggle st-toggle" id="bully-offer">
+              <summary class="b60-section-toggle-summary">收到抢先出价，该怎么办？</summary>
+              <div class="b60-section-body">
+              <p>抢先出价，也叫提前出价（preemptive offer），是指在您设定的出价日之前送到的出价。这类出价的不可撤销期限通常非常短。不可撤销期限，就是买家留给您考虑是否接受的时间，过了这个时间，出价就失效了。买家这样做，是想赶在其他人出价之前把房子拿下。</p>
+              <p>RECO 要求您以书面形式告诉经纪如何处理这类出价。您可以选择的做法包括：</p>
+              <ul class="bullets">
+                <li>等到出价日再说，提前到来的出价一概不必告知您；</li>
+                <li>只让经纪告知您有提前到来的出价，但不看具体内容；</li>
+                <li>只看高于您所定价格、或不带某些条件的提前出价。</li>
+              </ul>
+              <p>如果您决定审阅一份抢先出价，您的经纪必须以书面形式通知每一位有意向的买家：已经收到一份提前到来的出价，以及现在改在什么时候审阅出价。实际操作中，这往往会促使其他买家很快跟着出价。</p>
+              <p>做决定时，请把这份抢先出价与同类房屋近期的实际成交价作比较，而不只是与您的挂牌价比较。然后，把两边的风险放在一起权衡：</p>
+
+              <h3 class="sc-table-h">如何权衡一份抢先出价</h3>
+              <div class="sc-table-wrap st-even">
+                <table class="oesp-table" tabindex="0">
+                  <thead><tr><th scope="col">如果现在就接受</th><th scope="col">如果等到出价日</th></tr></thead>
+                  <tbody>
+                    <tr><td>价格和条件已经确定，落袋为安</td><td>如果有几位买家竞争，您可能卖得更高</td></tr>
+                    <tr><td>您永远不会知道出价日原本能带来什么结果</td><td>抢先出价的买家可能就此离开，不再回头</td></tr>
+                    <tr><td>看房次数更少，对生活的打扰也更小</td><td>如果出价日当晚没有出价，最终的成交价可能反而更低</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="sc-source">根据 RECO Bulletin 4.2（延后收取出价）和 Bulletin 4.3（提前出价）整理，两份公告均自 2023 年 12 月 1 日起生效。</p>
+              <p>除了价格，其他方面也要看。定金充足、不带任何条件、交接日期又合您心意，这样的抢先出价即使价格略低一些，也可能是更好的一笔交易。</p>
+              </div>
+            </details>
+
+            <details class="b60-section-toggle st-toggle" id="staging">
+              <summary class="b60-section-toggle-summary">房屋布置值得花这笔钱吗？</summary>
+              <div class="b60-section-body">
+              <p>房屋布置（Staging）是指通过家具、装饰和空间摆设把房子准备好，让它拍照好看、看房时效果也好。它可以只是一次简短的咨询，沿用您现有的家具；也可以是为空置的房子租来全套家具。</p>
+
+              <h3 class="sc-table-h">房屋布置：费用、好处与风险</h3>
+              <div class="sc-table-wrap st-label">
+                <table class="oesp-table" tabindex="0">
+                  <thead><tr><th scope="col">考虑因素</th><th scope="col">需要了解的情况</th></tr></thead>
+                  <tbody>
+                    <tr><td><strong>费用</strong></td><td>通常是一笔布置费，再加上按月计算的家具租金。房子在市场上挂得越久，您付的钱就越多。请索取一份书面报价，上面要写明每月的费用和最短租期。</td></tr>
+                    <tr><td><strong>好处</strong></td><td>对空置的房子最有用，因为空荡荡的房间容易显得又小又冷清；对网上的照片也最有用，因为大多数买家第一眼看到您的房子就是在网上。</td></tr>
+                    <tr><td><strong>风险</strong></td><td>房屋布置究竟能让成交价提高多少，安省并没有官方数据。那些声称回报又高又固定的说法，通常出自房屋布置行业自身。另外，房子卖得慢，也就意味着要多付几个月的租金。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="sc-source">由 Peter Law 为卖家整理。由于安省没有可靠的数据，这里没有引用任何市场统计数字。</p>
+              <p>如果您家里的家具和陈设本来就不错，稍作整理也许就够了：清理杂物、做一次彻底的清洁、修好小毛病，再把灯光改善一下。请问问您的经纪，您的房子需要做到哪一步，理由是什么。</p>
+              <p>您还应该问清楚，经纪是否会从他们推荐的布置公司那里收取介绍费，或者双方是否有业务往来。安省的经纪必须披露利益冲突。您理应得到一个从您的房子出发、而不是从合作关系出发的建议。</p>
+              </div>
+            </details>
+
+            <details class="b60-section-toggle st-toggle" id="disclosure">
+              <summary class="b60-section-toggle-summary">您必须向买家披露哪些情况？</summary>
+              <div class="b60-section-body">
+              <p>卖家最容易在这个环节吃亏，而且往往是在交接之后。</p>
+              <ul class="bullets">
+                <li><strong>披露表格并非必填。</strong>卖方物业信息声明（SPIS）是许多经纪会使用的一份表格，但在安省并不是强制要求。</li>
+                <li><strong>隐蔽的严重缺陷必须披露。</strong>RECO 指出，卖家必须披露隐蔽缺陷（latent defect）。这是指经过合理的查验一般也看不出来，并且会使房产不适合居住、存在危险或可能存在危险的缺陷。</li>
+                <li><strong>看得见的缺陷，要靠买家自己去发现。</strong>这类缺陷称为明显缺陷（patent defect）。您不必主动指出，但绝不能加以掩盖。</li>
+                <li><strong>掩盖会带来法律责任。</strong>把缺陷藏起来，或者明明怀疑有问题却故意不去查清，都可能让您在交接之后承担责任。</li>
+              </ul>
+              <p>“别提这件事，会把买家吓跑”，这样的建议让承担风险的是您，而不是出主意的人。交接之后，法律上的风险仍然留在您身上。如果您拿不准某个问题算不算隐蔽缺陷，RECO 建议您征求法律意见。请把您知道的情况写下来，把维修收据和许可证收集齐全，然后交给您的律师来决定如何披露。此外，按照安省法律，您的经纪自身也负有披露义务。</p>
+              </div>
+            </details>
+
+            <details class="b60-section-toggle st-toggle" id="conditional">
+              <summary class="b60-section-toggle-summary">附条件出价应该怎么看？</summary>
+              <div class="b60-section-body">
+              <p>附条件出价只有在某些条件于期限之前得到满足或被放弃之后，才会变为无条件。请不要一看到附条件出价就习惯性地拒绝。在市场较为平淡的时候，它也许就是您能拿到的最好的出价。您应该做的，是把每一项条件都仔细看清楚。</p>
+
+              <h3 class="sc-table-h">安省出价中常见的条件</h3>
+              <div class="sc-table-wrap st-label">
+                <table class="oesp-table" tabindex="0">
+                  <thead><tr><th scope="col">条件</th><th scope="col">对作为卖家的您意味着什么</th></tr></thead>
+                  <tbody>
+                    <tr><td>贷款</td><td>买家需要获得按揭贷款批准。请问清楚对方的贷款预批有多可靠。</td></tr>
+                    <tr><td>验房</td><td>买家在验房之后可以退出交易。期限定得短一些，可以降低您的风险。</td></tr>
+                    <tr><td><a href="/chinese/blog/status-certificate-ontario">状况证明</a>（公寓）</td><td>由买家的律师审阅这套公寓的财务和法律文件。</td></tr>
+                    <tr><td>买家出售自己的房产</td><td>风险最高的一种。买家必须先把自己的房子卖掉。请用退出条款来保护自己。</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="sc-source">资料来源：Woitzik Polsinelli LLP，“Escape Clauses in Ontario Real Estate”，2026 年 3 月 30 日；Siskinds LLP 有关定金和条件的文章；查阅于 2026 年 12 月。</p>
+              <p>有了退出条款（escape clause），在条件尚未解除期间，您可以继续推广和出售这套房子。如果收到另一份您可以接受的出价，您就向第一位买家发出通知。对方随后有一段很短的时间，通常是 48 至 72 小时，要么把交易转为无条件，要么放弃交易，让您不再受这份协议约束。</p>
+              <p>定金会怎样处理，您也要心中有数。按照标准条款，如果买家没有在期限之前确认条件已经满足或已被放弃，交易即告无效，定金退还给买家。RECO 建议经纪公司只有在双方共同签署了解除协议（mutual release），或者法院下达命令的情况下，才发放定金。</p>
+              <p>对于每一份附条件出价，请向您的经纪问清楚以下问题：</p>
+              <ul class="bullets">
+                <li>每一项条件的确切截止时间是什么时候？</li>
+                <li>定金有多少，什么时候支付？</li>
+                <li>有没有退出条款，具体如何运作？</li>
+                <li>在条件尚未解除期间，是否继续安排看房？</li>
+              </ul>
+              </div>
+            </details>
+
+            <details class="b60-section-toggle st-toggle" id="compare">
+              <summary class="b60-section-toggle-summary">怎样把几份出价放在一起比较？</summary>
+              <div class="b60-section-body">
+              <p>价格最高的出价，不一定就是最好的出价。请用同样的几项标准来比较每一份出价：价格、定金、条件及其期限、交接日期、包含哪些物品，以及出价的有效期有多长。一份条件干净、资金有保障的出价，往往比一份价格更高却附带一堆条件的出价更能保护您。</p>
+              </div>
+            </details>
+
+            <h2 id="faq" class="st-h">常见问题</h2>
+            <details class="b60-section-toggle st-toggle">
+              <summary class="b60-section-toggle-summary">出价日之前收到抢先出价，我必须接受吗？</summary>
+              <div class="b60-section-body">
+                <p>不必。提前到来的出价如何处理，由您以书面形式决定。您可以选择完全不看这类出价，可以只让经纪告知您有这样的出价，也可以只看符合您所定条件的出价。</p>
+              </div>
+            </details>
+            <details class="b60-section-toggle st-toggle">
+              <summary class="b60-section-toggle-summary">在安省，卖方物业信息声明（SPIS）是必须填写的吗？</summary>
+              <div class="b60-section-body">
+                <p>不是，这份表格可填可不填。但对于您已知的、会使房屋不适合居住或存在危险的隐蔽缺陷，您仍然必须披露。</p>
+              </div>
+            </details>
+            <details class="b60-section-toggle st-toggle">
+              <summary class="b60-section-toggle-summary">买家的出价以卖掉自己的房子为条件，我应该接受吗？</summary>
+              <div class="b60-section-body">
+                <p>只要用退出条款和较短的期限保护好自己，这样的出价是可以考虑的。请让您的经纪和律师审阅条款的具体措辞。</p>
+              </div>
+            </details>
+
+
+            <h2 id="next" class="st-h">下一步该怎么做？</h2>
+            <p>在挂牌之前，请和您的经纪坐下来，把出价方案、对提前出价的指示、房屋布置做到哪一步以及披露事项，都以书面形式确定下来。在压力到来之前做出的决定，几乎总是更好的决定。</p>
+            <p><strong>还有其他问题吗？欢迎<a href="mailto:Info@RealtorPeterLaw.com">发邮件</a>或<a href="tel:+16478888472">给我打电话</a>。</strong></p>
+
+            <p class="legal-note">本文仅为一般性信息，不构成法律建议。披露义务和出价条件属于法律问题，取决于您的房产以及协议的具体措辞。在决定披露哪些内容或接受哪些条件之前，请先咨询安省房地产律师。本文的任何内容均不构成对成交价格或市场结果的预测。</p>
+
+            <div class="seo-tags" role="group" aria-label="关键词">
+              <h2 class="seo-tags-h">关键词</h2>
+              <ul>
+                <li>安省卖房</li>
+                <li>出价日 Offer Night</li>
+                <li>抢先出价 Bully Offer</li>
+                <li>安省提前出价</li>
+                <li>附条件出价</li>
+                <li>房屋布置 Staging</li>
+                <li>安省卖家披露</li>
+                <li>隐蔽缺陷</li>
+                <li>SPIS 安省</li>
+                <li>退出条款</li>
+                <li>多伦多卖房须知</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+
+  <ChineseCTASection heading="正在考虑卖房？" lead="只需 15 分钟电话沟通。跟我说说您的房子和时间安排，我会告诉您，挂牌、出价策略和披露这几件事我会怎样为您规划。" />
+  <ChineseFooter />
+
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(faqLd)} />
+</BaseLayout>
+
+<style>
+  /* Compact drop-down sections: smaller headings, tighter spacing. */
+  .st-toggle { margin: 10px 0; }
+  .st-toggle .b60-section-toggle-summary { font-size: 18px; padding: 13px 18px; }
+  .st-toggle .b60-section-toggle-summary::after { font-size: 22px; }
+  .st-toggle > .b60-section-body { padding: 16px 20px 20px; }
+  .st-toggle .sc-table-h { font-size: 16px; }
+  .prose-body h2.st-h { font-size: 22px; margin: 34px 0 10px; }
+  .sc-table-h { font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; font-weight: 500; font-size: 18px; margin: 18px 0 8px; color: var(--ink); }
+  .sc-table-wrap { max-width: 660px; margin: 0 0 8px; }
+  .sc-table-wrap table { max-width: 660px; }
+  .sc-table-wrap td { white-space: normal; line-height: 1.45; vertical-align: top; }
+  .sc-table-wrap.st-even td { width: 50%; }
+  .sc-table-wrap.st-label td:first-child { width: 24%; }
+  .sc-source { font-size: 13px; font-style: italic; color: var(--ink-mute); margin: 0 0 18px; }
+</style>
+
