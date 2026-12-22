@@ -9,7 +9,7 @@ export const prerender = true;
 
 const publishedDate = '2026-09-08';
 const articleTitle = "Guide du premier acheteur de CONDO (Ontario)";
-const articleDescription = "Acheter votre premier condo en Ontario : certificat d'état, fonds de réserve, frais, assurance, préconstruction et acheteurs internationaux.";
+const articleDescription = "Acheter votre premier condo en Ontario : certificat d'information, fonds de réserve, frais, assurance, préconstruction et acheteurs internationaux.";
 const articleUrl = 'https://www.realtorpeterlaw.com/french/blog/first-time-buyer-guide-condos';
 const enUrl = 'https://www.realtorpeterlaw.com/blog/first-time-buyer-guide-condos';
 
@@ -29,7 +29,7 @@ const jsonLd = {
   dateModified: publishedDate,
   url: articleUrl,
   mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
-  keywords: "premier acheteur de condo Ontario, guide condo Toronto, certificat d'état condo, fonds de réserve cotisation spéciale, frais de copropriété approbation hypothécaire, condo préconstruction Ontario, période de réflexion de 10 jours condo, occupation intérimaire, POTL, condo à bail et coopérative, NRST Ontario acheteur étranger, acheteur international Canada condo",
+  keywords: "premier acheteur de condo Ontario, guide condo Toronto, certificat d'information condo, fonds de réserve cotisation spéciale, frais de copropriété approbation hypothécaire, condo préconstruction Ontario, période de réflexion de 10 jours condo, occupation intérimaire, POTL, condo à bail et coopérative, NRST Ontario acheteur étranger, acheteur international Canada condo",
   translationOfWork: { '@type': 'Article', '@id': enUrl },
 };
 
@@ -68,7 +68,7 @@ const condoIcons = {
       <div class="wrap">
         <div class="eyebrow"><a href="/french/blog" class="back-link"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" style="vertical-align:-1px;margin-right:5px;" aria-hidden="true"><path d="M13 7H1M6 12L1 7l5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Blogue</a> · Guide acheteur · Condos</div>
         <h1>{articleTitle}</h1>
-        <p class="article-lead">Quand vous achetez un condo, vous achetez deux choses : votre unité, et une part de l'immeuble. Vous n'achetez pas seulement un chez-vous, vous rejoignez un syndicat de copropriété et prenez en charge une part de ses factures, de ses règles et de ses problèmes. Ce guide vous montre comment vérifier ce syndicat avant de vous engager.</p>
+        <p class="article-lead">Quand vous achetez un condo, vous achetez deux choses : votre unité, et une part de l'immeuble. Vous n'achetez pas seulement un chez-vous, vous rejoignez une association condominiale et prenez en charge une part de ses factures, de ses règles et de ses problèmes. Ce guide vous montre comment vérifier cette association avant de vous engager.</p>
         <div class="article-byline">
           <span>Par <a href="/french/about">Peter Law</a></span>
           <span class="dot">·</span>
@@ -84,7 +84,7 @@ const condoIcons = {
       <div class="wrap">
         <div class="fh-stats-grid">
           <div class="fh-stat"><div class="fh-stat-num">10 jours</div><div class="fh-stat-label">Période de réflexion</div><div class="fh-stat-sub">Préconstruction seulement</div></div>
-          <div class="fh-stat"><div class="fh-stat-num">100 $</div><div class="fh-stat-label">Plafond du certificat d'état</div><div class="fh-stat-sub">Livré dans les 10 jours</div></div>
+          <div class="fh-stat"><div class="fh-stat-num">100 $</div><div class="fh-stat-label">Plafond du certificat d'information</div><div class="fh-stat-sub">Livré dans les 10 jours</div></div>
           <div class="fh-stat"><div class="fh-stat-num">50 %</div><div class="fh-stat-label">Des frais de copropriété comptent</div><div class="fh-stat-sub">Dans vos ratios hypothécaires</div></div>
           <div class="fh-stat"><div class="fh-stat-num">15–25 ans</div><div class="fh-stat-label">L'âge délicat</div><div class="fh-stat-sub">Les grosses réparations s'y concentrent</div></div>
         </div>
@@ -100,7 +100,7 @@ const condoIcons = {
               <li><a href="#types">Types de condos</a></li>
               <li><a href="#afford">Ce que vous pouvez vous permettre</a></li>
               <li><a href="#programs">Programmes gouvernementaux</a></li>
-              <li><a href="#status">Le certificat d'état</a></li>
+              <li><a href="#status">Le certificat d'information</a></li>
               <li><a href="#reserve">Fonds de réserve &amp; cotisations spéciales</a></li>
               <li><a href="#fees">Frais de copropriété</a></li>
               <li><a href="#parking">Stationnement, casiers &amp; ce que vous possédez</a></li>
@@ -127,12 +127,12 @@ const condoIcons = {
               <div class="fh-house-card">
                 <div class="fh-house-icon" set:html={condoIcons.highrise} />
                 <div class="fh-house-title">Condo standard</div>
-                <p>Immeuble en hauteur ou de faible hauteur. Vous êtes propriétaire de votre unité. Le syndicat de copropriété possède et entretient tout le reste. Le type le plus courant.</p>
+                <p>Immeuble en hauteur ou de faible hauteur. Vous êtes propriétaire de votre unité. L'association condominiale possède et entretient tout le reste. Le type le plus courant.</p>
               </div>
               <div class="fh-house-card">
                 <div class="fh-house-icon" set:html={condoIcons.condotown} />
                 <div class="fh-house-title">Maison de ville en copropriété</div>
-                <p>Vous êtes propriétaire de l'intérieur. Le syndicat s'occupe du toit, des murs extérieurs, de la pelouse et du déneigement. Vous payez des frais mensuels.</p>
+                <p>Vous êtes propriétaire de l'intérieur. L'association condominiale s'occupe du toit, des murs extérieurs, de la pelouse et du déneigement. Vous payez des frais mensuels.</p>
               </div>
               <div class="fh-house-card">
                 <div class="fh-house-icon" set:html={condoIcons.stacked} />
@@ -152,7 +152,7 @@ const condoIcons = {
               <div class="fh-house-card">
                 <div class="fh-house-icon" set:html={condoIcons.vacantland} />
                 <div class="fh-house-title">Condo sur terrain vacant</div>
-                <p>Vous êtes propriétaire du lot et vous construisez ou possédez la maison qui s'y trouve. Les routes et services partagés sont gérés par le syndicat. Courant dans les nouveaux projets résidentiels de banlieue.</p>
+                <p>Vous êtes propriétaire du lot et vous construisez ou possédez la maison qui s'y trouve. Les routes et services partagés sont gérés par l'association condominiale. Courant dans les nouveaux projets résidentiels de banlieue.</p>
               </div>
               <div class="fh-house-card">
                 <div class="fh-house-icon" set:html={condoIcons.leasehold} />
@@ -240,7 +240,7 @@ const condoIcons = {
               <div class="fh-closing-row fh-closing-row-total"><span><strong>= Votre coût mensuel réel</strong></span><span>Calculez-le avant de tomber en amour</span></div>
             </div>
 
-            <p style="margin-top:14px;"><strong>Essayez-le en direct :</strong> <a href="/french/mortgage-calculator">Calculatrice hypothécaire</a> · <a href="/french/rent-vs-buy-calculator">Calculatrice Louer vs Acheter</a>.</p>
+            <p style="margin-top:14px;"><strong>Essayez-le en direct :</strong> <a href="/french/mortgage-calculator">Calculateur hypothécaire</a> · <a href="/french/rent-vs-buy-calculator">Calculateur Louer vs Acheter</a>.</p>
 
             <!-- ============================================================
                  PART 3, PROGRAMS
@@ -262,7 +262,7 @@ const condoIcons = {
               <div class="fh-program-card">
                 <div class="fh-program-tag">Crédit d'impôt</div>
                 <div class="fh-program-title">Crédit d'impôt pour premier acheteur</div>
-                <p><strong>1 500 $</strong> de retour à l'impôt. Petit, mais automatique. Réclamez-le sur votre prochaine déclaration après la clôture.</p>
+                <p><strong>1 500 $</strong> remboursés à l'impôt. Petit, mais automatique. Réclamez-le sur votre prochaine déclaration après la clôture.</p>
               </div>
               <div class="fh-program-card">
                 <div class="fh-program-tag">Remboursement des droits de cession immobilière</div>
@@ -280,14 +280,14 @@ const condoIcons = {
                   <li><strong>Programme temporaire de l'Ontario :</strong> jusqu'à <strong>80 000 $</strong>. La fenêtre actuelle exige que la convention soit signée d'ici le <strong>31 mars 2027</strong>.</li>
                   <li><strong>Plafond combiné :</strong> jusqu'à <strong>130 000 $</strong>.</li>
                 </ul>
-                <p><strong>Les règles de cumul sont complexes.</strong> Demandez à votre avocat et à votre comptable avant de signer quoi que ce soit. Voir aussi le <a href="/french/blog/fthb-rebate">dossier complet sur le remboursement FTHB</a>.</p>
+                <p><strong>Les règles de cumul sont complexes.</strong> Demandez à votre avocat et à votre comptable avant de signer quoi que ce soit. Voir aussi le <a href="/french/blog/fthb-rebate">dossier complet sur le remboursement pour premiers acheteurs</a>.</p>
               </div>
             </details>
 
             <!-- ============================================================
-                 PARTIE 4, CERTIFICAT D'ÉTAT
+                 PARTIE 4, CERTIFICAT D'INFORMATION
                  ============================================================ -->
-            <h2 id="status" style="margin-top:48px;">Partie 4 · Le certificat d'état : ne sautez PAS cette étape</h2>
+            <h2 id="status" style="margin-top:48px;">Partie 4 · Le certificat d'information : ne sautez PAS cette étape</h2>
             <p>Le document le plus important dans un achat de condo.</p>
 
             <div class="fh-formula" style="justify-content: flex-start; flex-wrap: wrap;">
@@ -317,12 +317,12 @@ const condoIcons = {
               <li>Toute <strong>cotisation spéciale</strong> approuvée ou à venir</li>
               <li>La <strong>déclaration, les règlements et les règles</strong></li>
               <li>Le <strong>certificat d'assurance</strong></li>
-              <li>Toute <strong>poursuite judiciaire</strong> impliquant le syndicat</li>
+              <li>Toute <strong>poursuite judiciaire</strong> impliquant l'association condominiale</li>
               <li>Si le propriétaire actuel <strong>doit de l'argent</strong> sur l'unité</li>
             </ul>
 
             <div class="callout" style="border-left: 3px solid var(--ink); padding-left: 22px;">
-              <strong>Votre offre doit être conditionnelle à l'examen du certificat d'état par votre avocat.</strong> Prévoyez assez de jours pour réellement l'obtenir et le lire. C'est exactement pour ça que vous payez un avocat.
+              <strong>Votre offre doit être conditionnelle à l'examen du certificat d'information par votre avocat.</strong> Prévoyez assez de jours pour réellement l'obtenir et le lire. C'est exactement pour ça que vous payez un avocat.
             </div>
 
             <!-- ============================================================
@@ -332,13 +332,13 @@ const condoIcons = {
             <p>Le fonds de réserve est le compte d'épargne de l'immeuble pour les grosses réparations : toit, ascenseurs, fenêtres, garage, chaudières. Chaque propriétaire y contribue par ses frais mensuels.</p>
 
             <div class="callout" style="border-left: 3px solid var(--negative); padding-left: 22px;">
-              <strong>Pourquoi c'est plus important que tout le reste :</strong> si le fonds de réserve est trop petit quand une grosse réparation devient nécessaire, le syndicat facture directement les propriétaires. C'est une <strong>cotisation spéciale</strong>. Elle peut se chiffrer à des milliers, voire des dizaines de milliers de dollars par unité, exigible à court préavis, sans possibilité de s'y soustraire. Si vous êtes propriétaire le jour où elle est imposée, vous la devez.
+              <strong>Pourquoi c'est plus important que tout le reste :</strong> si le fonds de réserve est trop petit quand une grosse réparation devient nécessaire, l'association condominiale facture directement les propriétaires. C'est une <strong>cotisation spéciale</strong>. Elle peut se chiffrer à des milliers, voire des dizaines de milliers de dollars par unité, exigible à court préavis, sans possibilité de s'y soustraire. Si vous êtes propriétaire le jour où elle est imposée, vous la devez.
             </div>
 
             <h3 style="margin-top:22px;">Comment vérifier</h3>
             <ul class="bullets">
               <li>Lisez l'<strong>étude du fonds de réserve</strong>. Elle projette les réparations futures et si le fonds peut les couvrir.</li>
-              <li>Regardez l'<strong>historique des frais</strong>. Des frais qui n'augmentent jamais sont un signal d'alarme, pas un bon signe : les coûts montent, et un syndicat qui refuse d'augmenter les frais sous-finance souvent sa réserve.</li>
+              <li>Regardez l'<strong>historique des frais</strong>. Des frais qui n'augmentent jamais sont un signal d'alarme, pas un bon signe : les coûts montent, et une association condominiale qui refuse d'augmenter les frais sous-finance souvent sa réserve.</li>
               <li>Demandez si des <strong>travaux majeurs</strong> sont prévus dans les cinq prochaines années.</li>
             </ul>
 
@@ -393,7 +393,7 @@ const condoIcons = {
               <div class="fh-program-card">
                 <div class="fh-program-tag">Correct</div>
                 <div class="fh-program-title">Usage exclusif</div>
-                <p>Appartient au syndicat, mais vous seul pouvez l'utiliser. Vous ne pouvez généralement pas le vendre séparément.</p>
+                <p>Appartient à l'association condominiale, mais vous seul pouvez l'utiliser. Vous ne pouvez généralement pas le vendre séparément.</p>
               </div>
               <div class="fh-program-card" style="border-left-color: var(--negative);">
                 <div class="fh-program-tag" style="color: var(--negative);">Risqué</div>
@@ -430,7 +430,7 @@ const condoIcons = {
 
             <div class="fh-before-after" style="grid-template-columns: 1fr 1fr;">
               <div class="fh-ba-col fh-ba-after">
-                <div class="fh-ba-title">La police du syndicat</div>
+                <div class="fh-ba-title">La police de l'association condominiale</div>
                 <ul>
                   <li>Couvre l'immeuble</li>
                   <li>Couvre les aires communes (hall, corridors, ascenseurs, toit)</li>
@@ -450,9 +450,9 @@ const condoIcons = {
 
             <h3 style="margin-top:22px;">Le piège de la franchise</h3>
             <div class="callout" style="border-left: 3px solid var(--negative); padding-left: 22px;">
-              Si un dégât commence dans votre unité, un boyau qui éclate, une baignoire qui déborde, le syndicat peut vous refacturer sa franchise d'assurance. Ces franchises sont souvent de <strong>25 000 $ à 100 000 $, voire plus</strong>.
+              Si un dégât commence dans votre unité, un boyau qui éclate, une baignoire qui déborde, l'association condominiale peut vous refacturer sa franchise d'assurance. Ces franchises sont souvent de <strong>25 000 $ à 100 000 $, voire plus</strong>.
             </div>
-            <p style="margin-top:14px;">Votre police de condo personnelle a besoin d'une couverture spécifique pour ça. C'est habituellement peu coûteux à ajouter. <strong>Demandez-la nommément à votre courtier d'assurance</strong>, et remettez-lui une copie du certificat d'état pour qu'il puisse ajuster le montant.</p>
+            <p style="margin-top:14px;">Votre police de condo personnelle a besoin d'une couverture spécifique pour ça. C'est habituellement peu coûteux à ajouter. <strong>Demandez-la nommément à votre courtier d'assurance</strong>, et remettez-lui une copie du certificat d'information pour qu'il puisse ajuster le montant.</p>
 
             <!-- ============================================================
                  PART 10, RESALE
@@ -478,7 +478,7 @@ const condoIcons = {
               <div class="b60-section-body">
                 <ul class="bullets">
                   <li><strong>Ratio d'ascenseurs.</strong> Trop peu d'ascenseurs pour trop d'unités = de longues attentes tous les jours.</li>
-                  <li><strong>Propreté des aires communes.</strong> Un hall bien entretenu signale généralement un syndicat bien géré.</li>
+                  <li><strong>Propreté des aires communes.</strong> Un hall bien entretenu signale généralement une association condominiale bien gérée.</li>
                   <li><strong>Nombre d'unités à vendre.</strong> Plusieurs en même temps peuvent signaler un problème.</li>
                   <li><strong>Pourcentage de locataires.</strong> Des ratios de locataires très élevés peuvent affecter le financement et l'entretien de l'immeuble.</li>
                   <li><strong>Parlez au concierge ou à un résident.</strong> Ils vous diront des choses qu'aucune inscription ne révèle.</li>
@@ -513,7 +513,7 @@ const condoIcons = {
                 <ul class="bullets">
                   <li><strong>Redevances d'aménagement.</strong> Les frais de clôture d'un condo neuf sont beaucoup plus élevés que pour une revente. Attendez-vous à des redevances d'aménagement et d'éducation, des raccordements aux services publics, l'inscription Tarion, des frais juridiques, au total 3 % à 5 % du prix. <strong>Négociez un plafond sur les redevances d'aménagement</strong> pendant votre période de réflexion de 10 jours. Des redevances non plafonnées peuvent atteindre des dizaines de milliers de dollars. C'est l'une des choses les plus précieuses que votre avocat puisse faire pour vous.</li>
                   <li><strong>Cession.</strong> Vendre votre contrat avant la clôture. Beaucoup de constructeurs la restreignent, exigent des frais élevés, ou l'interdisent carrément. Si la flexibilité compte pour vous, vérifiez cette clause avant de signer.</li>
-                  <li><strong>Le piège de la TVH.</strong> Le remboursement de TVH pour condo neuf s'adresse aux gens qui <em>y emménagent</em>. Si vous achetez avec l'intention d'y habiter puis que vous le louez à la clôture, le remboursement crédité par le constructeur peut être récupéré : vous pourriez devoir une somme importante le jour de la clôture. Il existe un remboursement distinct pour les propriétaires-bailleurs, avec des règles différentes. Ne devinez pas, demandez à votre comptable.</li>
+                  <li><strong>Le piège de la TVH.</strong> Le remboursement de TVH pour condo neuf s'adresse aux gens qui <em>y emménagent</em>. Si vous achetez avec l'intention d'y habiter puis que vous le louez à la clôture, le remboursement crédité par le constructeur peut être récupéré : vous pourriez devoir une somme importante le jour de la clôture. Il existe un remboursement distinct pour les propriétaires de logements locatifs, avec des règles différentes. Ne devinez pas, demandez à votre comptable.</li>
                 </ul>
               </div>
             </details>
@@ -571,7 +571,7 @@ const condoIcons = {
               <li><strong>Représentation juridique.</strong> Engagez un avocat immobilier canadien indépendant du constructeur. Si vous achetez en préconstruction, engagez-en un spécifiquement expérimenté en condos préconstruction.</li>
               <li><strong>Pièces d'identité et vérification d'identité.</strong> En vertu des règles immobilières de l'Ontario, votre courtier doit vérifier votre identité au moyen d'une pièce d'identité émise par un gouvernement. Ayez votre passeport et vos documents d'immigration prêts.</li>
               <li><strong>Gestion immobilière.</strong> Si vous prévoyez louer l'unité depuis l'étranger, budgétez 8 % à 12 % du loyer brut pour un gestionnaire immobilier, et assurez-vous que l'immeuble permet les locations à long terme (plusieurs immeubles les restreignent).</li>
-              <li><strong>Contact d'urgence et adresse postale.</strong> Vous aurez besoin d'une adresse postale canadienne pour les factures d'impôt foncier, les avis du syndicat et la correspondance municipale. Certains gestionnaires immobiliers offrent ce service.</li>
+              <li><strong>Contact d'urgence et adresse postale.</strong> Vous aurez besoin d'une adresse postale canadienne pour les factures d'impôt foncier, les avis de l'association condominiale et la correspondance municipale. Certains gestionnaires immobiliers offrent ce service.</li>
             </ul>
 
             <div class="callout" style="border-left: 3px solid var(--ink); padding-left: 22px;">
@@ -586,12 +586,12 @@ const condoIcons = {
               <li>L'étude du fonds de réserve indique que le fonds est sous-financé</li>
               <li>Une cotisation spéciale approuvée, discutée, ou « à l'étude »</li>
               <li>Des frais de copropriété qui n'ont pas augmenté depuis plusieurs années</li>
-              <li>Des poursuites judiciaires actives impliquant le syndicat</li>
+              <li>Des poursuites judiciaires actives impliquant l'association condominiale</li>
               <li>Des réparations majeures en cours sans plan de financement clair</li>
               <li>Un roulement fréquent des sociétés de gestion immobilière</li>
               <li>Un grand nombre d'unités à vendre en même temps</li>
               <li>Des problèmes connus touchant tout l'immeuble : fuites, revêtement extérieur, membrane du garage, plomberie</li>
-              <li>Toute pression pour <strong>renoncer à la condition du certificat d'état</strong></li>
+              <li>Toute pression pour <strong>renoncer à la condition du certificat d'information</strong></li>
             </ul>
 
             <!-- ============================================================
@@ -599,12 +599,12 @@ const condoIcons = {
                  ============================================================ -->
             <h2 id="mistakes" style="margin-top:48px;">Les 10 erreurs les plus courantes des acheteurs de condo</h2>
             <ol class="bullets" style="list-style: decimal; padding-left: 20px;">
-              <li><strong>Sauter ou bâcler le certificat d'état.</strong> L'erreur la plus coûteuse dans l'achat d'un condo.</li>
+              <li><strong>Sauter ou bâcler le certificat d'information.</strong> L'erreur la plus coûteuse dans l'achat d'un condo.</li>
               <li><strong>Ignorer le fonds de réserve.</strong> Les cotisations spéciales n'ont aucun plafond.</li>
               <li><strong>Oublier que les frais de copropriété réduisent votre approbation hypothécaire.</strong></li>
               <li><strong>Supposer que la place de stationnement ou le casier est inclus.</strong> Confirmez par écrit.</li>
               <li><strong>Ne pas lire les règles.</strong> Puis découvrir l'interdiction des animaux ou du bois franc après la clôture.</li>
-              <li><strong>Acheter sans l'assurance appropriée</strong> pour la franchise du syndicat.</li>
+              <li><strong>Acheter sans l'assurance appropriée</strong> pour la franchise de l'association condominiale.</li>
               <li><strong>Ne pas vérifier ce qui peut être construit à côté.</strong> Les vues ne sont pas protégées.</li>
               <li><strong>Ne pas visiter le soir ou la fin de semaine.</strong></li>
               <li><strong>Traiter la préconstruction comme une revente.</strong> Les frais d'occupation et les redevances prennent les gens par surprise.</li>
@@ -647,9 +647,9 @@ const condoIcons = {
               <summary class="b60-section-toggle-summary">Quand vous faites une offre</summary>
               <div class="b60-section-body">
                 <ul class="fh-check">
-                  <li>Incluez une condition de certificat d'état avec assez de jours</li>
+                  <li>Incluez une condition de certificat d'information avec assez de jours</li>
                   <li>Incluez une condition de financement</li>
-                  <li>Commandez le certificat d'état immédiatement</li>
+                  <li>Commandez le certificat d'information immédiatement</li>
                   <li>Envoyez-le à votre avocat dès qu'il arrive</li>
                 </ul>
               </div>
@@ -659,7 +659,7 @@ const condoIcons = {
               <summary class="b60-section-toggle-summary">Avant de lever vos conditions</summary>
               <div class="b60-section-body">
                 <ul class="fh-check">
-                  <li>L'avocat a examiné et expliqué le certificat d'état</li>
+                  <li>L'avocat a examiné et expliqué le certificat d'information</li>
                   <li>Le fonds de réserve a été examiné</li>
                   <li>Aucune cotisation spéciale en attente</li>
                   <li>Les règles ont été vérifiées par rapport à votre mode de vie réel</li>
@@ -685,7 +685,7 @@ const condoIcons = {
                  DISCLAIMER
                  ============================================================ -->
             <p class="calc-disclaimer" style="margin-top:44px;">
-              <strong>Avis de non-responsabilité.</strong> Je suis un courtier immobilier titulaire d'un permis. Je ne suis PAS courtier hypothécaire, conseiller financier, comptable, avocat, courtier d'assurance, ni inspecteur en bâtiment, et rien dans ce guide ne constitue un conseil hypothécaire, financier, fiscal, juridique ou en assurance. Ce guide est de l'information générale seulement. Ce n'est pas un conseil pour votre situation et ça ne crée pas de relation client. Le droit condominial, les programmes gouvernementaux, les règles fiscales, les règles d'immigration et les échéances de remboursement changent. Chaque immeuble et chaque syndicat sont différents. L'admissibilité à tout ce qui est décrit ici dépend de faits propres à votre situation. Avant de prendre une décision, faites vos propres vérifications diligentes et obtenez des conseils des bons professionnels titulaires d'un permis, un avocat immobilier pour examiner le certificat d'état, la convention d'achat-vente, et toute convention avec un constructeur; un courtier hypothécaire ou un prêteur pour le financement et ce à quoi vous êtes admissible; un comptable ou un fiscaliste pour les questions de CELIAPP, REER, remboursement de TVH, fiscalité transfrontalière et NRST; un inspecteur en bâtiment qualifié pour l'état de l'unité; et un courtier d'assurance pour la couverture dont vous avez réellement besoin, incluant la franchise du syndicat. Ne vous fiez pas à ce guide seul. Vérifiez tout ce qui touche votre argent auprès de quelqu'un de titulaire d'un permis pour vous conseiller à ce sujet.
+              <strong>Avis de non-responsabilité.</strong> Je suis un courtier immobilier titulaire d'un permis. Je ne suis PAS courtier hypothécaire, conseiller financier, comptable, avocat, courtier d'assurance, ni inspecteur en bâtiment, et rien dans ce guide ne constitue un conseil hypothécaire, financier, fiscal, juridique ou en assurance. Ce guide est de l'information générale seulement. Ce n'est pas un conseil pour votre situation et ça ne crée pas de relation client. Le droit condominial, les programmes gouvernementaux, les règles fiscales, les règles d'immigration et les échéances de remboursement changent. Chaque immeuble et chaque association condominiale sont différents. L'admissibilité à tout ce qui est décrit ici dépend de faits propres à votre situation. Avant de prendre une décision, faites vos propres vérifications diligentes et obtenez des conseils des bons professionnels titulaires d'un permis, un avocat immobilier pour examiner le certificat d'information, la convention d'achat-vente, et toute convention avec un constructeur; un courtier hypothécaire ou un prêteur pour le financement et ce à quoi vous êtes admissible; un comptable ou un fiscaliste pour les questions de CELIAPP, REER, remboursement de TVH, fiscalité transfrontalière et NRST; un inspecteur en bâtiment qualifié pour l'état de l'unité; et un courtier d'assurance pour la couverture dont vous avez réellement besoin, incluant la franchise de l'association condominiale. Ne vous fiez pas à ce guide seul. Vérifiez tout ce qui touche votre argent auprès d'une personne autorisée à vous conseiller à ce sujet.
             </p>
 
           </div>

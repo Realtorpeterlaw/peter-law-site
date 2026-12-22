@@ -98,7 +98,7 @@ const hreflangAlternates = [
                 <div class="input-prefix"><input type="text" id="cc-utilities" inputmode="decimal" /></div>
               </div>
               <div class="ac-input-group">
-                <label for="cc-tax">Taxes foncières annuelles <span class="hint">Préremplies à 0,7 % du prix. Utilisez le chiffre de l'inscription si vous l'avez.</span></label>
+                <label for="cc-tax">Impôts fonciers annuels <span class="hint">Préremplis à 0,7 % du prix. Utilisez le chiffre de l'inscription si vous l'avez.</span></label>
                 <div class="input-prefix"><input type="text" id="cc-tax" inputmode="decimal" /></div>
               </div>
               <div class="ac-input-group">
@@ -156,7 +156,7 @@ const hreflangAlternates = [
             <div class="cc-headline">
               <div class="ac-headline-label">Votre coût mensuel estimé</div>
               <div class="cc-headline-value" id="cc-total" data-output>0 $</div>
-              <div class="ac-headline-sub">Tout compris : hypothèque, frais de condo, taxes foncières, services publics et assurance. Exactement <span id="cc-total-cents">0,00 $</span> par mois.</div>
+              <div class="ac-headline-sub">Tout compris : hypothèque, frais de condo, impôts fonciers, services publics et assurance. Exactement <span id="cc-total-cents">0,00 $</span> par mois.</div>
             </div>
 
             <div class="cc-bar" aria-hidden="true">
@@ -176,7 +176,7 @@ const hreflangAlternates = [
             <div class="ac-breakdown cc-breakdown">
               <div class="ac-row"><span><i class="cc-dot cc-bar-pi"></i>Paiement hypothécaire</span><strong id="cc-m-pi">0 $</strong></div>
               <div class="ac-row"><span><i class="cc-dot cc-bar-fee"></i>Frais de condo</span><strong id="cc-m-fee">0 $</strong></div>
-              <div class="ac-row"><span><i class="cc-dot cc-bar-tax"></i>Taxes foncières</span><strong id="cc-m-tax">0 $</strong></div>
+              <div class="ac-row"><span><i class="cc-dot cc-bar-tax"></i>Impôts fonciers</span><strong id="cc-m-tax">0 $</strong></div>
               <div class="ac-row"><span><i class="cc-dot cc-bar-util"></i>Services publics non couverts par les frais</span><strong id="cc-m-util">0 $</strong></div>
               <div class="ac-row"><span><i class="cc-dot cc-bar-ins"></i>Assurance condo</span><strong id="cc-m-ins">0 $</strong></div>
               <div class="ac-row" id="cc-m-park-row" hidden><span><i class="cc-dot cc-bar-park"></i>Location stationnement / casier</span><strong id="cc-m-park">0 $</strong></div>
@@ -191,7 +191,7 @@ const hreflangAlternates = [
               <div class="ac-row" id="cc-c-ltt-tor-row"><span>Droits de cession immobilière de Toronto</span><strong id="cc-c-ltt-tor">0 $</strong></div>
               <div class="ac-row" id="cc-c-rebate-row" hidden><span>Remboursements premier acheteur</span><strong id="cc-c-rebate">0 $</strong></div>
               <div class="ac-row cc-row-edit"><label for="cc-legal">Frais juridiques</label><span class="input-prefix"><input type="text" id="cc-legal" inputmode="decimal" data-default="2000" /></span></div>
-              <div class="ac-row cc-row-edit"><label for="cc-title">Assurance titres, inspection, certificat d'état</label><span class="input-prefix"><input type="text" id="cc-title" inputmode="decimal" data-default="1000" /></span></div>
+              <div class="ac-row cc-row-edit"><label for="cc-title">Assurance titres, inspection, certificat d'information</label><span class="input-prefix"><input type="text" id="cc-title" inputmode="decimal" data-default="1000" /></span></div>
               <div class="ac-row cc-row-edit"><label for="cc-adjust">Ajustements</label><span class="input-prefix"><input type="text" id="cc-adjust" inputmode="decimal" data-default="500" /></span></div>
               <div class="ac-row ac-row-total"><span>Total requis le jour de la clôture</span><strong id="cc-c-total">0 $</strong></div>
             </div>
@@ -243,9 +243,9 @@ const hreflangAlternates = [
     <div class="wrap">
       <div class="prose-body cc-prose">
         <h2>Ce que ce calculateur inclut</h2>
-        <p>La plupart des calculateurs hypothécaires s'arrêtent au paiement hypothécaire. Dans un condo à Toronto, ce chiffre n'est qu'une partie de la facture. Ce calculateur ajoute les frais de condo mensuels, les taxes foncières, les services publics que les frais ne couvrent pas, l'assurance condo et tout stationnement ou casier loué, pour que le chiffre en tête soit ce qui sort vraiment de votre compte chaque mois.</p>
+        <p>La plupart des calculateurs hypothécaires s'arrêtent au paiement hypothécaire. Dans un condo à Toronto, ce chiffre n'est qu'une partie de la facture. Ce calculateur ajoute les frais de condo mensuels, les impôts fonciers, les services publics que les frais ne couvrent pas, l'assurance condo et tout stationnement ou casier loué, pour que le chiffre en tête soit ce qui sort vraiment de votre compte chaque mois.</p>
         <p>L'hypothèque elle-même est calculée à la canadienne : composition semestrielle, mise de fonds minimale fédérale selon le prix, prime d'assurance prêt hypothécaire lorsque la mise de fonds est inférieure à 20 % (surcharge de 30 ans incluse), et TVP ontarienne de 8 % sur cette prime, payée comptant le jour de la clôture plutôt qu'ajoutée à l'hypothèque. Le bloc de clôture montre aussi les droits de cession immobilière de l'Ontario, ceux de la ville de Toronto lorsque le condo est dans la ville, et les remboursements pour premier acheteur sur les deux.</p>
-        <p>Entrez le revenu de votre ménage sous « Préciser cette estimation » et vous verrez aussi vos ratios de coûts d'habitation à côté des chiffres que les prêteurs regardent habituellement. L'outil montre les ratios, pas un verdict : c'est votre prêteur qui décide. Pour les maisons et maisons en rangée, ou pour comparer plusieurs prix à la fois, utilisez le <a href="/french/buy-calculator">BUY Calculateur</a> complet. Si c'est votre premier condo, le <a href="/french/blog/first-time-buyer-guide-condos">Guide d'achat CONDO première fois</a> passe en revue le certificat d'état, le fonds de réserve et les questions à poser avant d'offrir.</p>
+        <p>Entrez le revenu de votre ménage sous « Préciser cette estimation » et vous verrez aussi vos ratios de coûts d'habitation à côté des chiffres que les prêteurs regardent habituellement. L'outil montre les ratios, pas un verdict : c'est votre prêteur qui décide. Pour les maisons et maisons en rangée, ou pour comparer plusieurs prix à la fois, utilisez le <a href="/french/buy-calculator">BUY Calculateur</a> complet. Si c'est votre premier condo, le <a href="/french/blog/first-time-buyer-guide-condos">Guide d'achat CONDO première fois</a> passe en revue le certificat d'information, le fonds de réserve et les questions à poser avant d'offrir.</p>
       </div>
     </div>
   </section>
@@ -273,7 +273,7 @@ const hreflangAlternates = [
       mortgageNote: (base, prem) => `${base} empruntés + prime d\'assurance de ${prem} ajoutée au prêt`,
       mortgageNoteNone: 'Aucune prime d\'assurance (20 % ou plus de mise de fonds).',
       interestNote: (yrs, rate) => `Sur ${yrs} ans à ${rate}, si le taux ne changeait jamais et sans paiement supplémentaire.`,
-      stressNote: (rate, actual) => `Les prêteurs vous qualifient à ${rate} (le plus élevé de votre taux + 2 % ou 5,25 %). Votre paiement réel est de ${actual}.`,
+      stressNote: (rate, actual) => `Les prêteurs vous qualifient à ${rate} (le plus élevé de : votre taux + 2 %, ou 5,25 %). Votre paiement réel est de ${actual}.`,
       gdsText: (gds, guide) => `Vos coûts d\'habitation représentent <strong>${gds}</strong> de votre revenu brut (ABD). Les prêteurs visent généralement ${guide} ou moins.`,
       tdsText: (tds, guide) => `En incluant vos autres dettes, c\'est <strong>${tds}</strong> (ATD). Les prêteurs visent généralement ${guide} ou moins.`,
       ratioNote: 'C\'est votre prêteur qui décide. Ceci est une estimation.',

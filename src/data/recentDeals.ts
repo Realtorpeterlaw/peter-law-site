@@ -66,7 +66,7 @@ export const dealsRaw: DealRaw[] = [
     rent: '$2,500',
     note_en: 'Secured another amazing CORNER unit in the cozy CITY PLACE neighbourhood.',
     note_zh: '又一次为客户在温馨宜居的 CITY PLACE 社区租下一套出色的转角户型。',
-    note_fr: "Autre unité de COIN exceptionnelle sécurisée dans le charmant quartier de CITY PLACE.",
+    note_fr: "Autre unité de COIN exceptionnelle obtenue dans le charmant quartier de CITY PLACE.",
   },
   {
     date: '2026-09-14',
@@ -92,7 +92,7 @@ export const dealsRaw: DealRaw[] = [
     rent: '$1,750',
     note_en: "Another one… Fastest search ever. Secured a unit less than 72 hours! Thank you for the REFERRAL, Nav!",
     note_zh: '又成一单……我经手过最快的一次找房 · 不到 72 小时就租下房子 · 感谢 Nav 的推荐！',
-    note_fr: "Encore une… La recherche la plus rapide à ce jour. Unité sécurisée en moins de 72 heures! Merci pour la RÉFÉRENCE, Nav!",
+    note_fr: "Encore une… La recherche la plus rapide à ce jour. Logement obtenu en moins de 72 heures! Merci pour la RECOMMANDATION, Nav!",
   },
   {
     date: '2026-09-05',
@@ -105,7 +105,7 @@ export const dealsRaw: DealRaw[] = [
     rent: '$1,750',
     note_en: "Brutal market for international students. 10+ viewings, secured a unit within 7 days before occupancy date. Congratulations, your new chapter begins!",
     note_zh: '留学生租房市场竞争异常激烈 · 看房 10+ 次，在入住日期前 7 天内成功租下房子 · 恭喜您开启人生新篇章！',
-    note_fr: "Marché impitoyable pour les étudiants internationaux. 10+ visites, unité sécurisée dans les 7 jours avant la date d'occupation. Félicitations, un nouveau chapitre commence!",
+    note_fr: "Marché impitoyable pour les étudiants internationaux. 10+ visites, logement obtenu dans les 7 jours avant la date d'occupation. Félicitations, un nouveau chapitre commence!",
   },
   {
     date: '2026-08-30',

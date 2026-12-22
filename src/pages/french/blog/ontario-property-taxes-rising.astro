@@ -8,8 +8,8 @@ import CTASection from '../../../components/FrenchCTASection.astro';
 export const prerender = true;
 
 const publishedDate = '2026-07-24';
-const articleTitle = "ONTARIO : taxe foncière en hausse";
-const articleDescription = "Explication en français simple de la raison pour laquelle les taxes foncières dans les villes de l'Ontario grimpent plus vite que la valeur des maisons.";
+const articleTitle = "ONTARIO : impôt foncier en hausse";
+const articleDescription = "Explication en français simple de la raison pour laquelle les impôts fonciers dans les villes de l'Ontario grimpent plus vite que la valeur des maisons.";
 const articleUrl = 'https://www.realtorpeterlaw.com/french/blog/ontario-property-taxes-rising';
 const enUrl = 'https://www.realtorpeterlaw.com/blog/ontario-property-taxes-rising';
 
@@ -28,12 +28,12 @@ const jsonLd = {
   datePublished: publishedDate,
   dateModified: publishedDate,
   mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl },
-  keywords: "taxe foncière Ontario, taxe foncière Toronto, taxe foncière Pickering, taxe foncière Milton, rapport Fraser Institute taxes foncières, taxe municipale Ontario 2026, taxe foncière par personne Ontario, évaluation MPAC 2016, croissance taxe foncière Ontario",
+  keywords: "impôt foncier Ontario, impôt foncier Toronto, impôt foncier Pickering, impôt foncier Milton, rapport Institut Fraser impôts fonciers, taxe municipale Ontario 2026, impôt foncier par personne Ontario, évaluation MPAC 2016, croissance impôt foncier Ontario",
   citation: {
     '@type': 'CreativeWork',
     name: 'Property taxes growing quickly in Ontario municipalities',
     author: 'Livio Di Matteo',
-    publisher: 'Fraser Institute',
+    publisher: 'Institut Fraser',
     datePublished: '2026-06-02',
     url: 'https://www.fraserinstitute.org/',
   },
@@ -111,7 +111,7 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
       <div class="wrap">
         <div class="eyebrow"><a href="/french/blog" class="back-link"><svg width="11" height="11" viewBox="0 0 14 14" fill="none" style="vertical-align:-1px;margin-right:5px;" aria-hidden="true"><path d="M13 7H1M6 12L1 7l5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Blogue</a> · Propriétaires en Ontario · Politique</div>
         <h1>{articleTitle}</h1>
-        <p class="article-lead">Les taxes foncières dans les villes de l'Ontario grimpent plus vite que la valeur des maisons, plus vite que les revenus des familles, et plus vite que l'économie en général. Voici ce que les chiffres disent vraiment, en français simple.</p>
+        <p class="article-lead">Les impôts fonciers dans les villes de l'Ontario grimpent plus vite que la valeur des maisons, plus vite que les revenus des familles, et plus vite que l'économie en général. Voici ce que les chiffres disent vraiment, en français simple.</p>
         <div class="article-byline">
           <span>Par <a href="/french/about">Peter Law</a></span>
           <span class="dot">·</span>
@@ -129,7 +129,7 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
             <h2 class="side-h">Sur cette page</h2>
             <ul>
               <li><a href="#quick">Faits rapides</a></li>
-              <li><a href="#what">Qu'est-ce qu'une taxe foncière?</a></li>
+              <li><a href="#what">Qu'est-ce que l'impôt foncier?</a></li>
               <li><a href="#big">La vue d'ensemble</a></li>
               <li><a href="#chart1">Graphique 1, Qui paie le plus?</a></li>
               <li><a href="#chart2">Graphique 2, Où est la richesse?</a></li>
@@ -144,21 +144,21 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
 
             <div id="quick" class="qf-card">
               <div class="qf-row"><span class="qf-label">Villes en Ontario</span><span class="qf-val">444 municipalités</span></div>
-              <div class="qf-row"><span class="qf-label">Revenus taxe foncière (2015 → 2025)</span><span class="qf-val">19 G$ → 27 G$ (+42 %)</span></div>
+              <div class="qf-row"><span class="qf-label">Revenus impôt foncier (2015 → 2025)</span><span class="qf-val">19 G$ → 27 G$ (+42 %)</span></div>
               <div class="qf-row"><span class="qf-label">Base d'évaluation (par personne, moy. 10 ans)</span><span class="qf-val">+21 %</span></div>
               <div class="qf-row"><span class="qf-label">Facture de taxe (par personne, moy. 10 ans)</span><span class="qf-val">+35 %</span></div>
               <div class="qf-row"><span class="qf-label">Croissance du revenu familial sur la période</span><span class="qf-val">+14 %</span></div>
               <div class="qf-row"><span class="qf-label">Valeurs de maison utilisées pour le calcul</span><span class="qf-val">Figées aux prix de 2016</span></div>
             </div>
 
-            <h2 id="what">Qu'est-ce qu'une taxe foncière?</h2>
-            <p>Une <strong>taxe foncière</strong> est l'argent que votre ville vous facture chaque année pour posséder une maison, un condo ou un terrain. La ville utilise cet argent pour payer des choses comme la collecte des ordures, le déneigement, les routes, les bibliothèques, les parcs, et une partie du budget des services de police et d'incendie.</p>
+            <h2 id="what">Qu'est-ce que l'impôt foncier?</h2>
+            <p>L'<strong>impôt foncier</strong> est l'argent que votre ville vous facture chaque année pour posséder une maison, un condo ou un terrain. La ville utilise cet argent pour payer des choses comme la collecte des ordures, le déneigement, les routes, les bibliothèques, les parcs, et une partie du budget des services de police et d'incendie.</p>
             <p>La facture est calculée avec deux chiffres : <strong>le taux de taxe</strong> (un pourcentage que la ville fixe chaque année) et <strong>la valeur de votre propriété</strong> (appelée l'évaluation). En Ontario, la partie évaluation est un peu bizarre, la valeur utilisée par la province est <strong>figée à la valeur de votre maison en 2016</strong>. Elle n'a pas été mise à jour depuis dix ans. Ça veut dire que la récente flambée immobilière n'est pas dans les chiffres.</p>
 
             <h2 id="big">La vue d'ensemble</h2>
-            <p>L'Ontario a 444 villes et villages. Les taxes foncières sont leur principale source de revenus, <strong>44,1 % de ce qu'ils collectent chaque année</strong>. Sur les dix dernières années, cet argent a beaucoup augmenté :</p>
+            <p>L'Ontario a 444 villes et villages. Les impôts fonciers sont leur principale source de revenus, <strong>44,1 % de ce qu'ils collectent chaque année</strong>. Sur les dix dernières années, cet argent a beaucoup augmenté :</p>
             <ul>
-              <li>En <strong>2015</strong>, les villes de l'Ontario ont collecté environ <strong>19 milliards de dollars</strong> en taxes foncières.</li>
+              <li>En <strong>2015</strong>, les villes de l'Ontario ont collecté environ <strong>19 milliards de dollars</strong> en impôts fonciers.</li>
               <li>En <strong>2025</strong>, elles ont collecté environ <strong>27 milliards de dollars</strong>.</li>
               <li>C'est un <strong>bond de 42 %</strong> en dix ans.</li>
             </ul>
@@ -189,7 +189,7 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
                   </div>
                 ))}
               </div>
-              <p class="chart-note">Source : Rapport municipal BMA 2025 via Fraser Institute. Barres à l'échelle de 2 500 $ max.</p>
+              <p class="chart-note">Source : Rapport municipal BMA 2025 via l'Institut Fraser. Barres à l'échelle de 2 500 $ max.</p>
             </figure>
             <p><strong>Ce que ça dit :</strong> si vous habitez Pickering, votre ville prend environ <strong>2 300 $ par personne</strong> en moyenne, en taxe municipale. Si vous habitez Milton, elle prend environ <strong>1 230 $</strong>. Même province, environ le double de facture.</p>
 
@@ -218,7 +218,7 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
                   </div>
                 ))}
               </div>
-              <p class="chart-note">Source : Rapport municipal BMA 2025 via Fraser Institute. Barres à l'échelle de 300 000 $ max.</p>
+              <p class="chart-note">Source : Rapport municipal BMA 2025 via l'Institut Fraser. Barres à l'échelle de 300 000 $ max.</p>
             </figure>
             <p><strong>Ce que ça dit :</strong> Richmond Hill a plus de <strong>quatre fois</strong> la valeur imposable par personne comparée à Windsor. Pourtant, comme le montre le graphique 1, la facture par personne de Windsor n'est pas quatre fois plus basse. Quelque chose d'autre se passe.</p>
 
@@ -236,13 +236,13 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
                   </div>
                 ))}
               </div>
-              <p class="chart-note">Source : Rapport municipal BMA 2025, Statistique Canada, via analyse du Fraser Institute. Barres à l'échelle de +40 % max.</p>
+              <p class="chart-note">Source : Rapport municipal BMA 2025, Statistique Canada, via analyse de l'Institut Fraser. Barres à l'échelle de +40 % max.</p>
             </figure>
             <p><strong>Ce que ça dit :</strong> la facture par personne grimpe <strong>plus vite que tout le reste</strong>. Plus vite que la population. Plus vite que la valeur des propriétés taxées. Et beaucoup plus vite que ce que les familles gagnent.</p>
             <p>En termes simples : <strong>le gâteau grossit, mais la part que chaque personne paie grossit encore plus vite</strong>.</p>
 
             <h2 id="why">Pourquoi ça arrive?</h2>
-            <p>Le rapport du Fraser Institute propose quelques raisons. En termes simples :</p>
+            <p>Le rapport de l'Institut Fraser propose quelques raisons. En termes simples :</p>
             <ul>
               <li><strong>La province donne moins d'argent aux villes qu'avant</strong>, donc les villes vous facturent plus pour combler la différence.</li>
               <li><strong>Tout coûte plus cher après la pandémie.</strong> Réparer une route, faire fonctionner un centre récréatif ou payer un pompier coûte plus cher.</li>
@@ -255,22 +255,22 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
               <summary>Ce que ça veut dire pour vous</summary>
               <div class="means-body">
                 <div class="callout">
-                  <strong>Si vous êtes déjà propriétaire :</strong> la taxe foncière est un vrai coût récurrent qui augmente presque chaque année. Prévoyez-le au budget. Si vous achetez, demandez la facture de l'année en cours, pas juste celle d'il y a deux ans.
+                  <strong>Si vous êtes déjà propriétaire :</strong> l'impôt foncier est un vrai coût récurrent qui augmente presque chaque année. Prévoyez-le au budget. Si vous achetez, demandez la facture de l'année en cours, pas juste celle d'il y a deux ans.
                 </div>
                 <div class="callout">
-                  <strong>Si vous achetez :</strong> ne regardez pas juste le prix. Une maison moins chère dans une ville à taxe par personne élevée (comme Pickering, Whitby, Sudbury) peut finir par coûter plus par mois qu'une maison un peu plus chère dans une ville à taux plus bas (Milton, Brampton, Kitchener). J'inclus la taxe foncière dans les scénarios que je fais pour mes clients.
+                  <strong>Si vous achetez :</strong> ne regardez pas juste le prix. Une maison moins chère dans une ville à taxe par personne élevée (comme Pickering, Whitby, Sudbury) peut finir par coûter plus par mois qu'une maison un peu plus chère dans une ville à taux plus bas (Milton, Brampton, Kitchener). J'inclus l'impôt foncier dans les scénarios que je fais pour mes clients.
                 </div>
                 <div class="callout">
-                  <strong>Si vous louez :</strong> les propriétaires transfèrent la hausse de la taxe foncière au loyer, mais lentement et sous les règles du contrôle des loyers (la ligne directrice de l'Ontario est fixée chaque année). C'est une des raisons discrètes pour lesquelles le loyer monte même sans changement de bail.
+                  <strong>Si vous louez :</strong> les propriétaires transfèrent la hausse de l'impôt foncier au loyer, mais lentement et en vertu des règles du contrôle des loyers (la ligne directrice de l'Ontario est fixée chaque année). C'est une des raisons discrètes pour lesquelles le loyer monte même sans changement de bail.
                 </div>
                 <div class="callout">
-                  <strong>Si vous votez :</strong> les élections municipales ont lieu cet automne. La taxe foncière est <em>le</em> levier que le conseil municipal peut actionner. Demandez aux candidats ce qu'ils veulent faire de votre facture.
+                  <strong>Si vous votez :</strong> les élections municipales ont lieu cet automne. L'impôt foncier est <em>le</em> levier que le conseil municipal peut actionner. Demandez aux candidats ce qu'ils veulent faire de votre facture.
                 </div>
               </div>
             </details>
 
             <h2 id="disclaimer">Avis</h2>
-            <p style="font-size: 13.5px; color: var(--ink-mute); line-height: 1.6; border-top: 1px dashed var(--rule); padding-top: 16px; font-style: italic;">Cet article résume et reformule en français simple un commentaire intitulé <em>« Property taxes growing quickly in Ontario municipalities »</em> par Livio Di Matteo, professeur d'économie à l'Université Lakehead, publié par le Fraser Institute le 2 juin 2026. Tous les chiffres, pourcentages et données par ville proviennent de ce rapport et du Rapport municipal BMA 2025 qu'il cite. La formulation et l'analyse dans ce billet sont le résumé de Peter Law écrit pour un lecteur général, ce ne sont pas des citations directes et ne devraient pas être traitées comme telles. Rien dans cet article n'est un avis juridique, fiscal ou financier, et Peter Law est un courtier immobilier inscrit (RECO), pas un fiscaliste. Les taux de taxe foncière, les règles d'évaluation et les budgets municipaux changent chaque année; consultez toujours les renseignements à jour sur le site Web de votre municipalité ou auprès d'un conseiller fiscal autorisé avant de prendre une décision basée sur ce contenu. Sources : Fraser Institute (fraserinstitute.org), Rapport municipal BMA 2025.</p>
+            <p style="font-size: 13.5px; color: var(--ink-mute); line-height: 1.6; border-top: 1px dashed var(--rule); padding-top: 16px; font-style: italic;">Cet article résume et reformule en français simple un commentaire intitulé <em>« Property taxes growing quickly in Ontario municipalities »</em> par Livio Di Matteo, professeur d'économie à l'Université Lakehead, publié par l'Institut Fraser le 2 juin 2026. Tous les chiffres, pourcentages et données par ville proviennent de ce rapport et du Rapport municipal BMA 2025 qu'il cite. La formulation et l'analyse dans ce billet sont le résumé de Peter Law écrit pour un lecteur général, ce ne sont pas des citations directes et ne devraient pas être traitées comme telles. Rien dans cet article n'est un avis juridique, fiscal ou financier, et Peter Law est un courtier immobilier inscrit (RECO), pas un fiscaliste. Les taux d'impôt foncier, les règles d'évaluation et les budgets municipaux changent chaque année; consultez toujours les renseignements à jour sur le site Web de votre municipalité ou auprès d'un conseiller fiscal autorisé avant de prendre une décision basée sur ce contenu. Sources : Institut Fraser (fraserinstitute.org), Rapport municipal BMA 2025.</p>
 
           </div>
         </div>
@@ -278,7 +278,7 @@ function fmt(n: number): string { return n.toLocaleString('fr-CA'); }
     </section>
   </article>
 
-  <CTASection heading="Vous achetez ou louez dans une ville précise?" lead="Parlez-moi des quartiers que vous considérez. J'inclus la taxe foncière et les coûts de possession mensuels dans chaque scénario que je fais pour un client, la sélection que vous obtenez tient donc déjà compte de ce que chaque ville coûte vraiment pour y vivre." />
+  <CTASection heading="Vous achetez ou louez dans une ville précise?" lead="Parlez-moi des quartiers que vous considérez. J'inclus l'impôt foncier et les coûts de possession mensuels dans chaque scénario que je fais pour un client, la sélection que vous obtenez tient donc déjà compte de ce que chaque ville coûte vraiment pour y vivre." />
   <Footer />
 
   <style>
