@@ -1714,47 +1714,6 @@ html[data-theme="dark"] .theme-toggle-icon-moon {
    explicit dark treatment.
    ============================================================ */
 
-/* Rent-control calculator — hardcoded light-mode surfaces */
-html[data-theme="dark"] .rcc {
-  background: var(--surface);
-  border-color: var(--rule);
-}
-html[data-theme="dark"] .rcc-input-prefix {
-  background: var(--bg-warm);
-  border-color: var(--rule);
-}
-html[data-theme="dark"] .rcc-input-prefix:focus-within {
-  border-color: var(--accent);
-}
-html[data-theme="dark"] .rcc-input-prefix input {
-  color: var(--ink);
-  background: transparent;
-}
-html[data-theme="dark"] .rcc-input-prefix > span {
-  color: var(--ink-mute);
-}
-html[data-theme="dark"] .rcc-out-card {
-  background: var(--bg-warm);
-  border-color: var(--rule);
-}
-html[data-theme="dark"] .rcc-out-primary {
-  background: var(--callout-warn);
-  border-color: var(--accent);
-}
-html[data-theme="dark"] .rcc-out-value {
-  color: var(--ink);
-}
-html[data-theme="dark"] .rcc-fine {
-  color: var(--ink-mute);
-  border-top-color: var(--rule);
-}
-html[data-theme="dark"] .rcc h2 {
-  color: var(--ink);
-}
-html[data-theme="dark"] .rcc-field label {
-  color: var(--ink);
-}
-
 /* Mortgage-calculator explainer collapsible — hardcoded #fafaf7 background */
 html[data-theme="dark"] .mc-explainer,
 html[data-theme="dark"] .mc-explainer.mc-collapsible {
@@ -2655,10 +2614,6 @@ html[data-theme="dark"] .ltt-total {
   footer .foot-col a { display: inline-block; padding: 4px 0; }
 }
 
-/* 6) Rent Control calculator grid blowout on phones */
-@media (max-width: 780px) { .rcc-grid { grid-template-columns: minmax(0, 1fr); } }
-.rcc-grid > *, .rcc-inputs > *, .rcc-outputs > *, .rcc-field, .rcc-input-prefix { min-width: 0; }
-.rcc-input-prefix input { min-width: 0; width: 100%; }
 
 /* 7) Very small phones (320-360px) */
 @media (max-width: 700px) {

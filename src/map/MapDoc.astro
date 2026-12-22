@@ -30,6 +30,7 @@ const S = {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{S.title}</title>
 <meta name="robots" content="noindex, follow">
+<meta name="description" content={S.title}>
 <meta name="theme-color" content="#16202b">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -38,6 +39,7 @@ const S = {
 <link rel="stylesheet" href={mapCss}>
 </head>
 <body>
+<h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:-1px;padding:0;border:0">{S.title}</h1>
 <div class="top"><b>{S.top}</b><a href={S.back}><span aria-hidden="true">&larr; </span>{S.backTxt}<span class="top-long">{S.backLong}</span></a></div>
 <div class="stage">
   <div id="map" role="region" aria-label={S.mapAria}></div>

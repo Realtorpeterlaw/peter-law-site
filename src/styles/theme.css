@@ -433,11 +433,6 @@ html[data-theme="dark"] .blog-card-glow { animation-name: blog-aura-dark !import
 .rc-meter-tick { background: var(--dim); }
 .rc-hint-note { border-left-color: var(--peri) !important; }
 
-/* Rent-control calculator */
-.rcc, .rcc-out-card, .rcc-input-prefix { background: var(--paper) !important; background-image: none !important; border-color: var(--rule) !important; }
-.rcc-out-primary, html[data-theme="dark"] .rcc-out-primary { background: var(--surface) !important; background-image: none !important; }
-.rcc-fine { border-color: var(--rule); }
-
 /* Rental tour videos: frames stay black (video), text and play button from tokens */
 .tour-play-hint { color: var(--band-dim); }
 .tour-play-icon { background: var(--btn-fg); color: var(--btn-bg); box-shadow: none; }
@@ -606,3 +601,7 @@ html details:is(.b60-section-toggle, .b60-change, .means-collapse, .cc-details, 
 html details:is(.b60-section-toggle, .b60-change, .means-collapse, .cc-details, .mc-collapsible)[open] { border: 0 !important; }
 /* These two had a page-coloured background and relied on the outline to be seen; give them the same grey panel as the other drop-downs. */
 html details:is(.mc-collapsible, .means-collapse) { background: var(--surface) !important; }
+
+/* Small text and tap targets: table headings and meter labels at 11px minimum; tour links tall enough to tap. */
+.oesp-table th, .rc-meter-tick-label { font-size: 11px; }
+.tour-cta { min-height: 32px; }
