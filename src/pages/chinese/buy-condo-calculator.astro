@@ -114,11 +114,11 @@ const hreflangAlternates = [
                 <div class="input-prefix"><input type="text" id="cc-parking-cost" inputmode="decimal" data-default="200" /></div>
               </div>
               <div class="ac-input-group">
-                <label for="cc-locker">储物柜</label>
+                <label for="cc-locker">储物间</label>
                 <select id="cc-locker"><option value="none">无</option><option value="owned">自有（已含在房价内）</option><option value="rented">按月租用</option></select>
               </div>
               <div class="ac-input-group" id="cc-locker-cost-wrap" hidden>
-                <label for="cc-locker-cost">储物柜月租</label>
+                <label for="cc-locker-cost">储物间月租</label>
                 <div class="input-prefix"><input type="text" id="cc-locker-cost" inputmode="decimal" data-default="50" /></div>
               </div>
               <div class="ac-input-group ac-checkbox-group">
@@ -179,7 +179,7 @@ const hreflangAlternates = [
               <div class="ac-row"><span><i class="cc-dot cc-bar-tax"></i>地税</span><strong id="cc-m-tax">$0</strong></div>
               <div class="ac-row"><span><i class="cc-dot cc-bar-util"></i>管理费未包含的水电燃气费</span><strong id="cc-m-util">$0</strong></div>
               <div class="ac-row"><span><i class="cc-dot cc-bar-ins"></i>公寓保险</span><strong id="cc-m-ins">$0</strong></div>
-              <div class="ac-row" id="cc-m-park-row" hidden><span><i class="cc-dot cc-bar-park"></i>车位 / 储物柜租金</span><strong id="cc-m-park">$0</strong></div>
+              <div class="ac-row" id="cc-m-park-row" hidden><span><i class="cc-dot cc-bar-park"></i>车位 / 储物间租金</span><strong id="cc-m-park">$0</strong></div>
               <div class="ac-row ac-row-total"><span>每月合计</span><strong id="cc-m-total">$0</strong></div>
             </div>
 
@@ -243,7 +243,7 @@ const hreflangAlternates = [
     <div class="wrap">
       <div class="prose-body cc-prose">
         <h2>这个计算器包含哪些内容</h2>
-        <p>大多数房贷计算器只算到房贷月供为止。但在多伦多买公寓，这个数字只是全部开支的一部分。本计算器还加入了每月管理费、地税、管理费未包含的水电燃气费、公寓保险，以及租用车位或储物柜的费用，因此顶部显示的数字，就是每月真正从您账户里支出的金额。</p>
+        <p>大多数房贷计算器只算到房贷月供为止。但在多伦多买公寓，这个数字只是全部开支的一部分。本计算器还加入了每月管理费、地税、管理费未包含的水电燃气费、公寓保险，以及租用车位或储物间的费用，因此顶部显示的数字，就是每月真正从您账户里支出的金额。</p>
         <p>房贷本身按加拿大的规则计算：半年复利、联邦规定的最低首付、首付低于 20% 时的违约保险保费（含 30 年摊还期的附加保费），以及按该保费 8% 征收的安省销售税。这笔税须在交接当天以现金支付，不能并入房贷。交接现金部分还列出了安省土地转让税、公寓位于多伦多市内时的市级土地转让税，以及这两项税的首次购房者退税。</p>
         <p>在“细化估算”中填入家庭收入，还可以看到您的住房成本比率，以及贷款机构通常参考的标准。本工具只显示比率，不下结论：最终决定权在您的贷款机构。如果您看的是独立屋或镇屋，或者想同时比较几个价位，请使用完整版<a href="/chinese/buy-calculator">购房计算器</a>。如果这是您的第一套公寓，<a href="/chinese/blog/first-time-buyer-guide-condos">首次购房指南：公寓篇</a>会带您了解状况证明、储备金，以及出价前应该问清的问题。</p>
       </div>
@@ -281,7 +281,7 @@ const hreflangAlternates = [
       sqftSummary: (sf, p, fee) => `${sf} 平方英尺：每平方英尺 ${p}，管理费每平方英尺每月 ${fee}`,
       summary: (r, money, pct) => [
         `房价 ${money(r.inputs.price, 0)}，首付 ${money(r.inputs.down, 0)}（${pct(r.inputs.downPct, 1)}），利率 ${pct(r.inputs.ratePct)}，${r.inputs.amort} 年`,
-        `房贷 ${money(r.monthly.pAndI)} + 管理费 ${money(r.monthly.condoFee)} + 地税 ${money(r.monthly.propertyTax)} + 水电燃气费 ${money(r.monthly.utilities)} + 保险 ${money(r.monthly.insurance)} + 车位/储物柜 ${money(r.monthly.parkingRent + r.monthly.lockerRent)} = 每月 ${money(r.monthly.total)}`,
+        `房贷 ${money(r.monthly.pAndI)} + 管理费 ${money(r.monthly.condoFee)} + 地税 ${money(r.monthly.propertyTax)} + 水电燃气费 ${money(r.monthly.utilities)} + 保险 ${money(r.monthly.insurance)} + 车位/储物间 ${money(r.monthly.parkingRent + r.monthly.lockerRent)} = 每月 ${money(r.monthly.total)}`,
         `交接：首付 ${money(r.closing.down)} + 保费 PST ${money(r.closing.premiumPST)} + 土地转让税 ${money(r.closing.ltt.total)} + 律师/产权/调整 ${money(r.closing.legal + r.closing.titleEtc + r.closing.adjustments)} = ${money(r.closing.total)}`,
         `压力测试 ${pct(r.mortgage.stressRate)} = 每月 ${money(r.mortgage.stressPayment)}` + (r.ratios ? `；GDS ${pct(r.ratios.gds, 0)}，TDS ${pct(r.ratios.tds, 0)}` : ''),
       ].join(' | '),
