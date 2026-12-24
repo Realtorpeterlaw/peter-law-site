@@ -858,3 +858,8 @@ ul.condos li:focus-visible,.views button:focus-visible,.layers summary:focus-vis
 .sheet a:focus-visible{outline:3px solid #2a56b0;outline-offset:2px}
 @media (max-width:980px){.sheet{left:10px;right:10px;max-width:none;margin:0;z-index:1150}}
 @media (max-width:720px){.sheet{top:56px;left:0;right:0;bottom:0;border-radius:2px 2px 0 0}.sheet h2{font-size:18px}}
+.sh-by{margin:-8px 0 14px;font-size:13px;color:#5d6976}
+.sh-stats.sh-prime{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px;background:#16202b;border-color:#16202b}
+.sh-stats.sh-prime div{background:#16202b;color:#fff;padding:12px 12px}
+.sh-stats.sh-prime small{color:#b9c4cf}
+.sh-stats.sh-prime b{font-size:20px;line-height:1.15}.sh-stats.sh-prime b small{display:inline;font-size:11.5px;letter-spacing:0;text-transform:none;font-weight:400;color:#b9c4cf}

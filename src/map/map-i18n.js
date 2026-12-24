@@ -5,6 +5,7 @@ const L0=(document.documentElement.lang||"en").slice(0,2).toLowerCase();
 export const LANG=L0==="zh"?"zh":L0==="fr"?"fr":"en";
 
 const EN={
+  shAge:"Building age",shSuites:"Suites",shStoreys:"Storeys",shYrs:(n,y)=>(n<1?"New":n+(n===1?" yr":" yrs"))+" <small>("+y+")</small>",shBy:b=>"by "+b,
   shType:"Type",shDistrict:"District",shSubway:"Subway",shStatus:"Status",shAbout:"About",shGuide:"Nearby guide",
   shSubwayH:"Subway stations",shGroceryH:"Groceries",shSchoolsH:"Schools",shPubK8:"Public \u00b7 K-8",shPub912:"Public \u00b7 9-12",shPrivate:"Private",
   shWalk:m=>m+" min walk",shKm:k=>k+" km",shLine:n=>"Line "+n,shGmaps:"Open in Google Maps",shApprox:"Map position is approximate.",
@@ -60,6 +61,7 @@ const EN={
 };
 
 const ZH={
+  shAge:"楼龄",shSuites:"总户数",shStoreys:"楼层数",shYrs:(n,y)=>(n<1?"新楼":n+" 年")+" <small>（"+y+" 年建成）</small>",shBy:b=>"开发商："+b,
   shType:"类型",shDistrict:"区域",shSubway:"地铁",shStatus:"状态",shAbout:"简介",shGuide:"周边指南",
   shSubwayH:"地铁站",shGroceryH:"超市",shSchoolsH:"学校",shPubK8:"公立 \u00b7 K-8",shPub912:"公立 \u00b7 9-12",shPrivate:"私立",
   shWalk:m=>"步行 "+m+" 分钟",shKm:k=>k+" 公里",shLine:n=>n+" 号线",shGmaps:"在 Google 地图中打开",shApprox:"地图位置为大致位置。",
@@ -116,6 +118,7 @@ const ZH={
 };
 
 const FR={
+  shAge:"\u00c2ge de l\u2019immeuble",shSuites:"Logements",shStoreys:"\u00c9tages",shYrs:(n,y)=>(n<1?"Neuf":n+(n===1?" an":" ans"))+" <small>("+y+")</small>",shBy:b=>"par "+b,
   shType:"Type",shDistrict:"Secteur",shSubway:"M\u00e9tro",shStatus:"\u00c9tat",shAbout:"\u00c0 propos",shGuide:"Guide du quartier",
   shSubwayH:"Stations de m\u00e9tro",shGroceryH:"\u00c9piceries",shSchoolsH:"\u00c9coles",shPubK8:"Publique \u00b7 M-8",shPub912:"Publique \u00b7 9-12",shPrivate:"Priv\u00e9e",
   shWalk:m=>m+" min \u00e0 pied",shKm:k=>String(k).replace(".",",")+" km",shLine:n=>"Ligne "+n,shGmaps:"Ouvrir dans Google Maps",shApprox:"Position approximative sur la carte.",

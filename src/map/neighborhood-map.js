@@ -4,7 +4,7 @@
 import L from "leaflet";
 /* Map camera speed follows the site motion token --dur-slow (400ms) */
 const DUR_SLOW=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-slow'))||400)/1000;
-import {DISTRICTS,AGENT,DIST,COMM,DLABEL,STATIONS,PINS,REGIONS,STREETS,NEARBY,UNIS,GROCERY,SCHOOLS,MALLS} from "./neighborhood-data.js";
+import {DISTRICTS,AGENT,DIST,COMM,DLABEL,STATIONS,PINS,REGIONS,STREETS,NEARBY,UNIS,GROCERY,SCHOOLS,MALLS,FACTS} from "./neighborhood-data.js";
 import {T,ALIAS,ALIAS_OPTS,dName,spotLine} from "./map-i18n.js";
 
 const TYPE=T.types;
@@ -473,8 +473,11 @@ function sheetShow(id,i){
   const subs=shNear(STATIONS,ll,3,2.5,s=>[s[1],s[2]]),gro=shNear(GROCERY,ll,3,2,g=>[g[1],g[2]]),w=subs[0];
   shShown=[id,i];
   const stat=(l,v)=>'<div><small>'+l+'</small><b>'+v+'</b></div>';
+  const fx=cs.map(c=>FACTS[c[1].toLowerCase()]).find(Boolean)||[0,0,0,""],age=fx[2]?Math.max(0,new Date().getFullYear()-fx[2]):-1,NA="\u2014";
   let h='<p class="sh-addr">'+esc(addr)+'<br><span>'+esc(dName(id,d.name))+' \u00b7 Toronto</span></p>'
    +'<h2>'+esc(name)+'</h2>'
+   +(fx[3]?'<p class="sh-by">'+esc(T.shBy(fx[3]))+'</p>':'')
+   +(fx[0]||fx[1]||fx[2]?'<div class="sh-stats sh-prime">'+stat(T.shAge,fx[2]?T.shYrs(age,fx[2]):NA)+stat(T.shSuites,fx[1]?fx[1].toLocaleString("en-CA"):NA)+stat(T.shStoreys,fx[0]||NA)+'</div>':'')
    +'<div class="sh-stats">'+stat(T.shType,esc(T.kind[kind]))+stat(T.shDistrict,id)+stat(T.shSubway,w?esc(shDist(w.k)):"\u2014")+(pre?stat(T.shStatus,esc(preWhen(pre).replace(/^\s*\u00b7\s*/,"")||T.preCon)):"")+'</div>'
    +'<h3>'+T.shAbout+'</h3><p class="sh-about">'+esc(T.shAboutTxt(name,addr,dName(id,d.name),id,kind,w?T.station(w.x[0]):"",w?shDist(w.k):""))+(p[2]?'':' <em>'+esc(T.shApprox)+'</em>')+'</p>'
    +'<p class="sh-map"><a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(cs[0][1].split(/\s*&\s*|\s*;\s*/)[0].replace(/^(\d+)\s*-\s*\d+\s/,"$1 ")+", Toronto, ON")+'" target="_blank" rel="noopener noreferrer">'+T.shGmaps+' <span aria-hidden="true">\u2197</span></a></p>'
