@@ -475,7 +475,6 @@ function unpick(){hot(null);glowClear();$("panel").classList.remove("open","mini
    clicking the bar brings the full panel back exactly where it was. */
 $("pmin").onclick=()=>{$("panel").classList.add("mini");$("pbar").focus({preventScroll:true})};
 $("pbar").onclick=()=>{$("panel").classList.remove("mini");$("pmin").focus({preventScroll:true})};
-$("close").onclick=()=>{unpick();map.getContainer().focus({preventScroll:true})};
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("panel").classList.contains("open")&&!e.defaultPrevented){unpick();map.getContainer().focus({preventScroll:true})}});
 map.on("click",()=>{if(stick)hot(null)});
 
