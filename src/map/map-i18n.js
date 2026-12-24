@@ -5,6 +5,14 @@ const L0=(document.documentElement.lang||"en").slice(0,2).toLowerCase();
 export const LANG=L0==="zh"?"zh":L0==="fr"?"fr":"en";
 
 const EN={
+  shType:"Type",shDistrict:"District",shSubway:"Subway",shStatus:"Status",shAbout:"About",shGuide:"Nearby guide",
+  shSubwayH:"Subway stations",shGroceryH:"Groceries",shSchoolsH:"Schools",shPubK8:"Public \u00b7 K-8",shPub912:"Public \u00b7 9-12",shPrivate:"Private",
+  shWalk:m=>m+" min walk",shKm:k=>k+" km",shLine:n=>"Line "+n,shGmaps:"Open in Google Maps",shApprox:"Map position is approximate.",
+  shAboutTxt:(n,a,dn,id,k,st,w)=>n+" is a "+({pre:"pre-construction condominium",loft:"loft building",condo:"condominium"}[k])+" at "+a+", in Toronto's "+dn+" district ("+id+")."+(st?" The nearest subway is "+st+", about "+w.replace(" walk","")+" on foot.":""),
+  shNoSubway:"No subway station within 2.5 km.",shNoGrocery:"No grocery store mapped within 2 km.",shNoSchools:"No school mapped within 3 km.",shLoading:"Loading schools\u2026",shSchoolsFail:"Schools could not be loaded just now.",
+  shSchoolNote:"Nearest schools, not attendance boundaries. Confirm the catchment with the school board.",
+  shAsk:n=>"Questions about "+n+"?",
+  shFine:"Walking times are estimates from map positions. Stores and schools can change; verify before you decide.",
   types:{park:"Parks & outdoors",shop:"Shopping",culture:"Arts & culture",food:"Food & drink",sport:"Sport & recreation",landmark:"Landmark"},
   kind:{pre:"Pre-construction",loft:"Loft",condo:"Condo"},
   walk:(m,s)=>'About '+m+' min walk to '+s+' station',
@@ -52,6 +60,14 @@ const EN={
 };
 
 const ZH={
+  shType:"类型",shDistrict:"区域",shSubway:"地铁",shStatus:"状态",shAbout:"简介",shGuide:"周边指南",
+  shSubwayH:"地铁站",shGroceryH:"超市",shSchoolsH:"学校",shPubK8:"公立 \u00b7 K-8",shPub912:"公立 \u00b7 9-12",shPrivate:"私立",
+  shWalk:m=>"步行 "+m+" 分钟",shKm:k=>k+" 公里",shLine:n=>n+" 号线",shGmaps:"在 Google 地图中打开",shApprox:"地图位置为大致位置。",
+  shAboutTxt:(n,a,dn,id,k,st,w)=>n+" 位于 "+a+"，属于多伦多"+dn+"（"+id+" 区），是一"+({pre:"个楼花项目",loft:"栋 Loft 公寓",condo:"栋公寓"}[k])+"。"+(st?"最近的地铁站是 "+st+"，"+w+"左右。":""),
+  shNoSubway:"2.5 公里内没有地铁站。",shNoGrocery:"2 公里内没有已标注的超市。",shNoSchools:"3 公里内没有已标注的学校。",shLoading:"正在加载学校\u2026",shSchoolsFail:"学校信息暂时无法加载。",
+  shSchoolNote:"以上为距离最近的学校，并非学区划分。具体学区请向教育局确认。",
+  shAsk:n=>"想了解 "+n+"？",
+  shFine:"步行时间按地图位置估算。商店和学校信息可能变动，做决定前请自行核实。",
   types:{park:"公园与户外",shop:"购物",culture:"文化艺术",food:"美食饮品",sport:"运动休闲",landmark:"地标"},
   kind:{pre:"楼花",loft:"Loft",condo:"公寓"},
   preStatus:{"Proposed":"规划中","Under construction":"在建","Date TBC":"日期待定","Register now":"现可登记","2027 (interim)":"2027（临时入住）","2031 (first residents)":"2031（首批入住）","2026 (TBC)":"2026（待定）","2025 est. (TBC)":"预计 2025（待定）","Early 2027":"2027 年初","Spring 2027":"2027 年春"},
@@ -100,6 +116,14 @@ const ZH={
 };
 
 const FR={
+  shType:"Type",shDistrict:"Secteur",shSubway:"M\u00e9tro",shStatus:"\u00c9tat",shAbout:"\u00c0 propos",shGuide:"Guide du quartier",
+  shSubwayH:"Stations de m\u00e9tro",shGroceryH:"\u00c9piceries",shSchoolsH:"\u00c9coles",shPubK8:"Publique \u00b7 M-8",shPub912:"Publique \u00b7 9-12",shPrivate:"Priv\u00e9e",
+  shWalk:m=>m+" min \u00e0 pied",shKm:k=>String(k).replace(".",",")+" km",shLine:n=>"Ligne "+n,shGmaps:"Ouvrir dans Google Maps",shApprox:"Position approximative sur la carte.",
+  shAboutTxt:(n,a,dn,id,k,st,w)=>n+" est un "+({pre:"condo en pr\u00e9vente",loft:"immeuble de lofts",condo:"condo"}[k])+" situ\u00e9 au "+a+", dans le secteur "+dn+" ("+id+") de Toronto."+(st?" La station de m\u00e9tro la plus proche est "+st.replace(/^Station /,"")+", \u00e0 environ "+w+".":""),
+  shNoSubway:"Aucune station de m\u00e9tro \u00e0 moins de 2,5 km.",shNoGrocery:"Aucune \u00e9picerie r\u00e9pertori\u00e9e \u00e0 moins de 2 km.",shNoSchools:"Aucune \u00e9cole r\u00e9pertori\u00e9e \u00e0 moins de 3 km.",shLoading:"Chargement des \u00e9coles\u2026",shSchoolsFail:"Les \u00e9coles n\u2019ont pas pu \u00eatre charg\u00e9es.",
+  shSchoolNote:"\u00c9coles les plus proches, et non les zones de fr\u00e9quentation. V\u00e9rifiez aupr\u00e8s du conseil scolaire.",
+  shAsk:n=>"Des questions sur "+n+"?",
+  shFine:"Temps de marche estim\u00e9s d\u2019apr\u00e8s les positions sur la carte. Les commerces et les \u00e9coles peuvent changer; v\u00e9rifiez avant de d\u00e9cider.",
   types:{park:"Parcs et plein air",shop:"Magasinage",culture:"Arts et culture",food:"Restos et boissons",sport:"Sports et loisirs",landmark:"Incontournable"},
   kind:{pre:"Prévente",loft:"Loft",condo:"Condo"},
   preStatus:{"Proposed":"Projet proposé","Under construction":"En construction","Date TBC":"Date à confirmer","Register now":"Inscription ouverte","2027 (interim)":"2027 (occupation provisoire)","2031 (first residents)":"2031 (premiers résidents)","2026 (TBC)":"2026 (à confirmer)","2025 est. (TBC)":"2025 env. (à confirmer)","Early 2027":"Début 2027","Spring 2027":"Printemps 2027"},

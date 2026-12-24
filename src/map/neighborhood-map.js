@@ -191,7 +191,7 @@ let schMask=0,schLoad=null;
 const gSch=mkGroup({z:617,on:()=>schMask&&mkZ>=13,ok:it=>it.f&schMask,off:10,spr:()=>{const pu=sprSvg("schp",SCH_PUB,20),pr=sprSvg("schv",SCH_PRI,20);return it=>it.f&3?pu:pr},hit:mkBox(10),click:mkFly});
 function schData(){return schLoad||(schLoad=fetch("/map/schools.txt").then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(tx=>{gSch.items.length=0;
   tx.split("\n").forEach(l=>{if(!l||l[0]==="#")return;const a=l.split("~");
-    mkAdd(gSch,(+a[0]+4360000)/1e5,(+a[1]-7940000)/1e5,"<b>"+esc(a[3])+"</b><br><span style=\"font-weight:400\">"+esc(a[4])+"</span><br><i>"+esc(a[5])+"</i>",{f:+a[2]})});mkSort(gSch)}).catch(e=>{schLoad=null;throw e}))}
+    mkAdd(gSch,(+a[0]+4360000)/1e5,(+a[1]-7940000)/1e5,"<b>"+esc(a[3])+"</b><br><span style=\"font-weight:400\">"+esc(a[4])+"</span><br><i>"+esc(a[5])+"</i>",{f:+a[2],n:a[3],ad:a[4]||"",inf:a[5]||""})});mkSort(gSch)}).catch(e=>{schLoad=null;throw e}))}
 /* universities and colleges */
 const CAP='<svg viewBox="0 0 24 24" width="26" height="26" fill="#fff" stroke="#16202b" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><circle cx="12" cy="12" r="11.6" stroke="none" fill-opacity=".85"/><path d="M12 4.2 2.2 9l9.8 4.8L21.8 9z"/><path d="M6.2 11.2v4.6c0 1.6 2.6 2.9 5.8 2.9s5.8-1.3 5.8-2.9v-4.6" fill="none"/><path d="M3.4 9.9v4.9"/><rect x="2.5" y="14.8" width="1.8" height="2.6" rx=".6"/></svg>';
 const gUni=mkGroup({z:630,on:()=>mkZ>=9.5,off:12,spr:()=>{const sp=mkZ<11?sprSvg("uni20",CAP,20):sprSvg("uni",CAP,26);return()=>sp},hit:mkBox(13),click:mkFly});
@@ -315,8 +315,8 @@ document.addEventListener("visibilitychange",()=>{if(document.hidden)tipClose()}
 function hot(id,i,pan,keep){
   if(hotPin){if(mkTipIt===hotPin)mkTip(null);hotPin=null;mkDirty()}
   document.querySelectorAll("ul.condos li.hot,ul.condos li.picked").forEach(l=>l.classList.remove("hot","picked"));
-  stick=!!keep;if(id==null)return;
-  if(keep&&id===sel)nearby(id,i);
+  stick=!!keep;if(id==null||!keep){sheetHide();if(id==null)return}
+  if(keep&&id===sel){nearby(id,i);sheetShow(id,i)}
   const m=pinOf[id+"|"+i];if(!m||!gPin.on())return;   /* pins are not shown when zoomed far out */
   hotPin=m;mkDirty();
   if(pan){const ll=L.latLng(m.ll),pad=small.matches?L.latLngBounds(map.containerPointToLatLng([20,60]),map.containerPointToLatLng([innerWidth-20,innerHeight*.36])):L.latLngBounds(map.containerPointToLatLng([400,60]),map.containerPointToLatLng([map.getSize().x-340,map.getSize().y-40]));
@@ -448,6 +448,47 @@ function nearbyDraw(id,i){
     return '<details class="sg nbg nb-'+NB_CLS[k]+'"'+(open[k]?" open":"")+' data-k="'+k+'"><summary><b><i></i>'+NB_GROUPS[k]+' \u00b7 '+g[0]+' <em>'+T.show+'</em></b></summary><ul class="nb">'+g[1].map(x=>'<li><span>'+esc(x[0])+'</span><em>'+T.min(x[1])+'</em></li>').join("")+'</ul>'+(more>0?'<p class="none">'+(st==="loading"?T.nearestLoading(more):T.nearestMore(more)+' <button type="button" class="retry" id="plretry'+k+'">'+T.showAll+'</button>')+'</p>':'')+'</details>'}).join(""):'<p class="none">'+T.nothing+'</p>')+'<p class="none nbsrc">'+T.nbSrc+'</p>';
   el.querySelectorAll('[id^="plretry"]').forEach(b=>b.onclick=()=>{plLoad(id,i,true);nearby(id,i)});
 }
+/* Condo information sheet: opens over the middle of the map when a building is chosen (from the list or its pin).
+   Everything on it comes from data the map already has: the building's name, address, kind and district, plus the
+   nearest subway stations, grocery stores and schools worked out from their map positions. Nothing is invented:
+   facts the data does not hold (storeys, suites, prices) are simply not shown. */
+let shShown=null;
+const WALK=k=>Math.max(1,Math.round(k*1.3/0.08));
+const shDist=k=>{const m=WALK(k);return m<=20?T.shWalk(m):T.shKm(k<10?k.toFixed(1):Math.round(k))};
+const shNear=(list,ll,n,max,pos)=>list.map(x=>({x,k:km(ll,pos(x))})).filter(o=>o.k<=max).sort((a,b)=>a.k-b.k).slice(0,n);
+const SH_IC={sub:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M5 11h14M9 21l1.5-4M15 21l-1.5-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="9" cy="14" r="1" fill="currentColor"/><circle cx="15" cy="14" r="1" fill="currentColor"/></svg>',
+  gro:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M3 4h2.5l2.2 10.5h9.6L19.5 7H7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><circle cx="9" cy="19" r="1.6" fill="currentColor"/><circle cx="16.5" cy="19" r="1.6" fill="currentColor"/></svg>',
+  sch:'<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 4 2.5 9l9.5 5 9.5-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M6.5 11.5v4c0 1.4 2.5 2.5 5.5 2.5s5.5-1.1 5.5-2.5v-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>'};
+const shRow=(dot,name,sub,dist)=>'<li>'+(dot?'<i class="sh-dot" style="background:'+dot+'"></i>':'')+'<span class="sh-n"><b>'+esc(name)+'</b>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="sh-d">'+esc(dist)+'</span></li>';
+const shBlock=(ic,title,body)=>'<section class="sh-blk"><h4>'+SH_IC[ic]+'<span>'+title+'</span></h4>'+body+'</section>';
+function shSchools(ll){
+  const pick=(mask,n)=>shNear(gSch.items.filter(s=>s.f&mask),ll,n,3,s=>s.ll);
+  const groups=[[T.shPubK8,pick(1,2)],[T.shPub912,pick(2,1)],[T.shPrivate,pick(12,1)]].filter(g=>g[1].length);
+  if(!groups.length)return '<p class="sh-none">'+T.shNoSchools+'</p>';
+  return '<ul class="sh-list">'+groups.map(g=>g[1].map(o=>shRow("",o.x.n,g[0]+(o.x.inf&&/Grades?\s/i.test(o.x.inf)?" \u00b7 "+o.x.inf.replace(/^.*?(Grades?\s[^\u00b7]+).*$/i,"$1").trim():""),shDist(o.k))).join("")).join("")+'</ul><p class="sh-fine">'+T.shSchoolNote+'</p>'}
+function sheetShow(id,i){
+  const p=(PINS[id]||[])[i],d=DISTRICTS[id];if(!p||!d)return;
+  const cs=d.condos[i].split(";").map(x=>x.split("|")),ll=[p[0],p[1]],kind=kindOf(cs),same=cs.every(c=>c[0]===cs[0][0]);
+  const name=same?cs[0][0]:cs.map(c=>c[0]).join(" & "),addr=[...new Set(cs.map(c=>c[1]))].join(" \u00b7 "),pre=cs.find(c=>c[2]==="pre");
+  const subs=shNear(STATIONS,ll,3,2.5,s=>[s[1],s[2]]),gro=shNear(GROCERY,ll,3,2,g=>[g[1],g[2]]),w=subs[0];
+  shShown=[id,i];
+  const stat=(l,v)=>'<div><small>'+l+'</small><b>'+v+'</b></div>';
+  let h='<p class="sh-addr">'+esc(addr)+'<br><span>'+esc(dName(id,d.name))+' \u00b7 Toronto</span></p>'
+   +'<h2>'+esc(name)+'</h2>'
+   +'<div class="sh-stats">'+stat(T.shType,esc(T.kind[kind]))+stat(T.shDistrict,id)+stat(T.shSubway,w?esc(shDist(w.k)):"\u2014")+(pre?stat(T.shStatus,esc(preWhen(pre).replace(/^\s*\u00b7\s*/,"")||T.preCon)):"")+'</div>'
+   +'<h3>'+T.shAbout+'</h3><p class="sh-about">'+esc(T.shAboutTxt(name,addr,dName(id,d.name),id,kind,w?T.station(w.x[0]):"",w?shDist(w.k):""))+(p[2]?'':' <em>'+esc(T.shApprox)+'</em>')+'</p>'
+   +'<p class="sh-map"><a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(cs[0][1].split(/\s*&\s*|\s*;\s*/)[0].replace(/^(\d+)\s*-\s*\d+\s/,"$1 ")+", Toronto, ON")+'" target="_blank" rel="noopener noreferrer">'+T.shGmaps+' <span aria-hidden="true">\u2197</span></a></p>'
+   +'<h3>'+T.shGuide+'</h3>'
+   +shBlock("sub",T.shSubwayH,subs.length?'<ul class="sh-list">'+subs.map(o=>shRow(LINE[o.x[3]],T.station(o.x[0]),T.shLine(o.x[3]),shDist(o.k))).join("")+'</ul>':'<p class="sh-none">'+T.shNoSubway+'</p>')
+   +shBlock("gro",T.shGroceryH,gro.length?'<ul class="sh-list">'+gro.map(o=>shRow("",o.x[0],"",shDist(o.k))).join("")+'</ul>':'<p class="sh-none">'+T.shNoGrocery+'</p>')
+   +shBlock("sch",T.shSchoolsH,'<div id="shsch">'+(gSch.items.length?shSchools(ll):'<p class="sh-none">'+T.shLoading+'</p>')+'</div>')
+   +'<div class="sh-cta"><b>'+esc(T.shAsk(name))+'</b><p><a href="https://wa.me/1'+AGENT.phone.replace(/\D/g,"")+'" target="_blank" rel="noopener">WhatsApp</a> \u00b7 <a href="tel:+1'+AGENT.phone.replace(/\D/g,"")+'">'+esc(AGENT.phone)+'</a> \u00b7 <a href="mailto:'+esc(AGENT.email)+'?subject='+encodeURIComponent(T.askSubj(name))+'">'+esc(AGENT.email)+'</a></p></div>'
+   +'<p class="sh-fine">'+T.shFine+'</p>';
+  $("shbody").innerHTML=h;$("shbody").scrollTop=0;$("sheet").hidden=false;
+  if(!gSch.items.length)schData().then(()=>{mkDirty();if(shShown&&shShown[0]===id&&shShown[1]===i&&$("shsch"))$("shsch").innerHTML=shSchools(ll)},()=>{if(shShown&&shShown[0]===id&&shShown[1]===i&&$("shsch"))$("shsch").innerHTML='<p class="sh-none">'+T.shSchoolsFail+'</p>'});
+}
+function sheetHide(){shShown=null;const s=$("sheet");if(s&&!s.hidden)s.hidden=true}
+$("smin").onclick=()=>{hot(null)};
 /* condominium list: sorted view of DISTRICTS[id].condos; data-i keeps the original index so pins still line up */
 let csort="az",cfilter="";
 const PRE=x=>'<u class="pre">'+T.preCon+esc(preWhen(x))+'</u>';

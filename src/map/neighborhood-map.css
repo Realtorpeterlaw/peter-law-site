@@ -830,3 +830,31 @@ ul.condos li:focus-visible,.views button:focus-visible,.layers summary:focus-vis
 @media (max-width:720px){.panel.mini{left:10px;right:auto;bottom:10px;top:auto;height:auto;border-radius:999px}}
 @media (prefers-reduced-motion:reduce){.panel.mini{animation:none}}
 #map.on-pin,#map.on-pin .leaflet-interactive{cursor:pointer}
+
+/* Condo information sheet: sits over the middle of the map, between the district list (left) and the layer box (right). */
+.sheet{position:absolute;z-index:1090;top:10px;bottom:10px;left:390px;right:300px;max-width:560px;margin:0 auto;background:#fff;color:#16202b;border-radius:2px;box-shadow:0 4px 22px rgba(0,0,0,.22);display:flex;flex-direction:column;overflow:hidden;font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+.sheet[hidden]{display:none}
+.sh-scroll{overflow:auto;flex:1;min-height:0;padding:18px 20px 16px}
+.sheet .smin{top:8px;right:8px}
+.sh-addr{margin:0 44px 10px 0;font-size:13.5px;font-weight:600;line-height:1.35}.sh-addr span{font-weight:400;color:#5d6976;font-size:12.5px}
+.sheet h2{margin:0 0 14px;font-size:21px;line-height:1.15;letter-spacing:.06em;text-transform:uppercase;font-weight:700}
+.sh-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:1px;background:#d8dee5;border:1px solid #d8dee5;border-radius:2px;margin-bottom:18px}
+.sh-stats div{background:#f6f8fa;padding:9px 10px;min-width:0}
+.sh-stats small{display:block;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:#5d6976}
+.sh-stats b{display:block;font-size:14.5px;margin-top:2px;overflow-wrap:anywhere}
+.sheet h3{display:block;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#5d6976;margin:0 0 8px;padding-top:14px;border-top:1px solid #e3e8ee}
+.sh-about{margin:0 0 8px;font-size:13.5px;color:#2b3640}.sh-about em{color:#8a5a00;font-style:normal}
+.sh-map{margin:0 0 16px}.sh-map a{font-size:13px;font-weight:700;color:#2a56b0;text-decoration:none}.sh-map a:hover{text-decoration:underline}
+.sh-blk{margin:0 0 14px}
+.sh-blk h4{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:13.5px;font-weight:700;color:#16202b}.sh-blk h4 svg{flex:none;color:#2a56b0}
+.sh-list{list-style:none;margin:0;padding:0;border:1px solid #e3e8ee;border-radius:2px}
+.sh-list li{display:flex;align-items:center;gap:9px;padding:8px 10px;border-top:1px solid #e3e8ee;font-size:13px}.sh-list li:first-child{border-top:0}
+.sh-dot{flex:none;width:10px;height:10px;border-radius:50%}
+.sh-n{flex:1;min-width:0}.sh-n b{display:block;font-weight:600;overflow-wrap:anywhere}.sh-n small{display:block;color:#5d6976;font-size:11.5px}
+.sh-d{flex:none;font-weight:700;color:#167a4a;font-size:12.5px;white-space:nowrap}
+.sh-none{margin:0;color:#5d6976;font-size:13px}
+.sh-fine{margin:6px 0 0;color:#5d6976;font-size:11.5px;line-height:1.4}
+.sh-cta{margin:16px 0 10px;background:#16202b;color:#fff;border-radius:2px;padding:12px 14px}.sh-cta b{font-size:14px}.sh-cta p{margin:4px 0 0;font-size:13px}.sh-cta a{color:#fff}
+.sheet a:focus-visible{outline:3px solid #2a56b0;outline-offset:2px}
+@media (max-width:980px){.sheet{left:10px;right:10px;max-width:none;margin:0;z-index:1150}}
+@media (max-width:720px){.sheet{top:56px;left:0;right:0;bottom:0;border-radius:2px 2px 0 0}.sheet h2{font-size:18px}}
