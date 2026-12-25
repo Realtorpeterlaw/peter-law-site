@@ -2682,3 +2682,25 @@ body input[type="range"]:focus-visible {
 /* Fix #10: inline newsletter confirmation */
 .newsletter-done { margin: 14px auto 0; max-width: 520px; padding: 12px 16px; border: 1px solid var(--rule); border-radius: 2px; background: var(--surface); color: var(--ink); font-size: 15px; line-height: 1.5; text-align: center; }
 .newsletter-done:focus { outline: 2px solid var(--ink); outline-offset: 2px; }
+
+/* ============================================================
+   Device audit (Dec 2026)
+   ============================================================ */
+/* 1) Header keeps a side margin on tablets and small laptops
+      (.head-inner's own padding was cancelling .wrap's). */
+@media (min-width: 421px) and (max-width: 1220px) {
+  header .wrap.head-inner { padding-left: 20px; padding-right: 20px; }
+}
+/* 2) Comfortable tap targets on phones, tablets and touch laptops. */
+@media (max-width: 900px), (pointer: coarse) {
+  .topbar a { display: inline-block; padding: 8px 6px; margin: -8px -3px; }
+  footer .foot-col a, footer p a { display: inline-block; padding: 6px 0; }
+  .theme-toggle::after { content: ''; position: absolute; inset: -6px -4px; }
+  .blog-filter-chip, .rl-subfilter-tab, .mc-amort-tab { min-height: 34px; }
+}
+/* 3) Phone held sideways: slimmer sticky header and chat pop-up. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .head-inner { padding-top: 6px; padding-bottom: 6px; }
+  .logo-home-hint { display: none; }
+  .logo svg { width: 150px; height: auto; }
+}

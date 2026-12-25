@@ -200,7 +200,7 @@ form .is-invalid, form input:user-invalid, form select:user-invalid, form textar
 
 /* ---------- Tables and figures ---------- */
 table th, .oesp-table th {
-  color: var(--dim); text-transform: uppercase; font-size: .55rem; letter-spacing: .13em;
+  color: var(--dim); text-transform: uppercase; font-size: .6875rem; letter-spacing: .1em;
   border-bottom: 1px solid var(--ink); background: transparent;
 }
 table thead, .oesp-table thead { background: transparent; }

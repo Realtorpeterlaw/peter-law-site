@@ -69,6 +69,7 @@ const T = {
   .cpc-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .cpc-avatar:focus-visible, .cpc-link:focus-visible, .cpc-x:focus-visible { outline: 2px solid var(--peri); outline-offset: 2px; }
   @media (max-width: 560px) { .cp { right: 10px; bottom: 10px; width: 260px; } .cpc-avatar { width: 56px; height: 56px; } }
+  @media (max-height: 480px) and (orientation: landscape) { .cp { right: 8px; bottom: 8px; width: 230px; gap: 8px; } .cpc-bubble { padding: 8px 34px 8px 10px; } .cpc-text { font-size: 13px; line-height: 1.35; margin-bottom: 4px; } .cpc-link { font-size: 13px; } .cpc-avatar { width: 40px; height: 40px; border-width: 2px; } }
   @media (prefers-reduced-motion: reduce) { .cp { transition: none; } }
   @media print { .cp { display: none; } }
 </style>

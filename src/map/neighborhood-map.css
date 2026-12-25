@@ -675,7 +675,7 @@ body{font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sa
 .stage{flex:1;position:relative;min-height:0}
 #map{position:absolute;inset:0;background:#cfe3ee}
 .leaflet-container{font:inherit}
-.leaflet-container .leaflet-control-attribution{background:none;box-shadow:none;padding:0 4px 1px;font-size:9px;line-height:1.2;opacity:.6}
+.leaflet-container .leaflet-control-attribution{background:none;box-shadow:none;padding:0 4px 1px;font-size:10.5px;line-height:1.2;opacity:.6}
 .leaflet-container .leaflet-control-attribution a{color:#3c4754;text-decoration:none}
 .leaflet-interactive:focus:not(:focus-visible),.leaflet-container:focus:not(:focus-visible),.leaflet-container :focus:not(:focus-visible){outline:none}
 .leaflet-container:focus-visible{outline:3px solid #2a56b0;outline-offset:-3px}
@@ -803,7 +803,7 @@ ul.condos small{display:block;font-weight:400;color:var(--mute);font-size:12px}
  .layers{width:262px}.lbody label{font-size:12.5px;gap:6px}.lcols{gap:6px}
  .panel{top:auto;left:0;right:0;bottom:0;width:auto;max-width:none;height:58%;border-radius:2px 2px 0 0}
  .note{max-width:90%;top:56px}
- .leaflet-control-attribution{font-size:9.5px}
+ .leaflet-control-attribution{font-size:10px}
  .legend{bottom:44px}
 }
 ul.condos li:focus-visible,.views button:focus-visible,.layers summary:focus-visible,.retry:focus-visible,.zp button:focus-visible{outline:3px solid #2a56b0;outline-offset:2px}
@@ -866,3 +866,10 @@ ul.condos li:focus-visible,.views button:focus-visible,.layers summary:focus-vis
 .sh-amen{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .sh-amen li{font-size:12.5px;line-height:1.2;padding:5px 10px;border:1px solid #cfd6de;border-radius:999px;background:#f6f8fa;color:#16202b}
 .sh-amen-note{margin:8px 0 16px}
+
+/* Touch devices: 16px fields stop iOS zooming in on tap; larger zoom buttons */
+@media (pointer:coarse){
+ .find input,.cfind{font-size:16px}
+ .leaflet-touch .leaflet-bar a{width:36px;height:36px;line-height:36px}
+ .top a{padding:8px 12px}
+}
