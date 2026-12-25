@@ -453,6 +453,7 @@ function nearbyDraw(id,i){
    nearest subway stations, grocery stores and schools worked out from their map positions. Nothing is invented:
    facts the data does not hold (storeys, suites, prices) are simply not shown. */
 let shShown=null;
+const SH_ABC="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const WALK=k=>Math.max(1,Math.round(k*1.3/0.08));
 const shDist=k=>{const m=WALK(k);return m<=20?T.shWalk(m):T.shKm(k<10?k.toFixed(1):Math.round(k))};
 const shNear=(list,ll,n,max,pos)=>list.map(x=>({x,k:km(ll,pos(x))})).filter(o=>o.k<=max).sort((a,b)=>a.k-b.k).slice(0,n);
@@ -481,6 +482,7 @@ function sheetShow(id,i){
    +'<div class="sh-stats">'+stat(T.shType,esc(T.kind[kind]))+stat(T.shDistrict,id)+stat(T.shSubway,w?esc(shDist(w.k)):"\u2014")+(pre?stat(T.shStatus,esc(preWhen(pre).replace(/^\s*\u00b7\s*/,"")||T.preCon)):"")+'</div>'
    +'<h3>'+T.shAbout+'</h3><p class="sh-about">'+esc(T.shAboutTxt(name,addr,dName(id,d.name),id,kind,w?T.station(w.x[0]):"",w?shDist(w.k):""))+(p[2]?'':' <em>'+esc(T.shApprox)+'</em>')+'</p>'
    +'<p class="sh-map"><a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(cs[0][1].split(/\s*&\s*|\s*;\s*/)[0].replace(/^(\d+)\s*-\s*\d+\s/,"$1 ")+", Toronto, ON")+'" target="_blank" rel="noopener noreferrer">'+T.shGmaps+' <span aria-hidden="true">\u2197</span></a></p>'
+   +(fx[4]?'<h3>'+T.shAmen+'</h3><ul class="sh-amen">'+[...fx[4]].map(ch=>T.amen[SH_ABC.indexOf(ch)]).filter(Boolean).map(a=>'<li>'+esc(a)+'</li>').join("")+'</ul><p class="sh-fine sh-amen-note">'+(pre?T.shAmenPre:T.shAmenNote)+'</p>':'')
    +'<h3>'+T.shGuide+'</h3>'
    +shBlock("sub",T.shSubwayH,subs.length?'<ul class="sh-list">'+subs.map(o=>shRow(LINE[o.x[3]],T.station(o.x[0]),T.shLine(o.x[3]),shDist(o.k))).join("")+'</ul>':'<p class="sh-none">'+T.shNoSubway+'</p>')
    +shBlock("gro",T.shGroceryH,gro.length?'<ul class="sh-list">'+gro.map(o=>shRow("",o.x[0],"",shDist(o.k))).join("")+'</ul>':'<p class="sh-none">'+T.shNoGrocery+'</p>')

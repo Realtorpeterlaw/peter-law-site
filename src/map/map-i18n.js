@@ -6,6 +6,8 @@ export const LANG=L0==="zh"?"zh":L0==="fr"?"fr":"en";
 
 const EN={
   shAge:"Building age",shSuites:"Suites",shStoreys:"Storeys",shYrs:(n,y)=>(n<1?"New":n+(n===1?" yr":" yrs"))+" <small>("+y+")</small>",shBy:b=>"by "+b,
+  shAmen:"Amenities",amen:["Concierge", "Security guard", "Gym", "Pool", "Sauna", "Hot tub", "Spa", "Yoga", "Party room", "Meeting room", "Business centre", "Lounge", "Dining room", "Media room", "Games room", "Library", "Rooftop deck", "Outdoor patio", "BBQ", "Garden room", "Guest suites", "Kids play area", "Daycare", "Tennis", "Squash", "Basketball", "Bowling", "Golf simulator", "Art studio", "Wine room", "Restaurant", "Pet wash", "Parcel room", "Lockers", "Bike storage", "Shared laundry", "Car wash", "EV charging", "Car share", "Shuttle", "Parking", "Visitor parking"],
+  shAmenNote:"As listed for the building. Confirm with the status certificate or building rules.",shAmenPre:"Planned by the developer; the list can change before completion.",
   shType:"Type",shDistrict:"District",shSubway:"Subway",shStatus:"Status",shAbout:"About",shGuide:"Nearby guide",
   shSubwayH:"Subway stations",shGroceryH:"Groceries",shSchoolsH:"Schools",shPubK8:"Public \u00b7 K-8",shPub912:"Public \u00b7 9-12",shPrivate:"Private",
   shWalk:m=>m+" min walk",shKm:k=>k+" km",shLine:n=>"Line "+n,shGmaps:"Open in Google Maps",shApprox:"Map position is approximate.",
@@ -62,6 +64,8 @@ const EN={
 
 const ZH={
   shAge:"楼龄",shSuites:"总户数",shStoreys:"楼层数",shYrs:(n,y)=>(n<1?"新楼":n+" 年")+" <small>（"+y+" 年建成）</small>",shBy:b=>"开发商："+b,
+  shAmen:"配套设施",amen:["礼宾服务", "保安", "健身房", "泳池", "桑拿", "按摩浴池", "水疗", "瑜伽室", "派对厅", "会议室", "商务中心", "休息厅", "宴会餐厅", "影音室", "游戏室", "图书室", "屋顶露台", "户外露台", "烧烤区", "花园房", "访客套房", "儿童游乐区", "托儿所", "网球场", "壁球场", "篮球场", "保龄球", "高尔夫模拟器", "艺术工作室", "品酒室", "餐厅", "宠物清洗间", "包裹收发室", "储物间", "自行车存放处", "公共洗衣房", "洗车区", "电动车充电", "共享汽车", "接驳车", "停车位", "访客停车位"],
+  shAmenNote:"以上为该楼公开列出的设施，请以状况证明或大楼规则为准。",shAmenPre:"以上为开发商规划的设施，交付前可能调整。",
   shType:"类型",shDistrict:"区域",shSubway:"地铁",shStatus:"状态",shAbout:"简介",shGuide:"周边指南",
   shSubwayH:"地铁站",shGroceryH:"超市",shSchoolsH:"学校",shPubK8:"公立 \u00b7 K-8",shPub912:"公立 \u00b7 9-12",shPrivate:"私立",
   shWalk:m=>"步行 "+m+" 分钟",shKm:k=>k+" 公里",shLine:n=>n+" 号线",shGmaps:"在 Google 地图中打开",shApprox:"地图位置为大致位置。",
@@ -119,6 +123,8 @@ const ZH={
 
 const FR={
   shAge:"\u00c2ge de l\u2019immeuble",shSuites:"Logements",shStoreys:"\u00c9tages",shYrs:(n,y)=>(n<1?"Neuf":n+(n===1?" an":" ans"))+" <small>("+y+")</small>",shBy:b=>"par "+b,
+  shAmen:"Commodités",amen:["Concierge", "Agent de sécurité", "Gym", "Piscine", "Sauna", "Spa à remous", "Spa", "Yoga", "Salle de réception", "Salle de réunion", "Centre d’affaires", "Salon", "Salle à manger", "Salle multimédia", "Salle de jeux", "Bibliothèque", "Terrasse sur le toit", "Terrasse extérieure", "BBQ", "Salle jardin", "Suites pour invités", "Aire de jeux pour enfants", "Garderie", "Tennis", "Squash", "Basketball", "Quilles", "Simulateur de golf", "Atelier d’art", "Cellier", "Restaurant", "Station de lavage pour animaux", "Salle des colis", "Casiers", "Rangement pour vélos", "Buanderie commune", "Lave-auto", "Bornes de recharge", "Autopartage", "Navette", "Stationnement", "Stationnement visiteurs"],
+  shAmenNote:"Selon la liste publiée pour l’immeuble. À confirmer dans le certificat d’information ou les règlements.",shAmenPre:"Prévues par le promoteur; la liste peut changer avant la fin des travaux.",
   shType:"Type",shDistrict:"Secteur",shSubway:"M\u00e9tro",shStatus:"\u00c9tat",shAbout:"\u00c0 propos",shGuide:"Guide du quartier",
   shSubwayH:"Stations de m\u00e9tro",shGroceryH:"\u00c9piceries",shSchoolsH:"\u00c9coles",shPubK8:"Publique \u00b7 M-8",shPub912:"Publique \u00b7 9-12",shPrivate:"Priv\u00e9e",
   shWalk:m=>m+" min \u00e0 pied",shKm:k=>String(k).replace(".",",")+" km",shLine:n=>"Ligne "+n,shGmaps:"Ouvrir dans Google Maps",shApprox:"Position approximative sur la carte.",
