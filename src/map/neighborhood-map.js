@@ -375,7 +375,7 @@ function pick(id,comm,fly){plStatic().catch(()=>{});
   $("pbody").innerHTML=h;$("pbody").scrollTop=0;
   if($("nearby"))$("nearby").addEventListener("toggle",e=>{nbOpen=e.target.open});
   hot(null);cfilter="";if($("cfind"))$("cfind").oninput=e=>{cfilter=e.target.value;hot(null);fillCondos(id)};if($("csort")){$("csort").value=csort;$("csort").onchange=e=>{csort=e.target.value;hot(null);fillCondos(id)};fillCondos(id)}
-  $("cta").innerHTML='<b>'+T.moreInfo+'</b><div>'+esc(T.agentLine)+'</div><p><a href="tel:+1'+AGENT.phone.replace(/\D/g,"")+'">'+esc(AGENT.phone)+'</a> \u00b7 <a href="mailto:'+esc(AGENT.email)+'?subject='+encodeURIComponent(T.askSubj(id+(comm?" – "+comm:"")))+'">'+esc(AGENT.email)+'</a></p><div>'+esc(T.agentExtra)+'</div>';
+  $("cta").innerHTML='<a class="cta-call" href="https://wa.me/1'+AGENT.phone.replace(/\D/g,"")+'" target="_blank" rel="noopener" aria-label="'+esc(T.callMeAria)+'">'+esc(T.callMe)+'</a>';
   $("panel").classList.remove("mini");$("panel").classList.add("open");
   $("pbar").innerHTML='<span class="pb-badge" style="background:'+COL[id[0]][1]+'">'+id+'</span><span class="pb-txt"><b>'+esc(comm||dName(id,d.name))+'</b><small>'+(nb?T.buildings(nb)+" \u00b7 ":"")+T.showDetails+'</small></span><svg class="pb-up" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   if(fly){let b=null;(comm?commLayer:distLayer).eachLayer(l=>{const p=l.feature.properties;if(p.d===id&&(!comm||p.n===comm))b=b?b.extend(l.getBounds()):L.latLngBounds(l.getBounds().getSouthWest(),l.getBounds().getNorthEast())});
@@ -487,7 +487,6 @@ function sheetShow(id,i){
    +shBlock("sub",T.shSubwayH,subs.length?'<ul class="sh-list">'+subs.map(o=>shRow(LINE[o.x[3]],T.station(o.x[0]),T.shLine(o.x[3]),shDist(o.k))).join("")+'</ul>':'<p class="sh-none">'+T.shNoSubway+'</p>')
    +shBlock("gro",T.shGroceryH,gro.length?'<ul class="sh-list">'+gro.map(o=>shRow("",o.x[0],"",shDist(o.k))).join("")+'</ul>':'<p class="sh-none">'+T.shNoGrocery+'</p>')
    +shBlock("sch",T.shSchoolsH,'<div id="shsch">'+(gSch.items.length?shSchools(ll):'<p class="sh-none">'+T.shLoading+'</p>')+'</div>')
-   +'<div class="sh-cta"><b>'+esc(T.shAsk(name))+'</b><p><a href="https://wa.me/1'+AGENT.phone.replace(/\D/g,"")+'" target="_blank" rel="noopener">WhatsApp</a> \u00b7 <a href="tel:+1'+AGENT.phone.replace(/\D/g,"")+'">'+esc(AGENT.phone)+'</a> \u00b7 <a href="mailto:'+esc(AGENT.email)+'?subject='+encodeURIComponent(T.askSubj(name))+'">'+esc(AGENT.email)+'</a></p></div>'
    +'<p class="sh-fine">'+T.shFine+'</p>';
   $("shbody").innerHTML=h;$("shbody").scrollTop=0;$("sheet").hidden=false;
   if(!gSch.items.length)schData().then(()=>{mkDirty();if(shShown&&shShown[0]===id&&shShown[1]===i&&$("shsch"))$("shsch").innerHTML=shSchools(ll)},()=>{if(shShown&&shShown[0]===id&&shShown[1]===i&&$("shsch"))$("shsch").innerHTML='<p class="sh-none">'+T.shSchoolsFail+'</p>'});
