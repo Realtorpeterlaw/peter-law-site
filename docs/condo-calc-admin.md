@@ -10,7 +10,7 @@ default, +0.25 and +0.50) and Rent vs Buy, in English, Chinese and French.
 
 ```js
 DEFAULT_RATE_PCT: 4.50,   // illustrative 5-year fixed, insured
-AS_OF: { iso: '2026-10-27', en: 'October 27, 2026', zh: '2026 年 10 月 27 日', fr: '27 octobre 2026' },
+AS_OF: { iso: '2026-12-28', en: 'December 28, 2026', zh: '2026 年 12 月 28 日', fr: '28 décembre 2026' },
 HINT:  { en: '...', zh: '...', fr: '...' },   // the sentence shown under each rate field; update the date inside it too
 ```
 
