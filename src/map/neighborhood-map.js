@@ -170,7 +170,7 @@ const gGL=mkGroup({z:444,x:mkLX,on:()=>mkZ>=12.5,spr:()=>lbSpr(LB.gl)});
 [[43.7300,-79.4034,"Yonge St"],[43.6520,-79.4760,"Bloor St W"],[43.6722,-79.3790,"Bloor St E"]].forEach(a=>mkAdd(gGL,a[0],a[1],null,{t:a[2]}));
 glowLayer.addTo(map);
 /* click any icon: zoom straight in to browse the area around it (no card). Already close: just centre on it */
-function zoomPop(ll){ll=L.latLng(ll);map.closePopup();map.flyTo(ll,Math.max(map.getZoom(),16.5),{duration:DUR_SLOW})}
+function zoomPop(ll){ll=L.latLng(ll);map.closePopup();const z=Math.max(map.getZoom(),16.5);map.flyTo(sheetCentre(ll,z),z,{duration:DUR_SLOW})}
 /* grocery stores */
 const CART='<svg viewBox="0 0 24 24" width="20" height="20"><circle cx="12" cy="12.5" r="11.5" fill="#fff" fill-opacity=".85"/><path d="M2.2 3.4h3.1l2.3 10.2h10.3l2-7.4H6.2" fill="#fff" stroke="#16202b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M8.6 9.3h10.2M12.9 6.4v7M9.3 6.4l.9 7M16.6 6.4l-.6 7" stroke="#16202b" stroke-width="1.1" fill="none"/><circle cx="9.3" cy="18.6" r="1.9" fill="#16202b"/><circle cx="16.6" cy="18.6" r="1.9" fill="#16202b"/></svg>';
 const gShop=mkGroup({z:620,on:()=>mkZ>=12.5,off:10,spr:()=>{const sp=sprSvg("cart",CART,20);return()=>sp},hit:mkBox(10),click:mkFly});
@@ -319,8 +319,8 @@ function hot(id,i,pan,keep){
   if(keep&&id===sel){nearby(id,i);sheetShow(id,i)}
   const m=pinOf[id+"|"+i];if(!m||!gPin.on())return;   /* pins are not shown when zoomed far out */
   hotPin=m;mkDirty();
-  if(pan){const ll=L.latLng(m.ll),pad=small.matches?L.latLngBounds(map.containerPointToLatLng([20,60]),map.containerPointToLatLng([innerWidth-20,innerHeight*.36])):L.latLngBounds(map.containerPointToLatLng([400,60]),map.containerPointToLatLng([map.getSize().x-340,map.getSize().y-40]));
-    if(!pad.contains(ll)){const off=small.matches?[0,map.getSize().y*.22]:[-190,0];map.panTo(map.unproject(map.project(ll).add(off)),{animate:true,duration:DUR_SLOW})}
+  if(pan){const ll=L.latLng(m.ll),g=keep?sheetGap():null,pad=small.matches?L.latLngBounds(map.containerPointToLatLng([20,60]),map.containerPointToLatLng([innerWidth-20,innerHeight*.36])):L.latLngBounds(map.containerPointToLatLng([g?g[0]:400,60]),map.containerPointToLatLng([g?g[1]:map.getSize().x-340,map.getSize().y-40]));
+    if(!pad.contains(ll)){const off=small.matches?[0,map.getSize().y*.22]:[g?map.getSize().x/2-(g[0]+g[1])/2:-190,0];map.panTo(map.unproject(map.project(ll).add(off)),{animate:true,duration:DUR_SLOW})}
     mkTip(m)}
   if(id===sel){const li=document.querySelector('ul.condos li[data-i="'+i+'"]');if(li){li.classList.add("hot");if(keep)li.classList.add("picked");if(!pan)panelScrollTo(li,keep)}}
 }
@@ -492,6 +492,13 @@ function sheetShow(id,i){
   if(!gSch.items.length)schData().then(()=>{mkDirty();if(shShown&&shShown[0]===id&&shShown[1]===i&&$("shsch"))$("shsch").innerHTML=shSchools(ll)},()=>{if(shShown&&shShown[0]===id&&shShown[1]===i&&$("shsch"))$("shsch").innerHTML='<p class="sh-none">'+T.shSchoolsFail+'</p>'});
 }
 function sheetHide(){shShown=null;const s=$("sheet");if(s&&!s.hidden)s.hidden=true}
+/* The sheet is docked beside the district list, so on wide screens the map is clear between the sheet and the layer
+   box. sheetGap() is the part of that clear strip [left,right], in map pixels, where a building shows with its whole
+   name label (inset by half a label, 150px, on each side); null when the sheet is closed, covers the map (narrow
+   screens) or the strip is too narrow for a label (under 290px), in which case nothing changes. sheetCentre() is
+   the map centre that puts a building in the middle of the strip, so it is not hidden behind its own sheet. */
+function sheetGap(){const s=$("sheet"),y=$("layers");if(small.matches||!s||s.hidden)return null;const a=s.offsetLeft+s.offsetWidth,b=y?y.offsetLeft:map.getSize().x,m=Math.min(150,(b-a)/2-10);return b-a>=290?[a+m,b-m]:null}
+function sheetCentre(ll,z){const g=sheetGap();ll=L.latLng(ll);return g?map.unproject(map.project(ll,z).add([map.getSize().x/2-(g[0]+g[1])/2,0]),z):ll}
 $("smin").onclick=()=>{hot(null)};
 /* condominium list: sorted view of DISTRICTS[id].condos; data-i keeps the original index so pins still line up */
 let csort="az",cfilter="";
@@ -553,7 +560,7 @@ $("find").addEventListener("focus",listPlaces,{once:true});
    district with that entry shown and glowing */
 function goPlace(t){
   if(t.t==="m"){unpick();glowPoint(t.ll);map.flyTo(t.ll,16,{duration:DUR_SLOW})}
-  else if(t.t==="c"){pick(t.id,null,false);const p=(PINS[t.id]||[])[t.i];if(p){glowPoint([p[0],p[1]]);map.flyTo([p[0],p[1]],Math.max(map.getZoom(),16),{duration:DUR_SLOW})}hot(t.id,t.i,false,true)}
+  else if(t.t==="c"){pick(t.id,null,false);hot(t.id,t.i,false,true);const p=(PINS[t.id]||[])[t.i];if(p){const z=Math.max(map.getZoom(),16);glowPoint([p[0],p[1]]);map.flyTo(sheetCentre([p[0],p[1]],z),z,{duration:DUR_SLOW})}}
   else{pick(t.id,null,true);const sec=t.t==="s"?$("pbody").querySelector("details.sch"):[...$("pbody").querySelectorAll("details.sch")][1];
     if(sec){sec.open=true;const hit=[...sec.querySelectorAll(t.t==="s"?".chips span":".spot")].find(e=>(t.t==="s"?e.childNodes[0].textContent.trim():e.querySelector("b").textContent)===t.n);
       if(hit){hit.classList.add("found");panelScrollTo(hit,true)}}}
