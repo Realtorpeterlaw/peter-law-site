@@ -405,6 +405,9 @@ html[data-theme="dark"] .blog-card-glow { animation-name: blog-aura-dark !import
 /* Mortgage, refinance and rent-vs-buy calculators: payment band */
 .mc-row.mc-payment { background: var(--band-bg); color: var(--band-fg); }
 .mc-row.mc-payment label, .mc-row.mc-payment .freq, .mc-stress-cell.base .rate, .mc-stress-cell.base .delta { color: var(--band-dim) !important; }
+/* The figure itself follows the band's text colour. It used the page-background colour, which is dark in dark mode,
+   so the amount disappeared against the dark band. */
+.mc-row.mc-payment .value { color: var(--band-fg); }
 .mc-collapsible { background: var(--paper) !important; border-color: var(--rule) !important; }
 .mc-explainer-cta { border-color: var(--rule) !important; }
 .mc-explainer-cta a { color: var(--indigo); }
