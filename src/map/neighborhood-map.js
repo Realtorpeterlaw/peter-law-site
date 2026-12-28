@@ -320,8 +320,9 @@ function hot(id,i,pan,keep){
   const m=pinOf[id+"|"+i];if(!m||!gPin.on())return;   /* pins are not shown when zoomed far out */
   hotPin=m;mkDirty();
   if(pan){const ll=L.latLng(m.ll),g=keep?sheetGap():null,pad=small.matches?L.latLngBounds(map.containerPointToLatLng([20,60]),map.containerPointToLatLng([innerWidth-20,innerHeight*.36])):L.latLngBounds(map.containerPointToLatLng([g?g[0]:400,60]),map.containerPointToLatLng([g?g[1]:map.getSize().x-340,map.getSize().y-40]));
-    if(!pad.contains(ll)){const off=small.matches?[0,map.getSize().y*.22]:[g?map.getSize().x/2-(g[0]+g[1])/2:-190,0];map.panTo(map.unproject(map.project(ll).add(off)),{animate:true,duration:DUR_SLOW})}
-    mkTip(m)}
+    const seen=pad.contains(ll),peek=pan==="peek";   /* peek = the pointer or keyboard focus is resting on a list row: the map never moves, and the building is labelled only if it is already in view */
+    if(!seen&&!peek){const off=small.matches?[0,map.getSize().y*.22]:[g?map.getSize().x/2-(g[0]+g[1])/2:-190,0];map.panTo(map.unproject(map.project(ll).add(off)),{animate:true,duration:DUR_SLOW})}
+    if(seen||!peek)mkTip(m)}
   if(id===sel){const li=document.querySelector('ul.condos li[data-i="'+i+'"]');if(li){li.classList.add("hot");if(keep)li.classList.add("picked");if(!pan)panelScrollTo(li,keep)}}
 }
 /* Scroll only the side panel (never the page around the map): a clicked condo is brought to the middle of the
@@ -506,8 +507,10 @@ const PRE=x=>'<u class="pre">'+T.preCon+esc(preWhen(x))+'</u>';
 /* a building with several addresses under one name is written once; true twins keep both names */
 function cHtml(c){const pre=c.some(x=>x[2]==="pre")?" "+PRE(c.find(x=>x[2]==="pre")):"";
   return c.every(x=>x[0]===c[0][0])?'<div>'+esc(c[0][0])+pre+'<small>'+c.map(x=>esc(x[1])).join(" \u00b7 ")+'</small></div>':c.map(x=>'<div>'+esc(x[0])+(x[2]==="pre"?" "+PRE(x):"")+'<small>'+esc(x[1])+'</small></div>').join("")}
-/* While the list is scrolling, rows sliding under a still pointer must not each move the map and open a
-   label (that made scrolling the list stutter). A row reacts only once the pointer rests on it. */
+/* Resting the pointer on a row (or tabbing to it) only highlights that building, and labels it if it is already in
+   view; the map stays where it is. Clicking the row is what moves the map to the building.
+   While the list is scrolling, rows sliding under a still pointer do not each open a label (that made scrolling
+   the list stutter). A row reacts only once the pointer rests on it. */
 let listScrolling=false,listScrollT=0,listHoverT=0;
 $("pbody").addEventListener("scroll",()=>{listScrolling=true;clearTimeout(listScrollT);clearTimeout(listHoverT);listScrollT=setTimeout(()=>{listScrolling=false},180)},{passive:true});
 function fillCondos(id){
@@ -517,8 +520,8 @@ function fillCondos(id){
   rows.sort(csort==="za"?(a,b)=>az(b,a):csort==="walk"?(a,b)=>(a.w?a.w.min:99)-(b.w?b.w.min:99)||az(a,b):az);
   $("clist").innerHTML=(f?'<p class="none cf">'+T.match(rows.length,all)+'</p>':'')+'<ul class="condos">'+rows.map(r=>'<li data-i="'+r.i+'"'+' class="k-'+kindOf(r.c)+(r.p?'" tabindex="0"':' nopin"')+'>'+cHtml(r.c)+(r.p?(r.p[2]?'':'<small><em>'+T.approx+'</em></small>'):'<small><em>'+T.notOnMap+'</em></small>')+(r.w?'<small class="wk">'+esc(walkTxt(r.w))+'</small>':(csort==="walk"?'<small class="nw">'+(r.p&&r.p[2]?T.noSubway:T.noWalk)+'</small>':''))+'</li>').join("")+'</ul>';
   $("clist").querySelectorAll("li:not(.nopin)").forEach(li=>{const i=+li.dataset.i;
-    li.addEventListener("mouseenter",()=>{clearTimeout(listHoverT);if(stick||listScrolling)return;listHoverT=setTimeout(()=>{if(!stick&&!listScrolling)hot(id,i,true,false)},110)});li.addEventListener("mouseleave",()=>{clearTimeout(listHoverT);if(!stick)hot(null)});
-    li.addEventListener("focus",()=>hot(id,i,true,false));
+    li.addEventListener("mouseenter",()=>{clearTimeout(listHoverT);if(stick||listScrolling)return;listHoverT=setTimeout(()=>{if(!stick&&!listScrolling)hot(id,i,"peek",false)},110)});li.addEventListener("mouseleave",()=>{clearTimeout(listHoverT);if(!stick)hot(null)});
+    li.addEventListener("focus",()=>hot(id,i,"peek",false));
     li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();li.click()}});
     li.addEventListener("click",()=>{const same=stick&&hotPin===pinOf[id+"|"+i];hot(null);if(!same)hot(id,i,true,true)})});
 }
