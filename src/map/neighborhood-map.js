@@ -479,7 +479,7 @@ function sheetShow(id,i){
    +'<h2>'+esc(name)+'</h2>'
    +(fx[3]?'<p class="sh-by">'+esc(T.shBy(fx[3]))+'</p>':'')
    +(fx[0]||fx[1]||fx[2]?'<div class="sh-stats sh-prime">'+stat(T.shAge,fx[2]?T.shYrs(age,fx[2]):NA)+stat(T.shSuites,fx[1]?fx[1].toLocaleString("en-CA"):NA)+stat(T.shStoreys,fx[0]||NA)+'</div>':'')
-   +'<div class="sh-stats">'+stat(T.shType,esc(T.kind[kind]))+stat(T.shDistrict,id)+stat(T.shSubway,w?esc(shDist(w.k)):"\u2014")+(pre?stat(T.shStatus,esc(preWhen(pre).replace(/^\s*\u00b7\s*/,"")||T.preCon)):"")+'</div>'
+   +'<div class="sh-stats">'+stat(T.shType,esc(T.kind[kind]))+stat(T.shSubway,w?esc(shDist(w.k)):"\u2014")+(pre?stat(T.shStatus,esc(preWhen(pre).replace(/^\s*\u00b7\s*/,"")||T.preCon)):"")+'</div>'
    +'<h3>'+T.shAbout+'</h3><p class="sh-about">'+esc(T.shAboutTxt(name,addr,dName(id,d.name),id,kind,w?T.station(w.x[0]):"",w?shDist(w.k):""))+(p[2]?'':' <em>'+esc(T.shApprox)+'</em>')+'</p>'
    +'<p class="sh-map"><a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(cs[0][1].split(/\s*&\s*|\s*;\s*/)[0].replace(/^(\d+)\s*-\s*\d+\s/,"$1 ")+", Toronto, ON")+'" target="_blank" rel="noopener noreferrer">'+T.shGmaps+' <span aria-hidden="true">\u2197</span></a></p>'
    +(fx[4]?'<h3>'+T.shAmen+'</h3><ul class="sh-amen">'+[...fx[4]].map(ch=>T.amen[SH_ABC.indexOf(ch)]).filter(Boolean).map(a=>'<li>'+esc(a)+'</li>').join("")+'</ul><p class="sh-fine sh-amen-note">'+(pre?T.shAmenPre:T.shAmenNote)+'</p>':'')
