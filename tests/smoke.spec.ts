@@ -126,3 +126,21 @@ test('Neighborhood map opens a district from a #code link', async ({ page }) => 
   await expect(page.locator('#panel.open .badge')).toHaveText('C08');
   await expect(page.locator('ul.condos li').first()).toBeVisible();
 });
+
+// ─── OLDER PHONES ──────────────────────────────────────────
+// iPhones on iOS 16.3 or older ignore "@media (width <= 720px)" and show the desktop layout.
+// The build must keep the long-standing form, "@media (max-width: 720px)" (astro.config.mjs, cssTarget).
+test('phone-size CSS rules are written in the form older iPhones understand', async ({ page, request }) => {
+  let classic = 0;
+  for (const path of ['/', '/condo-map']) {
+    await page.goto(path);
+    const hrefs = await page.locator('link[rel="stylesheet"]').evaluateAll(links => links.map(l => (l as HTMLLinkElement).href));
+    expect(hrefs.length).toBeGreaterThan(0);
+    for (const href of hrefs) {
+      const css = await (await request.get(href)).text();
+      expect(css, href).not.toMatch(/@media[^{]*\(\s*(?:width|height)\s*[<>]/);
+      classic += (css.match(/@media[^{]*\((?:max|min)-width/g) || []).length;
+    }
+  }
+  expect(classic).toBeGreaterThan(20);
+});

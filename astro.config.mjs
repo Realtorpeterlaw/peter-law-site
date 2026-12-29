@@ -9,7 +9,10 @@ export default defineConfig({
   adapter: vercel(),
   trailingSlash: 'never',
   build: { format: 'directory', inlineStylesheets: 'auto' },
-  vite: { build: { cssCodeSplit: true, assetsInlineLimit: 0 } },
+  // cssTarget: keep phone-size rules in the long-standing form (max-width: 720px). Without it the
+  // build writes them as (width <= 720px), which iPhones on iOS 16.3 or older ignore, so those
+  // phones got the desktop layout. Checked by tests/smoke.spec.ts.
+  vite: { build: { cssCodeSplit: true, assetsInlineLimit: 0, cssTarget: ['chrome87', 'edge88', 'firefox78', 'safari14'] } },
   integrations: [
     sitemap({
       i18n: {
