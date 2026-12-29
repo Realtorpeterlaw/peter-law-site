@@ -160,6 +160,12 @@ const BOOKING_URL = "https://cal.com/peter-law-c5lm9q";
       menu.setAttribute('aria-hidden', 'true');
     }
     function open() {
+      // Opened at the very top of a page, the top bar pushes the header (and this button) down, and the
+      // close X would sit on the first row's arrow. Start the list just below the button in that case.
+      const t = toggle.getBoundingClientRect();
+      const list = menu.querySelector('.mobile-nav');
+      const beside = list ? list.getBoundingClientRect().right <= t.left : true;
+      menu.style.paddingTop = beside ? '' : Math.max(76, Math.round(t.bottom) + 6) + 'px';
       document.body.classList.add('mobile-menu-open');
       toggle.setAttribute('aria-expanded', 'true');
       menu.setAttribute('aria-hidden', 'false');
