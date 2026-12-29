@@ -144,3 +144,27 @@ test('phone-size CSS rules are written in the form older iPhones understand', as
   }
   expect(classic).toBeGreaterThan(20);
 });
+
+// ─── PHONE MENU ────────────────────────────────────────────
+// Two things went wrong here unnoticed: after scrolling down, the close button jumped off-screen
+// when the menu opened; and at the top of a page it sat on the first row's arrow.
+test('phone menu: the close button stays on screen and clear of the list', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const top of [0, 1500]) {
+    await page.goto('/for-renters');
+    await page.evaluate(y => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, y); }, top);
+    const toggle = page.locator('.mobile-menu-toggle');
+    const box = async () => (await toggle.boundingBox())!;
+    let b = await box();
+    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);   // by position: a locator click would scroll the page first
+    await expect(page.locator('body')).toHaveClass(/mobile-menu-open/);
+    await page.waitForTimeout(400);                                   // opening animation
+    expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(top);
+    await expect(toggle).toBeInViewport();
+    b = await box();
+    const first = (await page.locator('#mobile-menu .mobile-section-btn').first().boundingBox())!;
+    expect(first.y).toBeGreaterThanOrEqual(b.y + b.height);
+    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+    await expect(page.locator('body')).not.toHaveClass(/mobile-menu-open/);
+  }
+});
