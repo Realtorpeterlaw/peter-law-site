@@ -180,6 +180,11 @@ const BOOKING_URL = "https://cal.com/peter-law-c5lm9q";
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && document.body.classList.contains('mobile-menu-open')) { close(); toggle.focus(); }
     });
+    // A phone turned sideways can become wider than the phone layout. The menu button is hidden there,
+    // so an open menu would stay full-screen with nothing to close it: close it.
+    window.addEventListener('resize', () => {
+      if (document.body.classList.contains('mobile-menu-open') && getComputedStyle(toggle).display === 'none') close();
+    });
     // Desktop dropdowns: keep aria-expanded in sync with the CSS hover/focus-within state
     document.querySelectorAll('.has-dropdown').forEach(li => {
       const trig = li.querySelector('.dropdown-trigger');
