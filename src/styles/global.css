@@ -1447,13 +1447,14 @@ details summary:focus-visible {
 
 /* ---------- Skip to main content (a11y) ---------- */
 .skip-link {
-  position: absolute; top: -40px; left: 0;
+  /* Hidden by its own height, not a fixed -40px: the link is 43 to 46 px tall, so a strip of it showed at the top-left of every page. */
+  position: absolute; top: 0; left: 0; transform: translateY(-110%);
   background: var(--ink, var(--surface)); color: var(--ink);
   padding: 10px 16px; z-index: 10000;
   text-decoration: none; font-size: 15px; font-family: inherit; font-weight: 500;
   border-bottom-right-radius: 2px;
 }
-.skip-link:focus { top: 0; outline: 2px solid var(--warm, var(--accent-gold)); outline-offset: 2px; }
+.skip-link:focus { top: 0; transform: none; outline: 2px solid var(--warm, var(--accent-gold)); outline-offset: 2px; }
 #main-content:focus { outline: none; } /* skip-link target: takes focus, shows no ring around the whole page */
 
 /* Brokerage awards photo on /past-deals (EN, ZH, FR) — sits below the intro
