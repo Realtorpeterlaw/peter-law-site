@@ -154,7 +154,10 @@ const BOOKING_URL = "https://cal.com/peter-law-c5lm9q";
     const toggle = document.querySelector('.mobile-menu-toggle');
     const menu = document.getElementById('mobile-menu');
     if (!toggle || !menu) return;
+    // The page is locked on <html>, not <body>: locking <body> detaches the sticky header, so after
+    // scrolling down the close button jumped off-screen and the menu could not be closed.
     function close() {
+      document.documentElement.classList.remove('mobile-menu-open');
       document.body.classList.remove('mobile-menu-open');
       toggle.setAttribute('aria-expanded', 'false');
       menu.setAttribute('aria-hidden', 'true');
@@ -166,6 +169,7 @@ const BOOKING_URL = "https://cal.com/peter-law-c5lm9q";
       const list = menu.querySelector('.mobile-nav');
       const beside = list ? list.getBoundingClientRect().right <= t.left : true;
       menu.style.paddingTop = beside ? '' : Math.max(76, Math.round(t.bottom) + 6) + 'px';
+      document.documentElement.classList.add('mobile-menu-open');
       document.body.classList.add('mobile-menu-open');
       toggle.setAttribute('aria-expanded', 'true');
       menu.setAttribute('aria-hidden', 'false');

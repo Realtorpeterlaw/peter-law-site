@@ -700,7 +700,9 @@ body.mobile-menu-open .mobile-menu {
   transform: translateY(0);
   transition: opacity var(--dur-base) var(--ease), visibility 0s, transform var(--dur-base) var(--ease);
 }
-body.mobile-menu-open { overflow: hidden; }
+/* Lock the page behind the open menu on <html>. On <body> it made the sticky header (and the close
+   button inside it) jump off-screen whenever the menu was opened after scrolling down. */
+html.mobile-menu-open { overflow: hidden; }
 .mobile-menu-inner { max-width: 560px; margin: 0 auto; padding: 16px 24px 40px; }
 .mobile-nav { list-style: none; padding: 0; margin: 0 0 28px; }
 .mobile-section { border-bottom: 1px solid var(--rule); }
