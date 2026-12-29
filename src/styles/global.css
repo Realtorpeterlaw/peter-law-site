@@ -110,6 +110,9 @@ h2.section-h { font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; fon
 .cta-box .btn-primary { background: var(--bg); color: var(--ink); width: 100%; justify-content: center; }
 .cta-box .btn-primary:hover { background: var(--surface); }
 .cta-box .alt { display: block; text-align: center; margin-top: 14px; font-size: 13px; color: var(--band-dim); }
+/* The number is a text-message link: tappable on phones, where automatic number links are switched off. */
+.cta-box .alt a { display: inline-block; padding: 6px 2px; margin: -6px -2px; color: var(--band-fg); text-decoration: underline; text-underline-offset: 3px; }
+.cta-box .alt a:hover { text-decoration-thickness: 2px; }
 @media (max-width: 900px) { .cta-grid { grid-template-columns: 1fr; gap: 40px; } .cta-section { padding: 72px 0; } }
 
 /* Professional Affiliations band inside CTASection */
