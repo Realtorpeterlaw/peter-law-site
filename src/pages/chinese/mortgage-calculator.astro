@@ -593,6 +593,11 @@ const hreflangAlternates = [
   @media (max-width: 480px) {
     .mc-shared .mc-shared-fields { grid-template-columns: 1fr; }
   }
+  /* 901 to 1100px wide (large phones held sideways, narrow laptop windows): the side column is back,
+     so this card is too narrow for three columns and the third one ran off its edge. */
+  @media (min-width: 901px) and (max-width: 1100px) {
+    .mc-shared .mc-shared-fields { grid-template-columns: 1fr 1fr; }
+  }
   .mc-shared .calc-field select {
     padding-right: 26px;
     box-sizing: border-box;
