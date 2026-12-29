@@ -44,6 +44,12 @@ nav.primary a:hover, nav.primary a.active { color: var(--ink); text-decoration: 
 @media (max-width: 900px) { nav.primary { display: none; } }
 /* Six top-level items: tighten the spacing on narrow desktops so the header never overflows (901–1080px). */
 @media (min-width: 901px) and (max-width: 1080px) { nav.primary ul { gap: 20px; } }
+/* Same range: a long button label (French "Réserver une consultation") wraps inside the button
+   instead of squeezing the menu onto two lines or pushing the page wider than the screen. */
+@media (min-width: 901px) and (max-width: 1080px) {
+  nav.primary { flex-shrink: 0; }
+  .head-cta-desktop { white-space: normal; text-align: center; min-width: 0; }
+}
 
 .btn-primary { background: var(--ink); color: var(--bg); padding: 16px 28px; border-radius: 2px; font-size: 15px; font-weight: 500; transition: background var(--dur-fast) var(--ease); display: inline-flex; align-items: center; gap: 10px; cursor: pointer; border: none; }
 .btn-primary:hover { background: var(--surface); }
@@ -2708,5 +2714,11 @@ body input[type="range"]:focus-visible {
 @media (max-height: 480px) and (orientation: landscape) {
   .head-inner { padding-top: 6px; padding-bottom: 6px; }
   .logo-home-hint { display: none; }
+  /* The drop-downs otherwise inherit the menu's own spacing and their last link falls below a short screen. */
+  nav.primary .dropdown-menu { gap: 0; }
+}
+/* The larger logo is for the phone header only. Above 900px (large phones held sideways) it took the
+   room the full menu needs, and the French menu wrapped onto two lines. */
+@media (max-height: 480px) and (orientation: landscape) and (max-width: 900px) {
   .logo svg { width: 150px; height: auto; }
 }
