@@ -2634,7 +2634,9 @@ html[data-theme="dark"] .ltt-total {
 }
 @media (max-width: 900px) {
   input, select, textarea { min-width: 0; max-width: 100%; }
-  .deals-dots { flex-wrap: wrap; justify-content: center; min-width: 0; }
+  /* The dots stay on one row: on a narrow card each gives up a little width (the tap area stays 44px tall). */
+  .deals-dots { flex-wrap: nowrap; justify-content: center; min-width: 0; }
+  .deals-dot { flex: 0 1 44px; min-width: 0; }
   .deals-footer { flex-wrap: wrap; row-gap: 10px; }
 }
 @media (max-width: 420px) {
