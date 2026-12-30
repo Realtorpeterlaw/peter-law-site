@@ -613,4 +613,17 @@ html details:is(.mc-collapsible, .means-collapse) { background: var(--surface) !
 .affiliations-band .affiliations { flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
 .affiliations-band .affiliations-list { justify-content: center; }
 @media (max-width: 720px) { .affiliations-band .affiliations { align-items: center; gap: 14px; } }
+/* Phones: all three logos share one row (Peter, Dec 2026). Each tile takes a share of the row in
+   proportion to its logo's shape, so the logos shrink together instead of the third dropping to a
+   second row. List order is TRREB, OREA, CREA. 446px is the row's width at the full logo size, and
+   12px is a tile's own padding and border. */
+@media (max-width: 520px) {
+  .affiliations-band .affiliations-list { flex-wrap: nowrap; gap: 8px; width: 100%; max-width: 446px; }
+  .affiliations-band .affiliations-list li { min-width: 0; }
+  .affiliations-band .affiliations-list li:nth-child(1) { flex: 3.95 1 12px; }
+  .affiliations-band .affiliations-list li:nth-child(2) { flex: 2.04 1 12px; }
+  .affiliations-band .affiliations-list li:nth-child(3) { flex: 2.58 1 12px; }
+  html .affiliations-band .affiliations-list a.aff-logo-link { height: auto; padding: 4px; min-width: 0; }
+  .affiliations-band .aff-logo, .affiliations-band .aff-logo-trreb { width: 100%; height: auto; min-width: 0; }
+}
 main thead th { font-size: 11px; }
