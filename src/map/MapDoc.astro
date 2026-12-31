@@ -68,6 +68,7 @@ const S = {
         <input id="find" list="names" placeholder={S.findPh} autocomplete="off"><datalist id="names"></datalist></div>
     </div>
   </details>
+  <script is:inline>/* The layer box loads folded to its header bar below 1280px and open from 1280px, unless the visitor already chose during this visit. */(function(){var y=document.getElementById('layers'),was=null;try{was=sessionStorage.getItem('mapLayers')}catch(e){}y.open=was?was==='1':window.matchMedia('(min-width:1280px)').matches})();</script>
   <div class="note" id="note" role="status"></div>
   <aside class="sheet" id="sheet" aria-label={S.sheetAria} hidden><div class="sh-bar"><button type="button" class="sh-browse" id="sbrowse"></button></div><button type="button" class="pmin smin" id="smin" aria-label={S.smin} title={S.pminT}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><div class="sh-scroll" id="shbody"></div></aside>
   <aside class="panel" id="panel" aria-live="polite" aria-label={S.panelAria}><button type="button" class="pmin" id="pmin" aria-label={S.pmin} title={S.pminT}><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button><button type="button" class="pbar" id="pbar"></button><div class="scroll" id="pbody"></div><div class="cta" id="cta"></div></aside>

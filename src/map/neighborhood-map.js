@@ -13,7 +13,11 @@ const LINE={1:"#f2b600",2:"#1a9a50",4:"#a3238e"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const small=matchMedia("(max-width:720px)");
-if(small.matches)$("layers").open=false;
+/* The layer box: the page has already set it open (1280px and wider) or folded (narrower) as it loaded. When the visitor
+   folds or opens it by hand (a click, or Enter or Space, on its header), that choice is kept for the rest of the visit
+   (this tab), on every page that shows the map. It is noted at the click itself, before the box has changed, so it is
+   the opposite of what the box shows at that moment. A fold the map does by itself on a phone is not a choice. */
+{const y=$("layers");y.querySelector("summary").addEventListener("click",()=>{try{sessionStorage.setItem("mapLayers",y.open?"0":"1")}catch(e){}})}
 
 const map=L.map("map",{zoomSnap:.5,minZoom:7,maxZoom:18,maxBounds:[[42.3,-82.4],[45.7,-76.3]],zoomControl:false});
 /* Keep the map's shapes out of the keyboard Tab order. Their tooltips make every district, community, region and
