@@ -201,12 +201,14 @@ const _breadcrumbLd = _crumbs.length > 1 ? {
   <script is:inline>
     /* Anchor navigation:
        - If target is inside/is a <details>, open the ancestor so content is visible.
-       - Manually scroll with a fixed pixel offset (SCROLL_OFFSET), more reliable
+       - Manually scroll with a fixed pixel offset (scrollOffset), more reliable
          than scrollIntoView({block:'start'}), which is inconsistent across
          browsers when scroll-padding-top is used alongside a sticky header.
        - Applies to TOC clicks AND page loads with a #hash. */
     (function () {
-      var SCROLL_OFFSET = 200; // px below viewport top the target should sit
+      // px below the top of the screen the target should sit. 200 clears the fixed header on desktop.
+      // Phones and tablets (900px and under) have no fixed header, so 104 leaves the same gap as before.
+      function scrollOffset() { return window.matchMedia('(max-width: 900px)').matches ? 104 : 200; }
       function openAncestorDetails(el) {
         if (!el) return false;
         var opened = false;
@@ -224,7 +226,7 @@ const _breadcrumbLd = _crumbs.length > 1 ? {
         var delay = opened ? 60 : 0;
         setTimeout(function () {
           var rect = el.getBoundingClientRect();
-          var target = window.scrollY + rect.top - SCROLL_OFFSET;
+          var target = window.scrollY + rect.top - scrollOffset();
           if (target < 0) target = 0;
           window.scrollTo({ top: target, behavior: 'smooth' });
         }, delay);
