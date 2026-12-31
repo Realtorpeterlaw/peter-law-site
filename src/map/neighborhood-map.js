@@ -468,7 +468,8 @@ function nearbyDraw(id,i){
 /* Condo information sheet: opens over the middle of the map when a building is chosen (from the list or its pin).
    Everything on it comes from data the map already has: the building's name, address, kind and district, plus the
    nearest subway stations, grocery stores and schools worked out from their map positions. Nothing is invented:
-   facts the data does not hold (storeys, suites, prices) are simply not shown. */
+   a fact the data does not hold is left out, label and all (no "Building age" over a dash), and a section with
+   nothing in it (amenities, a nearby list, the whole nearby guide) gets no heading. */
 let shShown=null;
 const SH_ABC="0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const WALK=k=>Math.max(1,Math.round(k*1.3/0.08));
@@ -482,32 +483,34 @@ const shBlock=(ic,title,body)=>'<section class="sh-blk"><h4>'+SH_IC[ic]+'<span>'
 function shSchools(ll){
   const pick=(mask,n)=>shNear(gSch.items.filter(s=>s.f&mask),ll,n,3,s=>s.ll);
   const groups=[[T.shPubK8,pick(1,2)],[T.shPub912,pick(2,1)],[T.shPrivate,pick(12,1)]].filter(g=>g[1].length);
-  if(!groups.length)return '<p class="sh-none">'+T.shNoSchools+'</p>';
-  return '<ul class="sh-list">'+groups.map(g=>g[1].map(o=>shRow("",o.x.n,g[0]+(o.x.inf&&/Grades?\s/i.test(o.x.inf)?" \u00b7 "+o.x.inf.replace(/^.*?(Grades?\s[^\u00b7]+).*$/i,"$1").trim():""),shDist(o.k))).join("")).join("")+'</ul><p class="sh-fine">'+T.shSchoolNote+'</p>'}
+  if(!groups.length)return "";
+  return shBlock("sch",T.shSchoolsH,'<ul class="sh-list">'+groups.map(g=>g[1].map(o=>shRow("",o.x.n,g[0]+(o.x.inf&&/Grades?\s/i.test(o.x.inf)?" \u00b7 "+o.x.inf.replace(/^.*?(Grades?\s[^\u00b7]+).*$/i,"$1").trim():""),shDist(o.k))).join("")).join("")+'</ul><p class="sh-fine">'+T.shSchoolNote+'</p>')}
 function sheetShow(id,i){
   const p=(PINS[id]||[])[i],d=DISTRICTS[id];if(!p||!d)return;
   const cs=d.condos[i].split(";").map(x=>x.split("|")),ll=[p[0],p[1]],kind=kindOf(cs),same=cs.every(c=>c[0]===cs[0][0]);
   const name=same?cs[0][0]:cs.map(c=>c[0]).join(" & "),addr=[...new Set(cs.map(c=>c[1]))].join(" \u00b7 "),pre=cs.find(c=>c[2]==="pre");
   const subs=shNear(STATIONS,ll,3,2.5,s=>[s[1],s[2]]),gro=shNear(GROCERY,ll,3,2,g=>[g[1],g[2]]),w=subs[0];
   shShown=[id,i];
-  const stat=(l,v)=>'<div><small>'+l+'</small><b>'+v+'</b></div>';
-  const fx=cs.map(c=>FACTS[c[1].toLowerCase()]).find(Boolean)||[0,0,0,""],age=fx[2]?Math.max(0,new Date().getFullYear()-fx[2]):-1,NA="\u2014";
+  const stat=(l,v)=>v?'<div><small>'+l+'</small><b>'+v+'</b></div>':'';
+  const fx=cs.map(c=>FACTS[c[1].toLowerCase()]).find(Boolean)||[0,0,0,""],age=fx[2]?Math.max(0,new Date().getFullYear()-fx[2]):-1;
+  const prime=stat(T.shAge,fx[2]?T.shYrs(age,fx[2]):"")+stat(T.shSuites,fx[1]?fx[1].toLocaleString("en-CA"):"")+stat(T.shStoreys,fx[0]||"");
+  const amen=fx[4]?[...fx[4]].map(ch=>T.amen[SH_ABC.indexOf(ch)]).filter(Boolean):[];
+  const near=(subs.length?shBlock("sub",T.shSubwayH,'<ul class="sh-list">'+subs.map(o=>shRow(LINE[o.x[3]],T.station(o.x[0]),T.shLine(o.x[3]),shDist(o.k))).join("")+'</ul>'):"")
+   +(gro.length?shBlock("gro",T.shGroceryH,'<ul class="sh-list">'+gro.map(o=>shRow("",o.x[0],"",shDist(o.k))).join("")+'</ul>'):"");
+  const guide=sch=>near||sch?'<h3>'+T.shGuide+'</h3>'+near+sch:"";   /* schools arrive a moment later the first time: the guide is drawn again then */
   let h='<p class="sh-addr">'+esc(addr)+'<br><span>'+esc(dName(id,d.name))+' \u00b7 Toronto</span></p>'
    +'<h2>'+esc(name)+'</h2>'
    +(fx[3]?'<p class="sh-by">'+esc(T.shBy(fx[3]))+'</p>':'')
-   +(fx[0]||fx[1]||fx[2]?'<div class="sh-stats sh-prime">'+stat(T.shAge,fx[2]?T.shYrs(age,fx[2]):NA)+stat(T.shSuites,fx[1]?fx[1].toLocaleString("en-CA"):NA)+stat(T.shStoreys,fx[0]||NA)+'</div>':'')
-   +'<div class="sh-stats">'+stat(T.shType,esc(T.kind[kind]))+stat(T.shSubway,w?esc(shDist(w.k)):"\u2014")+(pre?stat(T.shStatus,esc(preWhen(pre).replace(/^\s*\u00b7\s*/,"")||T.preCon)):"")+'</div>'
+   +(prime?'<div class="sh-stats sh-prime">'+prime+'</div>':'')
+   +'<div class="sh-stats">'+stat(T.shType,esc(T.kind[kind]))+stat(T.shSubway,w?esc(shDist(w.k)):"")+(pre?stat(T.shStatus,esc(preWhen(pre).replace(/^\s*\u00b7\s*/,"")||T.preCon)):"")+'</div>'
    +'<h3>'+T.shAbout+'</h3><p class="sh-about">'+esc(T.shAboutTxt(name,addr,dName(id,d.name),id,kind,w?T.station(w.x[0]):"",w?shDist(w.k):""))+(p[2]?'':' <em>'+esc(T.shApprox)+'</em>')+'</p>'
    +'<p class="sh-map"><a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(cs[0][1].split(/\s*&\s*|\s*;\s*/)[0].replace(/^(\d+)\s*-\s*\d+\s/,"$1 ")+", Toronto, ON")+'" target="_blank" rel="noopener noreferrer">'+T.shGmaps+' <span aria-hidden="true">\u2197</span></a></p>'
-   +(fx[4]?'<h3>'+T.shAmen+'</h3><ul class="sh-amen">'+[...fx[4]].map(ch=>T.amen[SH_ABC.indexOf(ch)]).filter(Boolean).map(a=>'<li>'+esc(a)+'</li>').join("")+'</ul><p class="sh-fine sh-amen-note">'+(pre?T.shAmenPre:T.shAmenNote)+'</p>':'')
-   +'<h3>'+T.shGuide+'</h3>'
-   +shBlock("sub",T.shSubwayH,subs.length?'<ul class="sh-list">'+subs.map(o=>shRow(LINE[o.x[3]],T.station(o.x[0]),T.shLine(o.x[3]),shDist(o.k))).join("")+'</ul>':'<p class="sh-none">'+T.shNoSubway+'</p>')
-   +shBlock("gro",T.shGroceryH,gro.length?'<ul class="sh-list">'+gro.map(o=>shRow("",o.x[0],"",shDist(o.k))).join("")+'</ul>':'<p class="sh-none">'+T.shNoGrocery+'</p>')
-   +shBlock("sch",T.shSchoolsH,'<div id="shsch">'+(gSch.items.length?shSchools(ll):'<p class="sh-none">'+T.shLoading+'</p>')+'</div>')
+   +(amen.length?'<h3>'+T.shAmen+'</h3><ul class="sh-amen">'+amen.map(a=>'<li>'+esc(a)+'</li>').join("")+'</ul><p class="sh-fine sh-amen-note">'+(pre?T.shAmenPre:T.shAmenNote)+'</p>':'')
+   +'<div id="shguide">'+guide(gSch.items.length?shSchools(ll):"")+'</div>'
    +'<p class="sh-fine">'+T.shFine+'</p>';
   $("shbody").innerHTML=h;$("shbody").scrollTop=0;$("sheet").hidden=false;
   if(!roomy.matches&&listOpen()){const had=$("panel").contains(document.activeElement);$("panel").classList.add("mini");panels();if(had)$("sbrowse").focus({preventScroll:true})}else panels();
-  if(!gSch.items.length)schData().then(()=>{mkDirty();if(shShown&&shShown[0]===id&&shShown[1]===i&&$("shsch"))$("shsch").innerHTML=shSchools(ll)},()=>{if(shShown&&shShown[0]===id&&shShown[1]===i&&$("shsch"))$("shsch").innerHTML='<p class="sh-none">'+T.shSchoolsFail+'</p>'});
+  if(!gSch.items.length)schData().then(()=>{mkDirty();if(shShown&&shShown[0]===id&&shShown[1]===i&&$("shguide"))$("shguide").innerHTML=guide(shSchools(ll))},()=>{});
 }
 function sheetHide(){shShown=null;const s=$("sheet");if(s&&!s.hidden)s.hidden=true}
 /* The sheet is docked beside the district list, so on wide screens the map is clear between the sheet and the layer

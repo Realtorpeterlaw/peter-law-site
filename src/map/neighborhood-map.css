@@ -865,7 +865,6 @@ ul.condos li:focus-visible,.sort button:focus-visible,.views button:focus-visibl
 .sh-dot{flex:none;width:10px;height:10px;border-radius:50%}
 .sh-n{flex:1;min-width:0}.sh-n b{display:block;font-weight:600;overflow-wrap:anywhere}.sh-n small{display:block;color:#5d6976;font-size:11.5px}
 .sh-d{flex:none;font-weight:700;color:#167a4a;font-size:12.5px;white-space:nowrap}
-.sh-none{margin:0;color:#5d6976;font-size:13px}
 .sh-fine{margin:6px 0 0;color:#5d6976;font-size:11.5px;line-height:1.4}
 
 .sheet a:focus-visible{outline:3px solid #2a56b0;outline-offset:2px}
@@ -883,7 +882,7 @@ ul.condos li:focus-visible,.sort button:focus-visible,.views button:focus-visibl
 .sheet:not([hidden])~.panel.mini{display:none}
 @media (max-width:720px){.sheet{top:56px;left:0;right:0;bottom:0;border-radius:2px 2px 0 0}.sheet h2{font-size:18px}}
 .sh-by{margin:-8px 0 14px;font-size:13px;color:#5d6976}
-.sh-stats.sh-prime{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px;background:#16202b;border-color:#16202b}
+.sh-stats.sh-prime{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);margin-bottom:8px;background:#16202b;border-color:#16202b}
 .sh-stats.sh-prime div{background:#16202b;color:#fff;padding:12px 12px}
 .sh-stats.sh-prime small{color:#b9c4cf}
 .sh-stats.sh-prime b{font-size:20px;line-height:1.15}.sh-stats.sh-prime b small{display:inline;font-size:11.5px;letter-spacing:0;text-transform:none;font-weight:400;color:#b9c4cf}
