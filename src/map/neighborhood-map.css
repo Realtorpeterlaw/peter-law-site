@@ -788,8 +788,13 @@ ul.condos li.hot,ul.condos li:hover:not(.nopin){background:#fff3d6;border-color:
 .spot.found{border-radius:2px;padding-left:6px;padding-right:6px}
 ul.condos li.picked{background:#fff3d6;border-color:#e2a33a;box-shadow:0 0 0 3px rgba(255,180,0,.28),0 0 16px rgba(255,180,0,.55)}
 ul.condos li div+div{margin-top:7px;padding-top:7px;border-top:1px dashed var(--line)}
-.sort{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--mute);margin:-2px 0 9px}
-.sort select{font:inherit;font-size:13px;color:var(--ink);padding:4px 6px;border:1px solid #c5ccd4;border-radius:2px;background:#fff;flex:1;min-width:0}
+.sort{display:flex;align-items:center;flex-wrap:wrap;gap:5px;font-size:12.5px;color:var(--mute);margin:-2px 0 9px}
+.sort span{margin-right:3px}
+.sort button{font:inherit;font-size:12.5px;font-weight:600;color:var(--ink);padding:4px 9px;border:1px solid #c5ccd4;border-radius:2px;background:#fff;cursor:pointer}
+.sort button:hover{background:#eef1f4}
+.sort button.on{background:#16202b;color:#fff;border-color:#16202b}
+.sortnote{margin:-3px 0 8px}
+ul.condos b.far{float:right;margin-left:8px;font-size:12px;font-weight:700;color:var(--ink);white-space:nowrap}
 ul.condos small.nw{color:var(--mute);margin-top:2px}
 ul.condos small.wk{color:#1a7f5a;font-weight:600;margin-top:2px}
 ul.condos em{font-style:normal;font-weight:400;color:#b97d16;font-size:11.5px}
@@ -806,8 +811,8 @@ ul.condos small{display:block;font-weight:400;color:var(--mute);font-size:12px}
  .leaflet-control-attribution{font-size:10px}
  .legend{bottom:44px}
 }
-ul.condos li:focus-visible,.views button:focus-visible,.layers summary:focus-visible,.retry:focus-visible,.zp button:focus-visible{outline:3px solid #2a56b0;outline-offset:2px}
-.lbody input:focus-visible,.find input:focus-visible,.sort select:focus-visible,.cfind:focus-visible{outline:3px solid #2a56b0;outline-offset:1px}
+ul.condos li:focus-visible,.sort button:focus-visible,.views button:focus-visible,.layers summary:focus-visible,.retry:focus-visible,.zp button:focus-visible{outline:3px solid #2a56b0;outline-offset:2px}
+.lbody input:focus-visible,.find input:focus-visible,.cfind:focus-visible{outline:3px solid #2a56b0;outline-offset:1px}
 
 .lcols{display:grid;grid-template-columns:auto auto;justify-content:space-between;gap:8px;align-items:start}.lcol{min-width:0}
 .lbody .sw-cap{display:inline-block;width:16px;height:16px;margin:0 6px 0 -1px;vertical-align:-3px;background:no-repeat center/contain}
@@ -881,7 +886,7 @@ ul.condos li:focus-visible,.views button:focus-visible,.layers summary:focus-vis
 /* Touch devices: 16px fields stop iOS zooming in on tap; larger zoom buttons */
 @media (pointer:coarse){
  .find input,.cfind{font-size:16px}
- .sh-browse{min-height:40px}
+ .sh-browse,.sort button{min-height:40px}
  .leaflet-touch .leaflet-bar a{width:36px;height:36px;line-height:36px}
  .top a{padding:8px 12px}
 }

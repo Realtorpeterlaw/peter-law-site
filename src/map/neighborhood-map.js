@@ -318,7 +318,8 @@ map.getContainer().addEventListener("mousemove",ev=>{if(!openTip)return;const el
 map.getContainer().addEventListener("mouseleave",()=>{if(!stick)hot(null);tipClose()});
 map.on("zoomstart",()=>{if(!stick)tipClose()});
 document.addEventListener("visibilitychange",()=>{if(document.hidden)tipClose()});
-function hot(id,i,pan,keep){
+function hot(id,i,pan,keep){hotSet(id,i,pan,keep);listSync()}
+function hotSet(id,i,pan,keep){
   if(hotPin){if(mkTipIt===hotPin)mkTip(null);hotPin=null;mkDirty()}
   document.querySelectorAll("ul.condos li.hot,ul.condos li.picked").forEach(l=>l.classList.remove("hot","picked"));
   stick=!!keep;if(id==null||!keep){sheetHide();if(id==null)return}
@@ -384,13 +385,13 @@ function pick(id,comm,fly,quiet){plStatic().catch(()=>{});
     return '<div class="sg b-'+b+'"><b><i></i>'+BOARD[b]+' · '+l.length+'</b><div class="chips">'+l.map(s=>'<span>'+esc(s[0])+(s[2]?' <u>'+T.secondary+'</u>':'')+'</span>').join("")+'</div></div>'}).join("")+'</details>';
   h+='<details class="sec sch"><summary><h3>'+T.highlights+' <span>'+spots.length+' · <em>'+T.show+'</em></span></h3><p class="sum">'+esc(T.andMore(spots.slice(0,2).map(s=>s[0]).join(T.sep||', '),spots.length-2))+'</p></summary>'+spots.map((s,i)=>'<div class="spot t-'+s[1]+'"><div class="rank">'+(i+1)+'</div><div><b>'+esc(s[0])+'</b><small><span class="tag">'+TYPE[s[1]]+'</span>'+esc(spotLine(s[0],s[2]))+'</small></div></div>').join("")+'</details>';
   h+='<details class="sec sch" id="nearby"'+(nbOpen?" open":"")+'><summary><h3>'+T.nearbyH+' <span id="nbcount"><em>'+T.show+'</em></span></h3><p class="sum" id="nbsum">'+T.nearbySum+'</p></summary><div id="nbbody"><p class="none">'+T.nearbyEmpty+'</p></div></details>';
-  h+='<div class="sec"><h3>'+T.condosH+' <span>'+(nb?T.buildings(nb):'')+'</span></h3>'+(condos.length?'<label class="sort">'+T.sortBy+' <select id="csort"><option value="az">'+T.az+'</option><option value="za">'+T.za+'</option><option value="walk">'+T.walkSort+'</option></select></label>'+(condos.length>12?'<input id="cfind" class="cfind" placeholder="'+T.filterPh+'" autocomplete="off" aria-label="'+T.filterAria+'">':'')+'<div id="clist"></div>':'<p class="none">'+T.housesOnly(id)+'</p>')+'</div>';
+  h+='<div class="sec"><h3>'+T.condosH+' <span>'+(nb?T.buildings(nb):'')+'</span></h3>'+(condos.length?'<div class="sort" id="csort" role="group" aria-label="'+T.sortBy+'"><span>'+T.sortBy+'</span>'+[["near",T.sNear,""],["az","A\u2013Z",T.az],["za","Z\u2013A",T.za],["walk",T.sSub,T.walkSort]].map(o=>'<button type="button" data-s="'+o[0]+'"'+(o[2]?' title="'+o[2]+'"':'')+'>'+o[1]+'</button>').join("")+'</div><p class="none sortnote" id="csortnote" hidden></p>'+(condos.length>12?'<input id="cfind" class="cfind" placeholder="'+T.filterPh+'" autocomplete="off" aria-label="'+T.filterAria+'">':'')+'<div id="clist"></div>':'<p class="none">'+T.housesOnly(id)+'</p>')+'</div>';
   h+='<div class="beta"><p>'+T.feedback('<a href="mailto:'+esc(AGENT.email)+'?subject='+encodeURIComponent(T.feedbackSubj(id))+'">'+esc(AGENT.email)+'</a>',esc(AGENT.phone))+'</p>'
    +'<p>'+T.verify+'</p>'
    +'<p>'+T.sources+'</p></div>';
   $("pbody").innerHTML=h;$("pbody").scrollTop=0;
   if($("nearby"))$("nearby").addEventListener("toggle",e=>{nbOpen=e.target.open});
-  hot(null);cfilter="";if($("cfind"))$("cfind").oninput=e=>{cfilter=e.target.value;hot(null);fillCondos(id)};if($("csort")){$("csort").value=csort;$("csort").onchange=e=>{csort=e.target.value;hot(null);fillCondos(id)};fillCondos(id)}
+  hot(null);cfilter="";if($("cfind"))$("cfind").oninput=e=>{cfilter=e.target.value;hot(null);fillCondos(id)};if($("csort")){$("csort").querySelectorAll("button").forEach(b=>b.onclick=()=>{csort=b.dataset.s;fillCondos(id,true)});fillCondos(id)}
   $("cta").innerHTML='<a class="cta-call" href="https://wa.me/1'+AGENT.phone.replace(/\D/g,"")+'" target="_blank" rel="noopener" aria-label="'+esc(T.callMeAria)+'">'+esc(T.callMe)+'</a>';
   $("panel").classList.add("open");$("panel").classList.toggle("mini",!!shut);panels();
   {const nm=esc(comm||dName(id,d.name));$("pbar").innerHTML='<span class="pb-badge" style="background:'+COL[id[0]][1]+'">'+id+'</span><span class="pb-txt"><b>'+(nb?T.browse:nm)+'</b><small>'+(nb?nm+" \u00b7 "+T.buildings(nb):T.showDetails)+'</small></span><svg class="pb-up" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
@@ -521,7 +522,17 @@ function pinClear(){const t=stick&&hotPin&&sheetStrip();if(!t)return;const x=map
 function sheetCentre(ll,z){const g=sheetGap();ll=L.latLng(ll);return g?map.unproject(map.project(ll,z).add([map.getSize().x/2-(g[0]+g[1])/2,0]),z):ll}
 $("smin").onclick=()=>{hot(null)};
 /* condominium list: sorted view of DISTRICTS[id].condos; data-i keeps the original index so pins still line up */
-let csort="az",cfilter="";
+let csort="near",cfilter="";
+/* "Nearest" order is by straight-line distance: from the chosen building (each row then shows how far it is), or from
+   the middle of the map while no building is chosen (sorted again when the map comes to rest). listKey is what the
+   list was last drawn for, so it is drawn again only when that changes; a chosen building keeps its highlight and is
+   brought into view. */
+let listKey="",listQ=0,listMoveT=0;
+const selPin=()=>stick&&hotPin&&hotPin.id===sel?hotPin:null;
+const refKey=()=>{if(csort!=="near")return csort;const m=selPin();if(m)return"b"+m.i;const c=map.getCenter();return"c"+c.lat.toFixed(5)+","+c.lng.toFixed(5)};
+function listSync(){if(listQ)return;listQ=1;Promise.resolve().then(()=>{listQ=0;if(sel&&$("clist")&&refKey()!==listKey)fillCondos(sel,true)})}
+map.on("moveend",()=>{clearTimeout(listMoveT);listMoveT=setTimeout(()=>{if(csort==="near"&&!selPin()&&listOpen())listSync()},160)});
+const farTxt=k=>{const m=Math.round(k*100)*10;return m<1000?T.shM(Math.max(10,m)):T.shKm(k<10?k.toFixed(1):Math.round(k))};
 const PRE=x=>'<u class="pre">'+T.preCon+esc(preWhen(x))+'</u>';
 /* a building with several addresses under one name is written once; true twins keep both names */
 function cHtml(c){const pre=c.some(x=>x[2]==="pre")?" "+PRE(c.find(x=>x[2]==="pre")):"";
@@ -532,17 +543,23 @@ function cHtml(c){const pre=c.some(x=>x[2]==="pre")?" "+PRE(c.find(x=>x[2]==="pr
    the list stutter). A row reacts only once the pointer rests on it. */
 let listScrolling=false,listScrollT=0,listHoverT=0;
 $("pbody").addEventListener("scroll",()=>{listScrolling=true;clearTimeout(listScrollT);clearTimeout(listHoverT);listScrollT=setTimeout(()=>{listScrolling=false},180)},{passive:true});
-function fillCondos(id){
-  const rows=DISTRICTS[id].condos.map((s,i)=>{const c=s.split(";").map(x=>x.split("|")),p=(PINS[id]||[])[i];return{i,c,p,w:walkTo(p),key:c[0][0].replace(/^the\s+/i,"").toLowerCase()}});
+function fillCondos(id,show){
+  const near=csort==="near",m=selPin(),c0=map.getCenter(),from=near?(m?m.ll:[c0.lat,c0.lng]):null;listKey=refKey();
+  const rows=DISTRICTS[id].condos.map((s,i)=>{const c=s.split(";").map(x=>x.split("|")),p=(PINS[id]||[])[i];return{i,c,p,w:walkTo(p),far:from&&p?km(from,[p[0],p[1]]):null,key:c[0][0].replace(/^the\s+/i,"").toLowerCase()}});
   const az=(a,b)=>a.key.localeCompare(b.key,"en",{numeric:true});
   const f=cfilter.trim().toLowerCase(),all=rows.length;if(f)for(let k=rows.length-1;k>=0;k--){if(!rows[k].c.some(x=>(x[0]+" "+x[1]).toLowerCase().includes(f)))rows.splice(k,1)}
-  rows.sort(csort==="za"?(a,b)=>az(b,a):csort==="walk"?(a,b)=>(a.w?a.w.min:99)-(b.w?b.w.min:99)||az(a,b):az);
-  $("clist").innerHTML=(f?'<p class="none cf">'+T.match(rows.length,all)+'</p>':'')+'<ul class="condos">'+rows.map(r=>'<li data-i="'+r.i+'"'+' class="k-'+kindOf(r.c)+(r.p?'" tabindex="0"':' nopin"')+'>'+cHtml(r.c)+(r.p?(r.p[2]?'':'<small><em>'+T.approx+'</em></small>'):'<small><em>'+T.notOnMap+'</em></small>')+(r.w?'<small class="wk">'+esc(walkTxt(r.w))+'</small>':(csort==="walk"?'<small class="nw">'+(r.p&&r.p[2]?T.noSubway:T.noWalk)+'</small>':''))+'</li>').join("")+'</ul>';
+  rows.sort(csort==="za"?(a,b)=>az(b,a):csort==="walk"?(a,b)=>(a.w?a.w.min:99)-(b.w?b.w.min:99)||az(a,b):near?(a,b)=>(a.far==null)-(b.far==null)||a.far-b.far||az(a,b):az);
+  const af=document.activeElement,fi=af&&af.parentNode&&af.parentNode.parentNode===$("clist")?af.dataset.i:null;   /* a row that has the keyboard focus keeps it through the redraw */
+  $("clist").innerHTML=(f?'<p class="none cf">'+T.match(rows.length,all)+'</p>':'')+'<ul class="condos">'+rows.map(r=>'<li data-i="'+r.i+'"'+' class="k-'+kindOf(r.c)+(r.p?'" tabindex="0"':' nopin"')+'>'+(m&&r.far!=null&&r.i!==m.i?'<b class="far">'+esc(farTxt(r.far))+'</b>':'')+cHtml(r.c)+(r.p?(r.p[2]?'':'<small><em>'+T.approx+'</em></small>'):'<small><em>'+T.notOnMap+'</em></small>')+(r.w?'<small class="wk">'+esc(walkTxt(r.w))+'</small>':(csort==="walk"?'<small class="nw">'+(r.p&&r.p[2]?T.noSubway:T.noWalk)+'</small>':''))+'</li>').join("")+'</ul>';
   $("clist").querySelectorAll("li:not(.nopin)").forEach(li=>{const i=+li.dataset.i;
     li.addEventListener("mouseenter",()=>{clearTimeout(listHoverT);if(stick||listScrolling)return;listHoverT=setTimeout(()=>{if(!stick&&!listScrolling)hot(id,i,"peek",false)},110)});li.addEventListener("mouseleave",()=>{clearTimeout(listHoverT);if(!stick)hot(null)});
     li.addEventListener("focus",()=>{if(!stick)hot(id,i,"peek",false)});
     li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();li.click()}});
     li.addEventListener("click",()=>{const same=stick&&hotPin===pinOf[id+"|"+i]&&!$("sheet").hidden;hot(null);if(!same)hot(id,i,true,true)})});
+  $("csort").querySelectorAll("button").forEach(b=>{const on=b.dataset.s===csort;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+  {const n=$("csortnote");n.hidden=!near;n.textContent=near?(m?T.distFrom(DISTRICTS[id].condos[m.i].split(";")[0].split("|")[0]):T.distMap):""}
+  if(m){const li=$("clist").querySelector('li[data-i="'+m.i+'"]');if(li){li.classList.add("hot","picked");if(show)panelScrollTo(li,true)}}
+  if(fi!=null){const li=$("clist").querySelector('li[data-i="'+fi+'"]');if(li)li.focus({preventScroll:true})}
 }
 function unpick(){hot(null);glowClear();$("panel").classList.remove("open","mini");panels();sel=selComm=null;restyle()}
 /* minimize: the panel folds into a small bar (district badge, name, "Show details") so the map is free again;
@@ -552,7 +569,7 @@ $("pmin").onclick=()=>{$("panel").classList.add("mini");panels();($("sheet").hid
    building stays chosen, lit in the list and in view, and its row or its pin brings the sheet back. */
 function listShow(){const p=$("panel");p.classList.remove("mini");p.classList.add("open");
   if(!roomy.matches&&!$("sheet").hidden){shShown=null;$("sheet").hidden=true}
-  panels();const li=stick&&document.querySelector("ul.condos li.picked");
+  panels();if(sel&&$("clist")&&refKey()!==listKey)fillCondos(sel);const li=stick&&document.querySelector("ul.condos li.picked");
   if(li){panelScrollTo(li,true);li.focus({preventScroll:true})}else $("pmin").focus({preventScroll:true});pinClear()}
 $("pbar").onclick=listShow;$("sbrowse").onclick=listShow;
 $("sbrowse").innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>'+T.browse+'</span>';panels();
