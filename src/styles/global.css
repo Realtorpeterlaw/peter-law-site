@@ -735,9 +735,13 @@ html.mobile-menu-open { overflow: hidden; }
 .prose-body .quiz-form .quiz-sub { max-width: none; }
 .quiz-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 16px; margin-bottom: 18px; }
 .quiz-field-full { grid-column: 1 / -1; }
-.quiz-field { display: flex; flex-direction: column; gap: 4px; }
+/* Two fields side by side keep their boxes level: each label and box sits at the bottom of its row, so a
+   label that runs onto a second line no longer pushes its box below its neighbour's. */
+.quiz-field { display: flex; flex-direction: column; justify-content: flex-end; gap: 4px; }
 .quiz-field label { font-size: 12px; color: var(--ink-soft); font-weight: 500; }
 .quiz-field select, .quiz-field input { font-family: inherit; font-size: 16px; padding: 9px 12px; border: 1px solid var(--rule); border-radius: 2px; background: var(--surface); color: var(--ink); width: 100%; }
+/* ...and are one height: a drop-down or date box came out 2px taller than a text box. */
+.quiz-field select, .quiz-field input:not([type="checkbox"]):not([type="radio"]) { min-height: 44px; }
 .quiz-field select:focus, .quiz-field input:focus { outline: none; border-color: var(--ink); }
 .quiz-cta { align-self: flex-start; }
 @media (max-width: 480px) { .quiz-fields { grid-template-columns: 1fr; } .quiz-form { padding: 28px 24px 24px; } }
