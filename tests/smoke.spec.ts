@@ -254,6 +254,20 @@ test('Condo map: compare two buildings side by side', async ({ page }) => {
   await expect(page.locator('#cmp li')).toHaveCount(1);
 });
 
+// District codes (C01, W10...) mean little to a visitor: the suggestions name the district instead.
+test('Condo map: search suggestions show no district codes; typing a code still works', async ({ page }) => {
+  await page.goto('/condo-map');
+  await page.locator('#find').focus();                                // the long list is added on first use
+  const opts = await page.locator('#names option').evaluateAll((os) => os.map((o) => [(o as HTMLOptionElement).value, o.getAttribute('label') || '']));
+  expect(opts.length).toBeGreaterThan(2000);
+  expect(opts.filter(([v]) => /^[CEW]\d\d$/.test(v))).toHaveLength(0);                       // no bare codes
+  expect(opts.filter(([v, l]) => /(^|[^A-Za-z0-9])[CEW]\d\d($|[^A-Za-z0-9])/.test(l) || /\([CEW]\d\d\)$/.test(v))).toHaveLength(0);   // none in a tag or after a name
+  expect(opts.some(([v, l]) => v === 'Minto Plaza' && l === 'Condo · Downtown Core & West')).toBe(true);
+  await page.fill('#find', 'C08');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#panel.open .badge')).toHaveText('C08');
+});
+
 // ─── OLDER PHONES ──────────────────────────────────────────
 // iPhones on iOS 16.3 or older ignore "@media (width <= 720px)" and show the desktop layout.
 // The build must keep the long-standing form, "@media (max-width: 720px)" (astro.config.mjs, cssTarget).

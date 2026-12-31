@@ -632,19 +632,22 @@ const names={};Object.keys(DISTRICTS).forEach(k=>names[k.toLowerCase()]=[k,null]
 COMM.features.forEach(f=>{const p=f.properties,key=p.n.toLowerCase();if(names[key])p.dup=1;else names[key]=[p.d,p.n]});
 const EXTRA={"leslieville":["E01","South Riverdale"],"liberty village":["C01","Niagara"],"king west":["C01","Niagara"],"cityplace":["C01","Waterfront Communities-The Island"],"yorkville":["C02","Annex"],"distillery district":["C08","Waterfront Communities-The Island"],"st. lawrence":["C08","Waterfront Communities-The Island"],"the junction":["W02","Junction Area"],"humber bay shores":["W06","Mimico (includes Humber Bay Shores)"],"north york centre":["C14","Willowdale East"],"scarborough town centre":["E09","Bendale"],"davisville":["C10","Mount Pleasant West"],"entertainment district":["C01","Waterfront Communities-The Island"],"chinatown":["C01","Kensington-Chinatown"],"greektown":["E03","Playter Estates-Danforth"],"koreatown":["C01","Palmerston-Little Italy"],"korea town":["C01","Palmerston-Little Italy"]};
 Object.assign(names,EXTRA);
-$("names").innerHTML=Object.keys(DISTRICTS).map(k=>'<option value="'+k+'">').join("")+Object.keys(names).filter(k=>names[k][1]).sort().map(k=>'<option value="'+esc(k.replace(/\b[a-z]/g,m=>m.toUpperCase()))+'">').join("")+Object.keys(regPoly).map(k=>'<option value="'+esc(k.replace(/\b[a-z]/g,m=>m.toUpperCase()))+'">').join("");
+/* District codes (C01, W10...) are not offered as suggestions: they mean little to a visitor. Typing one still opens its district. */
+$("names").innerHTML=Object.keys(names).filter(k=>names[k][1]).sort().map(k=>'<option value="'+esc(k.replace(/\b[a-z]/g,m=>m.toUpperCase()))+'">').join("")+Object.keys(regPoly).map(k=>'<option value="'+esc(k.replace(/\b[a-z]/g,m=>m.toUpperCase()))+'">').join("");
 /* Places in the search box: every condominium, school and park. Each name points to its district;
-   condos also to their pin. Names used in more than one district get the district code added. */
+   condos also to their pin. The small tag beside a name gives its kind and its district by name ("Condo · Downtown
+   Core & West"), never by code. Names used in more than one district get the district's name added. */
 const places={},placeOpts=[];
-(function(){const add=(name,lab,t)=>{let v=name,k=v.toLowerCase();if(places[k]&&!(places[k].t==="c"&&t.t==="c"&&places[k].id===t.id&&places[k].i===t.i)){v=name+" ("+t.id+")";k=v.toLowerCase();if(places[k])return}
+(function(){const dTag=id=>dName(id,DISTRICTS[id].name);
+  const add=(name,lab,t)=>{let v=name,k=v.toLowerCase();if(places[k]&&!(places[k].t==="c"&&t.t==="c"&&places[k].id===t.id&&places[k].i===t.i)){v=name+" ("+(t.id?dTag(t.id):lab)+")";k=v.toLowerCase();if(places[k])return}
     if(places[k])return;places[k]=t;placeOpts.push([v,lab])};
   Object.keys(DISTRICTS).forEach(id=>{const d=DISTRICTS[id];
-    d.condos.forEach((c,i)=>c.split(";").forEach(x=>add(x.split("|")[0],KIND[kindOf([x.split("|")])]+" · "+id,{t:"c",id,i})));
-    (SCHOOLS[id]||[]).forEach(sc=>add(sc[0],T.school+" · "+id,{t:"s",id,n:sc[0]}));
-    d.spots.forEach(sp=>{const a=sp.split("|");if(a[1]==="park")add(a[0],T.park+" · "+id,{t:"p",id,n:a[0]})})});
+    d.condos.forEach((c,i)=>c.split(";").forEach(x=>add(x.split("|")[0],KIND[kindOf([x.split("|")])]+" · "+dTag(id),{t:"c",id,i})));
+    (SCHOOLS[id]||[]).forEach(sc=>add(sc[0],T.school+" · "+dTag(id),{t:"s",id,n:sc[0]}));
+    d.spots.forEach(sp=>{const a=sp.split("|");if(a[1]==="park")add(a[0],T.park+" · "+dTag(id),{t:"p",id,n:a[0]})})});
   MALLS.forEach(m=>add(m[0],T.mall,{t:"m",ll:[m[1],m[2]]}));
   UNIS.forEach(u=>add(u[0],T.campus,{t:"m",ll:[u[1],u[2]]}));
-  add("The Well",T.shopsDining+" \u00b7 C01",{t:"m",ll:[43.6430,-79.3955]});
+  add("The Well",T.shopsDining+" \u00b7 "+dTag("C01"),{t:"m",ll:[43.6430,-79.3955]});
   /* everyday short names people type */
   const al={"candy loft":"candy factory lofts","candy lofts":"candy factory lofts","uoft":"university of toronto, st. george","u of t":"university of toronto, st. george","tmu":"toronto metropolitan university","toy factory":"toy factory lofts"};Object.keys(al).forEach(k=>{if(places[al[k]]&&!places[k])places[k]=places[al[k]]})})();
 /* the long list goes into the search suggestions the first time the box is used, not while the map loads */
