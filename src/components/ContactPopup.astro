@@ -10,6 +10,7 @@ const T = {
   fr: { text: 'Du mal à obtenir un logement à louer? Vous êtes au bon endroit😏', link: 'Écrire à Peter', avatar: 'Écrire à Peter sur WhatsApp', close: 'Fermer' },
 }[lang];
 ---
+<div class="cp-rail">
 <aside class="cp cpc" id="contact-popup" aria-label={T.link} hidden>
   <div class="cpc-bubble">
     <button type="button" class="cpc-x" aria-label={T.close} data-cp-close>&times;</button>
@@ -20,6 +21,7 @@ const T = {
     <img src="/photos/peter-avatar.webp" alt="Peter Law" width="64" height="64" loading="lazy" decoding="async">
   </a>
 </aside>
+</div>
 
 <script is:inline>
   (function () {
@@ -52,7 +54,14 @@ const T = {
 </script>
 
 <style>
-  .cp { position: fixed; right: 16px; bottom: 16px; z-index: 900; width: 300px; max-width: calc(100vw - 24px);
+  /* The rail is a zero-width column pinned to the top-right corner, as tall as the SMALLEST screen area
+     (100svh: what is left when the browser's own bars are fully shown). The pop-up sits at its bottom.
+     Anchored to the screen's bottom edge instead, the pop-up dropped into the strip that iPhone Safari
+     (iOS 26) stops drawing once its toolbar hides on scroll, and the photo was cut off.
+     Browsers without svh keep the old bottom-edge anchor. */
+  .cp-rail { position: fixed; right: 0; bottom: 0; width: 0; height: 0; z-index: 900; pointer-events: none; }
+  @supports (height: 100svh) { .cp-rail { top: 0; bottom: auto; height: 100svh; } }
+  .cp { position: absolute; right: 16px; bottom: 16px; pointer-events: auto; width: 300px; max-width: calc(100vw - 24px);
         display: flex; flex-direction: column; align-items: flex-end; gap: 12px; text-align: left; color: var(--ink);
         opacity: 0; transform: translateY(12px); transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease); }
   .cp.cp-in { opacity: 1; transform: none; }
