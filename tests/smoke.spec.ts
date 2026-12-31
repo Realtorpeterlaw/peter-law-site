@@ -127,6 +127,29 @@ test('Neighborhood map opens a district from a #code link', async ({ page }) => 
   await expect(page.locator('ul.condos li').first()).toBeVisible();
 });
 
+// With a condo's sheet open, moving the mouse over a red pin used to drop the selection and close the sheet.
+test('Neighborhood map: the pointer passing over a pin keeps the open condo sheet', async ({ page }) => {
+  await page.setViewportSize({ width: 1832, height: 1200 });   // wide enough for a free strip of map beside the sheet
+  await page.goto('/condo-map');
+  await page.fill('#find', 'Minto Plaza');
+  await page.keyboard.press('Enter');
+  const sheet = page.locator('#sheet');
+  await expect(sheet.locator('h2')).toHaveText('Minto Plaza');
+  // The map flies the building to the middle of the strip between the sheet and the layer box, at half height.
+  const pin = await page.evaluate(() => {
+    const s = document.getElementById('sheet')!, y = document.getElementById('layers')!, m = document.getElementById('map')!.getBoundingClientRect();
+    return { x: m.left + (s.offsetLeft + s.offsetWidth + y.offsetLeft) / 2, y: m.top + m.height / 2 - 20 };
+  });
+  await expect(async () => {
+    await page.mouse.move(pin.x + 90, pin.y + 130);            // off the pin
+    await page.mouse.move(pin.x, pin.y);                        // and onto it
+    await expect(page.locator('#map')).toHaveClass(/on-pin/, { timeout: 500 });
+  }).toPass({ timeout: 8000 });
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator('h2')).toHaveText('Minto Plaza');
+  await expect(page.locator('ul.condos li.picked')).toHaveCount(1);
+});
+
 // ─── OLDER PHONES ──────────────────────────────────────────
 // iPhones on iOS 16.3 or older ignore "@media (width <= 720px)" and show the desktop layout.
 // The build must keep the long-standing form, "@media (max-width: 720px)" (astro.config.mjs, cssTarget).

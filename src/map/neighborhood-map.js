@@ -256,7 +256,9 @@ Object.keys(PINS).forEach(id=>PINS[id].forEach((p,i)=>{if(!p)return;const cs=DIS
   pinOf[id+"|"+i]=mkAdd(gPin,p[0],p[1],(cs.every(c=>c[0]===cs[0][0])?"<b>"+esc(cs[0][0])+"</b><br><span style=\"font-weight:400\">"+cs.map(c=>esc(c[1])).join(" \u00b7 ")+"</span>":cs.map(c=>"<b>"+esc(c[0])+"</b><br><span style=\"font-weight:400\">"+esc(c[1])+"</span>").join("<br>"))+(cs.some(c=>c[2]==="pre")?"<br><i>"+T.preCon+esc(preWhen(cs.find(c=>c[2]==="pre")))+"</i>":kindOf(cs)==="loft"?"<br><i>"+T.loft+"</i>":"")+(p[2]?"":"<br><i>"+T.approx+"</i>")+(w?"<br><span style=\"font-weight:400\">"+esc(walkTxt(w))+"</span>":""),{id,i,k:kindOf(cs)})}));
 mkSort(gPin);
 /* hit test for the symbols: hover shows the label (and, for a condo, lights its list entry); a click acts on it.
-   The click is caught before it reaches the district underneath. */
+   The click is caught before it reaches the district underneath.
+   While a condo is selected (its sheet is open), passing over other pins only shows their labels: the selection
+   and its sheet stay until another pin is clicked. Hovering used to drop the selection and close the sheet. */
 let mkOver=null,mkPt=null,mkXY=null,mkMouse=true,downAt=null,hitQ=0,dragging=false;
 map.on("dragstart",()=>{dragging=true});map.on("dragend",()=>{dragging=false});
 function mkAt(cp){const q=map.containerPointToLayerPoint(cp);
@@ -264,8 +266,8 @@ function mkAt(cp){const q=map.containerPointToLayerPoint(cp);
   for(let a=MK.length-1;a>=0;a--){const g=MK[a];if(!g.vis||!g.hit)continue;
     for(let b=g.items.length-1;b>=0;b--){const it=g.items[b],dx=q.x-it.sx,dy=q.y-it.sy;if(dx<32&&dx>-32&&dy<16&&dy>-48&&g.hit(it,dx,dy))return it}}
   return null}
-function mkEnter(it){if(it.g===gPin)hot(it.id,it.i,false,false);mkTip(it)}
-function mkLeave(it){if(it.g===gPin){if(!stick)hot(null);else if(it!==hotPin&&mkTipIt===it)mkTip(null)}else if(mkTipIt===it)mkTip(null)}
+function mkEnter(it){if(it.g===gPin&&!stick)hot(it.id,it.i,false,false);mkTip(it)}
+function mkLeave(it){if(it.g===gPin){if(!stick)hot(null);else if((it!==hotPin||mkMouse)&&mkTipIt===it)mkTip(null)}else if(mkTipIt===it)mkTip(null)}   /* by touch the selected building keeps its label; a mouse label goes when the pointer leaves */
 /* The pointer has come off a symbol: whatever lies underneath (a district, a community, a station) is told the
    pointer is over it, so its own label comes back, as it did when symbols were page elements on top of it. */
 const mc=map.getContainer();
