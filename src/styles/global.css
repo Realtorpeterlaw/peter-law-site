@@ -1089,6 +1089,7 @@ html[data-theme="dark"] .prose-body .callout-warning { background: var(--callout
   letter-spacing: 0.18em;
   color: var(--ink-mute);
   font-weight: 600;
+  text-align: right;   /* on a phone the label wraps onto two lines: both end at the card's right edge */
 }
 .deal-rent {
   display: inline-flex;
