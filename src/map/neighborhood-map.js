@@ -236,13 +236,13 @@ function syncView(){const z=map.getZoom(),c=map.latLngToContainerPoint(map.getCe
 VIEWS.forEach(v=>v[0].onclick=()=>{const t=v[1]();markView(v[0]);if(v[0].id==="v-all"){if(!sel)glowClear()}else glowPoint(t[0]);map.flyTo(t[0],t[1],{duration:DUR_SLOW});if(small.matches&&v[0].parentNode.id==="jump")$("layers").open=false});
 map.on("moveend",syncView);
 /* condo pins: PINS[district][i] lines up with DISTRICTS[district].condos[i] */
-/* building type sets the pin colour: pre-construction (grey), loft (purple), condo (red).
+/* building type sets the pin colour: pre-construction (yellow), loft (purple), condo (red).
    An entry is pre-construction when marked "|pre", a loft when marked "|loft" or named "... Loft(s)". */
 const kindOf=cs=>cs.some(c=>c[2]==="pre")?"pre":cs.some(c=>c[2]==="loft"||/\blofts?\b/i.test(c[0]))?"loft":"condo";
 const KIND=T.kind,showKind={pre:$("l-pre").checked,condo:$("l-condo").checked,loft:$("l-loft").checked};
 const preWhen=x=>x&&x[3]?" \u00b7 "+((T.preStatus||{})[x[3]]||x[3]):"";
 const pinOf={};
-const PCOL={condo:"#e0245e",loft:"#7b3fbf",pre:"#aab1ba"};
+const PCOL={condo:"#e0245e",loft:"#7b3fbf",pre:"#f2b600"};
 /* Pins keep one size up to the zoom that a click or a jump button brings you to (16.5). Zooming in further they grow:
    about +17% at zoom 17, +33% at 17.5, and 2.25 times their size at full zoom (18), where the buildings are largest.
    A highlighted pin is 2.2 times the normal one; at full zoom only 1.5 times, which keeps it the size it always had there. */
@@ -254,8 +254,8 @@ function sprPin(kind,far,big,k){const key="pin"+kind+(far?"f":"")+(big?"b":"")+M
   c.width=Math.round(w*DPR);c.height=Math.round(H*DPR);x.scale(DPR,DPR);
   x.beginPath();x.moveTo(px,py);x.arc(px,cy,R,Math.PI/2+a,Math.PI*2.5-a);x.closePath();
   x.shadowColor="rgba(0,0,0,.38)";x.shadowBlur=(big?4:2)*kb*DPR;x.shadowOffsetX=-DPR;x.shadowOffsetY=DPR;x.fillStyle=PCOL[kind]||PCOL.condo;x.fill();
-  x.shadowColor="transparent";x.shadowBlur=0;x.shadowOffsetX=x.shadowOffsetY=0;x.lineWidth=(big?2:1.5)*kb;x.strokeStyle=kind==="pre"?"#f4f6f8":"#fff";x.stroke();
-  if(kind==="pre"){x.lineWidth=.6*kb;x.strokeStyle="#6b737d";x.stroke()}
+  x.shadowColor="transparent";x.shadowBlur=0;x.shadowOffsetX=x.shadowOffsetY=0;x.lineWidth=(big?2:1.5)*kb;x.strokeStyle="#fff";x.stroke();
+  if(kind==="pre"){x.lineWidth=.6*kb;x.strokeStyle="#b97d16";x.stroke()}   /* yellow is pale beside the red and purple: a fine amber edge keeps the pin's shape on a light map */
   x.beginPath();x.arc(px,cy,R*.3,0,Math.PI*2);x.fillStyle="#fff";x.fill();
   return SPR[key]={c,w,h:H,ax:px,ay:py}}
 const gPin=mkGroup({z:640,on:()=>mkZ>=9.5,ok:it=>showKind[it.k],off:()=>14*pinK(),
