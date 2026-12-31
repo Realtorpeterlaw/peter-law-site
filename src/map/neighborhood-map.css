@@ -698,6 +698,9 @@ body{font:15px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sa
 .views.jump button{flex:1 1 46%;font-weight:500;font-size:12.5px;padding:5px 4px}
 #v-all{background:#e3e7ec;border-color:#c3cad3;font-weight:700}
 .views button.on,#v-all.on{background:#16202b;color:#fff;border-color:#16202b}
+/* the street background is a map style, not a data layer: its own row at the foot of the box */
+.lstyle{margin-top:8px;border-top:1px solid var(--line);padding-top:9px}
+.lstyle-h{font-size:12px;font-weight:700;margin-bottom:2px}
 /* The search box sits in the top bar, between the title and the way back, so it shows whether the layer box is open
    or folded. On narrow screens it takes its own full-width row under the title. Inside a page's frame the bar
    shows the search box alone. */
