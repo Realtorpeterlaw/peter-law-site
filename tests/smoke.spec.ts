@@ -174,10 +174,16 @@ test('Condo map: a pin click opens the building sheet only; "Browse buildings" o
     await page.mouse.move(tip.x, tip.y - 20);                         // the chosen pin is drawn large
     await expect(page.locator('#map')).toHaveClass(/on-pin/, { timeout: 500 });
   }).toPass({ timeout: 8000 });
+  await page.waitForTimeout(600);                                     // the camera move (0.4s) has finished: the pin is at rest
   await page.keyboard.press('Escape');                                // nothing chosen, no district, no panel
   await expect(sheet).toBeHidden();
   await expect(page.locator('#panel')).toBeHidden();
-  await page.mouse.click(tip.x, tip.y - 10);                          // the pin itself, back at its normal size
+  await expect(async () => {                                          // the pin itself, back at its normal size, is under the pointer
+    await page.mouse.move(tip.x + 90, tip.y + 110);
+    await page.mouse.move(tip.x, tip.y - 10);
+    await expect(page.locator('#map')).toHaveClass(/on-pin/, { timeout: 500 });
+  }).toPass({ timeout: 8000 });
+  await page.mouse.click(tip.x, tip.y - 10);
   await expect(sheet).toBeVisible();
   await expect(sheet.locator('h2')).toHaveText('Minto Plaza');
   await expect(list).toBeHidden();                                    // the list stays folded
