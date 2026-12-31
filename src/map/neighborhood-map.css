@@ -879,9 +879,9 @@ ul.condos li:focus-visible,.sort button:focus-visible,.views button:focus-visibl
 .sh-bar{display:none;flex:none;padding:8px 48px 0 12px}
 .sheet.solo .sh-bar{display:block}
 .sheet.solo .sh-scroll{padding-top:12px}
-.sh-browse{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:600;color:#16202b;padding:6px 11px;border:1px solid #c5ccd4;border-radius:2px;background:#fff;cursor:pointer}
-.sh-browse:hover{background:#eef1f4}
-.sh-browse:focus-visible{outline:3px solid #2a56b0;outline-offset:2px}
+.sh-browse,.sh-cmp{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:600;color:#16202b;padding:6px 11px;border:1px solid #c5ccd4;border-radius:2px;background:#fff;cursor:pointer}
+.sh-browse:hover,.sh-cmp:hover{background:#eef1f4}
+.sh-browse:focus-visible,.sh-cmp:focus-visible{outline:3px solid #2a56b0;outline-offset:2px}
 .sheet:not([hidden])~.panel.mini{display:none}
 @media (max-width:720px){.sheet{top:56px;left:0;right:0;bottom:0;border-radius:2px 2px 0 0}.sheet h2{font-size:18px}}
 .sh-by{margin:-8px 0 14px;font-size:13px;color:#5d6976}
@@ -893,10 +893,51 @@ ul.condos li:focus-visible,.sort button:focus-visible,.views button:focus-visibl
 .sh-amen li{font-size:12.5px;line-height:1.2;padding:5px 10px;border:1px solid #cfd6de;border-radius:999px;background:#f6f8fa;color:#16202b}
 .sh-amen-note{margin:8px 0 16px}
 
+/* Compare. The button on a building's sheet; the tray along the bottom of the window (a row of the page, so the map
+   area gives up that strip and nothing is covered); and the side-by-side table, over a dimmed map. */
+.sh-act{margin:-6px 0 16px}
+.sh-cmp[aria-pressed=true]{background:#16202b;color:#fff;border-color:#16202b}
+.sh-cmp[aria-disabled=true]{color:#5d6976}
+.cmp{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:8px 14px;background:#16202b;color:#fff;font-size:13px}
+.cmp[hidden],.cmpv[hidden]{display:none}
+.cmp-h{font-size:13.5px;white-space:nowrap}
+.cmp-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;flex:1;min-width:0}
+.cmp-list li{display:flex;align-items:center;gap:2px;min-width:0;padding:2px 2px 2px 11px;border-radius:999px;background:rgba(255,255,255,.12)}
+.cmp-list span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.cmp-list button{flex:none;width:26px;height:26px;border:0;border-radius:50%;background:none;color:inherit;cursor:pointer;display:grid;place-items:center}
+.cmp-list button:hover{background:rgba(255,255,255,.12)}
+.cmp-hint{color:#cfd6de;font-size:12px}
+.cmp-go{flex:none;font:inherit;font-size:13.5px;font-weight:600;padding:6px 16px;border:0;border-radius:999px;background:#fff;color:#16202b;cursor:pointer}
+.cmp-go:hover{background:#e6ebf1}
+.cmp-go[aria-disabled=true]{background:rgba(255,255,255,.12);color:#cfd6de;cursor:default}
+.cmp button:focus-visible{outline:3px solid #ffb400;outline-offset:2px}
+@media (max-width:720px){.cmp-h{flex:1}.cmp-list{order:3;flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;padding:3px}.cmp-list li{flex:none}.cmp-list span{max-width:150px}}
+.cmpv{position:fixed;z-index:1300;top:0;right:0;bottom:0;left:0;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(0,0,0,.35)}
+.cmpv-box{position:relative;display:flex;flex-direction:column;width:100%;max-width:860px;max-height:100%;background:#fff;color:#16202b;border-radius:2px;box-shadow:0 4px 22px rgba(0,0,0,.22);font:14px/1.45 "Segoe UI",system-ui,sans-serif}
+.cmpv-head{flex:none;padding:14px 52px 12px 18px;border-bottom:1px solid var(--line)}
+.cmpv-head h2{margin:0;font-size:16.5px;line-height:1.2}
+.cmpv-body{flex:1;min-height:0;overflow:auto;padding:0 18px 4px}
+.cmpv-body:focus-visible,.cmpv .pmin:focus-visible{outline:3px solid #2a56b0;outline-offset:-3px;border-radius:2px}
+.cmpv .pmin:focus-visible{outline-offset:2px;border-radius:50%}
+.cmpv .beta{padding:11px 0}
+.cmpt{width:100%;min-width:520px;border-collapse:separate;border-spacing:0;margin:0 0 4px;font-size:13.5px}
+.cmpt th,.cmpt td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+.cmpt thead th,.cmpt thead td{position:sticky;top:0;z-index:1;padding-top:14px;background:#fff;font-size:14.5px;line-height:1.25;border-bottom:2px solid #16202b}
+.cmpt tbody th{width:23%;font-size:12.5px;font-weight:600;color:var(--mute);border-left:3px solid #fff}
+.cmpt tr.dif th,.cmpt tr.dif td{background:#fff3d6}
+.cmpt tr.dif th{color:#16202b;border-left-color:#e2a33a}
+.cmpt tr.cmp-sec th{padding-top:16px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--mute)}
+.cmpt td.y{color:#1a7f5a;font-weight:700}
+.cmpt td.n,.cmpt td.na{color:var(--mute)}
+.cmpt td.na{font-size:12.5px;background:#f6f8fa}
+.cmp-key{display:flex;align-items:center;gap:8px;margin:8px 0 0;font-size:12.5px;color:var(--mute)}
+.cmp-key i{flex:none;width:14px;height:14px;background:#fff3d6;border-left:3px solid #e2a33a}
+
 /* Touch devices: 16px fields stop iOS zooming in on tap; larger zoom buttons */
 @media (pointer:coarse){
  .find input,.cfind{font-size:16px}
- .sh-browse,.sort button{min-height:40px}
+ .sh-browse,.sh-cmp,.sort button,.cmp-go{min-height:40px}
+ .cmp-list button{width:36px;height:36px}
  .leaflet-touch .leaflet-bar a{width:36px;height:36px;line-height:36px}
  .top a{padding:8px 12px}
 }

@@ -503,12 +503,13 @@ function sheetShow(id,i){
    +(fx[3]?'<p class="sh-by">'+esc(T.shBy(fx[3]))+'</p>':'')
    +(prime?'<div class="sh-stats sh-prime">'+prime+'</div>':'')
    +'<div class="sh-stats">'+stat(T.shType,esc(T.kind[kind]))+stat(T.shSubway,w?esc(shDist(w.k)):"")+(pre?stat(T.shStatus,esc(preWhen(pre).replace(/^\s*\u00b7\s*/,"")||T.preCon)):"")+'</div>'
+   +'<p class="sh-act"><button type="button" class="sh-cmp" id="shcmp" aria-pressed="false"></button></p>'
    +'<h3>'+T.shAbout+'</h3><p class="sh-about">'+esc(T.shAboutTxt(name,addr,dName(id,d.name),id,kind,w?T.station(w.x[0]):"",w?shDist(w.k):""))+(p[2]?'':' <em>'+esc(T.shApprox)+'</em>')+'</p>'
    +'<p class="sh-map"><a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(cs[0][1].split(/\s*&\s*|\s*;\s*/)[0].replace(/^(\d+)\s*-\s*\d+\s/,"$1 ")+", Toronto, ON")+'" target="_blank" rel="noopener noreferrer">'+T.shGmaps+' <span aria-hidden="true">\u2197</span></a></p>'
    +(amen.length?'<h3>'+T.shAmen+'</h3><ul class="sh-amen">'+amen.map(a=>'<li>'+esc(a)+'</li>').join("")+'</ul><p class="sh-fine sh-amen-note">'+(pre?T.shAmenPre:T.shAmenNote)+'</p>':'')
    +'<div id="shguide">'+guide(gSch.items.length?shSchools(ll):"")+'</div>'
    +'<p class="sh-fine">'+T.shFine+'</p>';
-  $("shbody").innerHTML=h;$("shbody").scrollTop=0;$("sheet").hidden=false;
+  $("shbody").innerHTML=h;$("shbody").scrollTop=0;$("sheet").hidden=false;cmpBtn();
   if(!roomy.matches&&listOpen()){const had=$("panel").contains(document.activeElement);$("panel").classList.add("mini");panels();if(had)$("sbrowse").focus({preventScroll:true})}else panels();
   if(!gSch.items.length)schData().then(()=>{mkDirty();if(shShown&&shShown[0]===id&&shShown[1]===i&&$("shguide"))$("shguide").innerHTML=guide(shSchools(ll))},()=>{});
 }
@@ -524,6 +525,51 @@ function sheetGap(){const t=sheetStrip();if(!t)return null;const a=t[0],b=t[1],m
 function pinClear(){const t=stick&&hotPin&&sheetStrip();if(!t)return;const x=map.latLngToContainerPoint(hotPin.ll).x;if(x<t[0]+16||x>t[1]-16)map.panTo(sheetCentre(hotPin.ll,map.getZoom()),{animate:true,duration:DUR_SLOW})}
 function sheetCentre(ll,z){const g=sheetGap();ll=L.latLng(ll);return g?map.unproject(map.project(ll,z).add([map.getSize().x/2-(g[0]+g[1])/2,0]),z):ll}
 $("smin").onclick=()=>{hot(null)};
+/* Compare: up to three buildings, added from a building's sheet, wait in a tray along the bottom of the window (the map
+   area gives up that strip, so the tray covers nothing); "Compare" opens them side by side. Every value is one the
+   sheet already shows, from data the map already holds: address, district, type, suites, storeys, the nearest subway
+   station with the walk to it, and the amenities. A row no building has a value for is left out; rows where the
+   buildings differ are marked. The buildings are kept for this page view only. */
+const CMP_MAX=3,cmp=[];   /* [district, index in its list] */
+const CMP_IC=d=>'<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const cmpAt=(id,i)=>cmp.findIndex(c=>c[0]===id&&c[1]===i);
+function cmpFacts(id,i){const p=PINS[id][i],d=DISTRICTS[id],cs=d.condos[i].split(";").map(x=>x.split("|")),kind=kindOf(cs),
+  fx=cs.map(c=>FACTS[c[1].toLowerCase()]).find(Boolean)||[0,0,0,"",""],w=shNear(STATIONS,[p[0],p[1]],1,2.5,s=>[s[1],s[2]])[0];
+  return{name:cs.every(c=>c[0]===cs[0][0])?cs[0][0]:cs.map(c=>c[0]).join(" & "),addr:[...new Set(cs.map(c=>c[1]))].join(" \u00b7 "),dist:id+" \u00b7 "+dName(id,d.name),type:T.kind[kind],
+    suites:fx[1]?fx[1].toLocaleString("en-CA"):"",storeys:fx[0]?String(fx[0]):"",sub:w?T.station(w.x[0])+" \u00b7 "+T.shLine(w.x[3]):"",walk:w?shDist(w.k)+(p[2]?"":" ("+T.approx+")"):"",
+    amen:fx[4]?[...fx[4]].map(ch=>SH_ABC.indexOf(ch)).filter(k=>T.amen[k]):[],pre:kind==="pre"}}
+/* the button on the sheet: pressed while its building is in the tray */
+function cmpBtn(){const b=$("shcmp");if(!b||!shShown)return;const on=cmpAt(shShown[0],shShown[1])>=0;
+  b.innerHTML=CMP_IC(on?"M3 8.5l3.2 3.2L13 5":"M8 3v10M3 8h10")+'<span>'+(on?T.cmpAdded:T.cmpAdd)+'</span>';b.setAttribute("aria-pressed",on);
+  !on&&cmp.length>=CMP_MAX?b.setAttribute("aria-disabled","true"):b.removeAttribute("aria-disabled")}
+function cmpDraw(msg){const t=$("cmp"),was=t.hidden;t.hidden=!cmp.length;msg=msg||(cmp.length<2?T.cmpNeed:"");   /* the tray's own line of help: always in view, whatever the panels cover */
+  t.innerHTML=cmp.length?'<b class="cmp-h">'+T.cmpCount(cmp.length,CMP_MAX)+'</b><ul class="cmp-list">'+cmp.map((c,k)=>{const n=esc(cmpFacts(c[0],c[1]).name),r=esc(T.cmpRemove(cmpFacts(c[0],c[1]).name));return'<li><span>'+n+'</span><button type="button" data-k="'+k+'" aria-label="'+r+'" title="'+r+'">'+CMP_IC("M4 4l8 8M12 4l-8 8")+'</button></li>'}).join("")+'</ul>'
+    +(msg?'<span class="cmp-hint">'+msg+'</span>':'')+'<button type="button" class="cmp-go" id="cmpgo"'+(cmp.length<2?' aria-disabled="true"':'')+'>'+T.cmpGo+'</button>':"";
+  if(was!==t.hidden)map.invalidateSize({pan:false});cmpBtn()}
+$("shbody").addEventListener("click",e=>{if(!e.target.closest("#shcmp")||!shShown)return;const k=cmpAt(shShown[0],shShown[1]);
+  if(k>=0)cmp.splice(k,1);else if(cmp.length>=CMP_MAX){note(T.cmpFull);cmpDraw(T.cmpFull);return}else cmp.push([shShown[0],shShown[1]]);cmpDraw()});
+$("cmp").addEventListener("click",e=>{const x=e.target.closest("button[data-k]");
+  if(x){const k=+x.dataset.k;cmp.splice(k,1);cmpDraw();const nx=$("cmp").querySelectorAll("button[data-k]")[Math.min(k,cmp.length-1)]||(!$("sheet").hidden&&$("shcmp"))||$("find");nx.focus({preventScroll:true});return}
+  if(e.target.closest("#cmpgo")){if(cmp.length<2)note(T.cmpNeed);else cmpOpen()}});
+let cmpBack=null;
+function cmpOpen(){const B=cmp.map(c=>cmpFacts(c[0],c[1])),none='<span aria-hidden="true">\u2013</span><span class="vh">'+T.cmpNone+'</span>';let dif=0;
+  const row=(label,cells,d)=>{if(d)dif++;return'<tr'+(d?' class="dif"':'')+'><th scope="row">'+label+(d?'<span class="vh"> ('+T.cmpDiffers+')</span>':'')+'</th>'+cells+'</tr>'};
+  let h='<table class="cmpt" aria-labelledby="cmpv-h"><thead><tr><td></td>'+B.map(b=>'<th scope="col">'+esc(b.name)+'</th>').join("")+'</tr></thead><tbody>';
+  [[T.cmpAddr,"addr",1],[T.cmpDist,"dist"],[T.shType,"type"],[T.shSuites,"suites"],[T.shStoreys,"storeys"],[T.cmpSub,"sub"],[T.cmpWalk,"walk"]].forEach(r=>{const v=B.map(b=>b[r[1]]);
+    if(v.some(Boolean))h+=row(r[0],v.map(x=>'<td>'+(x?esc(x):none)+'</td>').join(""),!r[2]&&new Set(v).size>1)});   /* the address always differs: it is not marked */
+  const all=[...new Set(B.flatMap(b=>b.amen))].sort((a,b)=>a-b);
+  if(all.length){h+='<tr class="cmp-sec"><th scope="colgroup" colspan="'+(B.length+1)+'">'+T.shAmen+'</th></tr>';
+    all.forEach((k,n)=>{const has=B.map(b=>b.amen.length?b.amen.includes(k):null);
+      h+=row(esc(T.amen[k]),B.map((b,j)=>has[j]===null?(n?'':'<td class="na" rowspan="'+all.length+'">'+T.cmpNoAmen+'</td>'):'<td class="'+(has[j]?"y":"n")+'"><span aria-hidden="true">'+(has[j]?"\u2713":"\u2013")+'</span><span class="vh">'+(has[j]?T.cmpYes:T.cmpNo)+'</span></td>').join(""),new Set(has.filter(x=>x!==null)).size>1)})}
+  h+='</tbody></table>'+(dif?'<p class="cmp-key"><i aria-hidden="true"></i>'+T.cmpDiffNote+'</p>':'')
+   +'<div class="beta">'+(all.length?'<p>'+T.shAmenNote+(B.some(b=>b.pre&&b.amen.length)?' '+T.shAmenPre:'')+'</p>':'')+'<p>'+T.shFine+'</p><p>'+T.verify+'</p></div>';
+  $("cmpv-body").innerHTML=h;$("cmpv-body").scrollTop=0;cmpBack=document.activeElement;$("cmpv").hidden=false;$("cmpv-x").focus({preventScroll:true})}
+function cmpClose(){$("cmpv").hidden=true;(cmpBack&&cmpBack.isConnected?cmpBack:$("find")).focus({preventScroll:true})}
+$("cmpv-x").onclick=cmpClose;
+$("cmpv").addEventListener("mousedown",e=>{if(e.target===$("cmpv"))cmpClose()});   /* a click on the dimmed map behind the table closes it */
+/* Escape closes the table (and only the table); Tab stays inside it while it is open */
+$("cmpv").addEventListener("keydown",e=>{if(e.key==="Escape"){e.preventDefault();cmpClose()}
+  else if(e.key==="Tab"){const f=[$("cmpv-x"),$("cmpv-body")],k=f.indexOf(document.activeElement);e.preventDefault();f[(k+(e.shiftKey?f.length-1:1))%f.length].focus({preventScroll:true})}});
 /* condominium list: sorted view of DISTRICTS[id].condos; data-i keeps the original index so pins still line up */
 let csort="near",cfilter="";
 /* "Nearest" order is by straight-line distance: from the chosen building (each row then shows how far it is), or from
