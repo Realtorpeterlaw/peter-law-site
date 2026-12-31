@@ -2,6 +2,7 @@
 import { localeLinks, HREFLANG, LANG_ATTR } from '../lib/locale-links';
 const _L = localeLinks(Astro.url.pathname);
 import Logo from './Logo.astro';
+import BottomNav from './BottomNav.astro';
 interface Props {
   active?: 'rental' | 'sellers' | 'buyers' | 'neighborhood' | 'blog' | 'about' | null;
   ctaLabel?: string;
@@ -70,20 +71,16 @@ const BOOKING_URL = "https://cal.com/peter-law-c5lm9q";
       </ul>
     </nav>
     <a href={BOOKING_URL} class="head-cta head-cta-desktop">{ctaLabel}</a>
-    <a href="https://wa.me/16478888472" class="head-cta-call" aria-label="致电：通过 WhatsApp 联系 Peter，647-888-8472">
-      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20 15.5c-1.2 0-2.4-.2-3.5-.6-.3-.1-.7 0-1 .3l-2 2c-2.7-1.4-4.9-3.6-6.3-6.3l2-2c.3-.3.4-.7.3-1-.4-1.1-.6-2.3-.6-3.5 0-.5-.5-1-1-1H4c-.5 0-1 .5-1 1 0 9.4 7.6 17 17 17 .5 0 1-.5 1-1v-3.9c0-.5-.5-1-1-1z" fill="currentColor"/></svg>
-      致电
-    </a>
-    <button class="mobile-menu-toggle" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobile-menu">
-      <span></span><span></span><span></span>
-    </button>
   </div>
+
+  {/* Phones and tablets: the bottom bar. It comes before the full menu so that, read in order, More is followed by the menu it opens. */}
+  <BottomNav lang="zh" active={active} />
 
   <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
     <div class="mobile-menu-inner">
       <ul class="mobile-nav">
         <li class="mobile-divider" aria-hidden="true"></li>
-        <li class="mobile-section">
+        <li class="mobile-section" data-nav="rental">
           <button class="mobile-section-btn" type="button" aria-expanded="false">
             租赁
             <svg width="14" height="14" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -97,7 +94,7 @@ const BOOKING_URL = "https://cal.com/peter-law-c5lm9q";
             <li><a href="/chinese/n-forms">N 表格</a></li>
           </ul>
         </li>
-        <li class="mobile-section">
+        <li class="mobile-section" data-nav="seller">
           <button class="mobile-section-btn" type="button" aria-expanded="false">
             卖家
             <svg width="14" height="14" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -108,7 +105,7 @@ const BOOKING_URL = "https://cal.com/peter-law-c5lm9q";
             <li><a href="/chinese/refinance-calculator">再融资计算器</a></li>
           </ul>
         </li>
-        <li class="mobile-section">
+        <li class="mobile-section" data-nav="buyer">
           <button class="mobile-section-btn" type="button" aria-expanded="false">
             买家
             <svg width="14" height="14" viewBox="0 0 10 10" fill="none" aria-hidden="true"><path d="M2 4l3 3 3-3" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -151,11 +148,11 @@ const BOOKING_URL = "https://cal.com/peter-law-c5lm9q";
 
 <script>
   (function() {
-    const toggle = document.querySelector('.mobile-menu-toggle');
+    const toggle = document.querySelector('[data-bn-more]');   // the More button in the bottom bar
     const menu = document.getElementById('mobile-menu');
     if (!toggle || !menu) return;
-    // The page is locked on <html>, not <body>: locking <body> detaches the sticky header, so after
-    // scrolling down the close button jumped off-screen and the menu could not be closed.
+    // The page is locked on <html>, not <body>: locking <body> turns it into the scrolling box, which
+    // detaches anything sticky inside it.
     function close() {
       document.documentElement.classList.remove('mobile-menu-open');
       document.body.classList.remove('mobile-menu-open');
@@ -163,12 +160,7 @@ const BOOKING_URL = "https://cal.com/peter-law-c5lm9q";
       menu.setAttribute('aria-hidden', 'true');
     }
     function open() {
-      // Opened at the very top of a page, the top bar pushes the header (and this button) down, and the
-      // close X would sit on the first row's arrow. Start the list just below the button in that case.
-      const t = toggle.getBoundingClientRect();
-      const list = menu.querySelector('.mobile-nav');
-      const beside = list ? list.getBoundingClientRect().right <= t.left : true;
-      menu.style.paddingTop = beside ? '' : Math.max(76, Math.round(t.bottom) + 6) + 'px';
+      menu.scrollTop = 0;
       document.documentElement.classList.add('mobile-menu-open');
       document.body.classList.add('mobile-menu-open');
       toggle.setAttribute('aria-expanded', 'true');
@@ -180,10 +172,10 @@ const BOOKING_URL = "https://cal.com/peter-law-c5lm9q";
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && document.body.classList.contains('mobile-menu-open')) { close(); toggle.focus(); }
     });
-    // A phone turned sideways can become wider than the phone layout. The menu button is hidden there,
+    // A phone turned sideways can become wider than the phone layout. The bottom bar is hidden there,
     // so an open menu would stay full-screen with nothing to close it: close it.
     window.addEventListener('resize', () => {
-      if (document.body.classList.contains('mobile-menu-open') && getComputedStyle(toggle).display === 'none') close();
+      if (document.body.classList.contains('mobile-menu-open') && toggle.getClientRects().length === 0) close();
     });
     // Desktop dropdowns: keep aria-expanded in sync with the CSS hover/focus-within state
     document.querySelectorAll('.has-dropdown').forEach(li => {

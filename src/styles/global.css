@@ -641,53 +641,7 @@ a.airbnb-card { text-decoration: none; color: inherit; transition: border-color 
 a.airbnb-card:hover { border-color: var(--ink); }
 a.airbnb-card:hover .airbnb-name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
 
-/* MOBILE NAV — hamburger toggle, slide-in menu, accordion sections */
-.mobile-menu-toggle {
-  display: none;
-  background: transparent;
-  border: 0;
-  cursor: pointer;
-  padding: 8px;
-  width: 44px;
-  height: 44px;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 5px;
-  z-index: 70;
-}
-.mobile-menu-toggle span {
-  display: block;
-  width: 22px;
-  height: 2px;
-  background: var(--ink);
-  border-radius: 2px;
-  transition: transform var(--dur-base) var(--ease), opacity var(--dur-fast) var(--ease);
-}
-/* When the mobile menu is open, put emphasis on the close (X) icon:
-   translucent red circle + thicker + brighter red bars. Signals
-   "tap here to close" clearly against the dark drawer. */
-body.mobile-menu-open .mobile-menu-toggle {
-  background: rgba(184, 0, 46, 0.18);
-  border: 1.5px solid rgba(184, 0, 46, 0.55);
-  border-radius: 999px;
-  box-shadow: none;
-}
-body.mobile-menu-open .mobile-menu-toggle span {
-  background: var(--negative);
-  height: 2.6px;
-  width: 24px;
-  box-shadow: none;
-}
-body.mobile-menu-open .mobile-menu-toggle span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-body.mobile-menu-open .mobile-menu-toggle span:nth-child(2) { opacity: 0; }
-body.mobile-menu-open .mobile-menu-toggle span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-/* Match update in dark mode — inherit the red X from the light-mode rules
-   above (which already override --ink). No separate override needed. */
-html[data-theme="dark"] body.mobile-menu-open .mobile-menu-toggle span {
-  background: var(--negative);
-}
-
+/* MOBILE NAV — full-screen menu with accordion sections, opened by More in the bottom bar */
 .mobile-menu {
   position: fixed;
   inset: 0;
@@ -698,7 +652,7 @@ html[data-theme="dark"] body.mobile-menu-open .mobile-menu-toggle span {
   transform: translateY(-8px);
   transition: opacity var(--dur-base) var(--ease), visibility 0s var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);
   overflow-y: auto;
-  padding-top: 76px;
+  padding: 8px 0 var(--bn-clear);
 }
 body.mobile-menu-open .mobile-menu {
   opacity: 1;
@@ -706,8 +660,8 @@ body.mobile-menu-open .mobile-menu {
   transform: translateY(0);
   transition: opacity var(--dur-base) var(--ease), visibility 0s, transform var(--dur-base) var(--ease);
 }
-/* Lock the page behind the open menu on <html>. On <body> it made the sticky header (and the close
-   button inside it) jump off-screen whenever the menu was opened after scrolling down. */
+/* Lock the page behind the open menu on <html>, not <body>: locking <body> turns it into the scrolling
+   box and detaches anything sticky inside it. */
 html.mobile-menu-open { overflow: hidden; }
 .mobile-menu-inner { max-width: 560px; margin: 0 auto; padding: 16px 24px 40px; }
 .mobile-nav { list-style: none; padding: 0; margin: 0 0 28px; }
@@ -761,7 +715,6 @@ html.mobile-menu-open { overflow: hidden; }
 .mobile-cta { width: 100%; justify-content: center; padding: 18px 28px; font-size: 16px; }
 
 @media (max-width: 900px) {
-  .mobile-menu-toggle { display: flex; }
   .head-cta-desktop { display: none; }
 }
 
@@ -1370,41 +1323,6 @@ html[data-theme="dark"] .prose-body .callout-warning { background: var(--callout
 .sale-history-disc a { text-decoration: underline; text-underline-offset: 3px; }
 .sale-history-disc a:hover { color: var(--ink); }
 
-/* Header WhatsApp "CALL ME" button — mobile only, rich luxury emerald */
-.head-cta-call { display: none; }
-@media (max-width: 900px) {
-  .head-cta-call {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 8px 13px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.10em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--ink);
-    background: var(--surface);
-    border: 1px solid var(--positive);
-    border-radius: 2px;
-    box-shadow: none;
-    transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-fast) var(--ease), background var(--dur-fast) var(--ease);
-    white-space: nowrap;
-    margin-left: auto;
-    margin-right: 8px;
-  }
-  .head-cta-call:hover, .head-cta-call:active {
-    transform: translateY(-1px);
-    background: var(--positive);
-    box-shadow: none;
-  }
-  .head-cta-call:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
-}
-@media (max-width: 380px) {
-  .head-cta-call { padding: 7px 10px; font-size: 11px; letter-spacing: 0.08em; }
-  .head-cta-call svg { display: none; }
-}
-
 /* Centre hero eyebrow on mobile */
 @media (max-width: 720px) {
   .hero-headline-block .eyebrow { text-align: center; }
@@ -1562,7 +1480,7 @@ details summary:focus-visible {
   html, body { background: var(--surface); color: var(--ink); }
 
   /* Kill chrome that doesn't belong on paper */
-  header, footer, .topbar, .mobile-menu, .mobile-menu-toggle, .cta-section, .head-cta, .head-cta-call, .head-cta-desktop, .skip-link, .btn-primary, .btn-warm, .newsletter-form, .dropdown-menu, .dropdown-trigger .caret, .prose-side, .rental-tour, .tour-card, .tour-play-btn, .deals-arrow, .deals-dots, .deals-footer, .back-link, vercel-analytics, iframe, video, .hp-field { display: none; }
+  header, footer, .topbar, .mobile-menu, .cta-section, .head-cta, .head-cta-desktop, .skip-link, .btn-primary, .btn-warm, .newsletter-form, .dropdown-menu, .dropdown-trigger .caret, .prose-side, .rental-tour, .tour-card, .tour-play-btn, .deals-arrow, .deals-dots, .deals-footer, .back-link, vercel-analytics, iframe, video, .hp-field { display: none; }
 
   /* Article body: full-width flow, no grid */
   .prose-grid { display: block; }
@@ -2289,10 +2207,7 @@ html[data-theme="dark"] .dropdown-menu a:hover {
   background: rgba(255, 255, 255, 0.05);
 }
 
-/* --- Mobile menu toggle --- */
-html[data-theme="dark"] .mobile-menu-toggle span {
-  background: var(--ink);
-}
+/* --- Mobile menu --- */
 html[data-theme="dark"] .mobile-menu {
   background: var(--surface);
 }
@@ -2596,16 +2511,12 @@ html[data-theme="dark"] .ltt-total {
   .oesp-table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
 }
 
-/* 3) Header fits on small phones (French 'Appelez-moi' pushed the
-      menu button ~10px off-screen). */
+/* 3) Header logo on small phones. */
 @media (max-width: 420px) {
   .head-inner { gap: 8px; }
   .logo { flex: 0 1 auto; min-width: 0; padding: 4px 6px 5px; }
   .logo svg { width: 150px; height: auto; }
   .logo-home-hint { padding-left: 33px; font-size: 9px; }
-  .head-cta-call { padding: 7px 9px; font-size: 11px; letter-spacing: 0.06em; margin-right: 2px; }
-  .head-cta-call svg { display: none; }
-  .mobile-menu-toggle { flex-shrink: 0; }
 }
 @media (max-width: 340px) {
   .logo svg { width: 128px; }
@@ -2641,9 +2552,6 @@ html[data-theme="dark"] .ltt-total {
 }
 @media (max-width: 420px) {
   header .wrap.head-inner { padding-left: 10px; padding-right: 10px; }
-}
-@media (max-width: 360px) {
-  .head-cta-call { padding: 6px 7px; font-size: 10.5px; letter-spacing: 0.04em; }
 }
 
 /* Sidebar/footer section labels are now <h2> (correct heading order for
@@ -2712,7 +2620,7 @@ body input[type="range"]:focus-visible {
   .theme-toggle::after { content: ''; position: absolute; inset: -6px -4px; }
   .blog-filter-chip, .rl-subfilter-tab, .mc-amort-tab { min-height: 34px; }
 }
-/* 3) Phone held sideways: slimmer sticky header and chat pop-up. */
+/* 3) Phone held sideways: slimmer header and chat pop-up. */
 @media (max-height: 480px) and (orientation: landscape) {
   .head-inner { padding-top: 6px; padding-bottom: 6px; }
   .logo-home-hint { display: none; }
@@ -2723,4 +2631,29 @@ body input[type="range"]:focus-visible {
    room the full menu needs, and the French menu wrapped onto two lines. */
 @media (max-height: 480px) and (orientation: landscape) and (max-width: 900px) {
   .logo svg { width: 150px; height: auto; }
+}
+
+/* ============================================================
+   Bottom bar (phones and tablets, 900px wide and under)
+   The bar itself is src/components/BottomNav.astro. It replaces the fixed header there:
+   the logo scrolls away with the page and the bar carries the menu.
+     --bn-h      the bar's height
+     --bn-clear  the room everything else leaves at the bottom of the screen for it
+   ============================================================ */
+:root { --bn-h: 0px; --bn-clear: 0px; }
+@media (max-width: 900px) {
+  :root { --bn-h: 64px; --bn-clear: var(--bn-h); }
+  body > header { position: relative; }
+  body { padding-bottom: var(--bn-clear); }
+  /* Focused fields and in-page links stay above the bar. */
+  html { scroll-padding-bottom: var(--bn-h); }
+}
+@media (max-width: 900px) and (max-height: 480px) and (orientation: landscape) {
+  :root { --bn-h: 54px; }
+}
+/* iPhone and iPad: the bar sits at the bottom of the smallest screen area (see BottomNav.astro), so when
+   the browser's own bars hide it floats above the bottom edge by the height of those bars (100lvh - 100svh).
+   The page end and the full menu leave that much extra room, so their last lines can always be reached. */
+@supports (-webkit-touch-callout: none) and (height: 100svh) {
+  @media (max-width: 900px) { :root { --bn-clear: calc(var(--bn-h) + 100lvh - 100svh); } }
 }

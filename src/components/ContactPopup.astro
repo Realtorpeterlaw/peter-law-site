@@ -63,10 +63,11 @@ const T = {
      (100svh: what is left when the browser's own bars are fully shown). The pop-up sits at its bottom.
      Anchored to the screen's bottom edge instead, the pop-up dropped into the strip that iPhone Safari
      (iOS 26) stops drawing once its toolbar hides on scroll, and the photo was cut off.
-     Browsers without svh keep the old bottom-edge anchor. */
+     Browsers without svh keep the old bottom-edge anchor.
+     --bn-h is the height of the bottom bar on phones and tablets (0 on desktop): the pop-up sits above it. */
   .cp-rail { position: fixed; right: 0; bottom: 0; width: 0; height: 0; z-index: 900; pointer-events: none; }
   @supports (height: 100svh) { .cp-rail { top: 0; bottom: auto; height: 100svh; } }
-  .cp { position: absolute; right: 16px; bottom: 16px; pointer-events: auto; width: 300px; max-width: calc(100vw - 24px);
+  .cp { position: absolute; right: 16px; bottom: calc(16px + var(--bn-h, 0px)); pointer-events: auto; width: 300px; max-width: calc(100vw - 24px);
         display: flex; flex-direction: column; align-items: flex-end; gap: 12px; text-align: left; color: var(--ink);
         opacity: 0; transform: translateY(12px); transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease); }
   .cp.cp-in { opacity: 1; transform: none; }
@@ -85,8 +86,8 @@ const T = {
   .cpc-avatar { display: block; width: 64px; height: 64px; border-radius: 50%; border: 3px solid var(--chat-green); overflow: hidden; background: var(--surface); }
   .cpc-avatar img { display: block; width: 100%; height: 100%; object-fit: cover; }
   .cpc-avatar:focus-visible, .cpc-btn:focus-visible, .cpc-x:focus-visible { outline: 2px solid var(--peri); outline-offset: 2px; }
-  @media (max-width: 560px) { .cp { right: 10px; bottom: 10px; width: 260px; } .cpc-avatar { width: 56px; height: 56px; } }
-  @media (max-height: 480px) and (orientation: landscape) { .cp { right: 8px; bottom: 8px; width: 230px; gap: 8px; } .cpc-bubble { padding: 8px 10px; } .cpc-text { font-size: 13px; line-height: 1.35; margin-bottom: 6px; padding-right: 30px; } .cpc-btn { font-size: 13px; min-height: 36px; padding: 5px 10px; } .cpc-avatar { width: 40px; height: 40px; border-width: 2px; } }
+  @media (max-width: 560px) { .cp { right: 10px; bottom: calc(10px + var(--bn-h, 0px)); width: 260px; } .cpc-avatar { width: 56px; height: 56px; } }
+  @media (max-height: 480px) and (orientation: landscape) { .cp { right: 8px; bottom: calc(8px + var(--bn-h, 0px)); width: 230px; gap: 8px; } .cpc-bubble { padding: 8px 10px; } .cpc-text { font-size: 13px; line-height: 1.35; margin-bottom: 6px; padding-right: 30px; } .cpc-btn { font-size: 13px; min-height: 36px; padding: 5px 10px; } .cpc-avatar { width: 40px; height: 40px; border-width: 2px; } }
   @media (prefers-reduced-motion: reduce) { .cp { transition: none; } }
   @media print { .cp { display: none; } }
 </style>

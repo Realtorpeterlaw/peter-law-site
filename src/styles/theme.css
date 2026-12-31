@@ -262,8 +262,6 @@ html[data-theme="dark"] .dropdown-menu a:hover, .dropdown-menu a:hover { backgro
 
 .head-cta, html[data-theme="dark"] .head-cta { background: var(--btn-bg); color: var(--btn-fg); border-radius: 2px; font-weight: 600; }
 .head-cta:hover, html[data-theme="dark"] .head-cta:hover { background: var(--indigo); color: var(--btn-fg); }
-/* "Call me" button on phones: was a green gradient, now the primary button */
-.head-cta-call, .head-cta-call:hover, .head-cta-call:active { background: var(--btn-bg) !important; color: var(--btn-fg) !important; border: 1px solid var(--btn-bg) !important; border-radius: 2px; box-shadow: none !important; text-shadow: none !important; }
 
 .logo, .logo:hover, html[data-theme="dark"] .logo, html[data-theme="dark"] .logo:hover {
   background: transparent; border: 1px solid var(--rule); border-radius: 2px; box-shadow: none; transform: none;
@@ -304,10 +302,6 @@ html[data-theme="dark"] .callout, html[data-theme="dark"] .prose-body .callout {
 
 /* Tour video button: flat */
 .tour-play-btn, .tour-play-btn:hover { background: var(--btn-bg); color: var(--btn-fg); box-shadow: none; }
-
-/* Mobile menu "close" button had a red glow */
-body.mobile-menu-open .mobile-menu-toggle { background: transparent; border-color: var(--rule); box-shadow: none; }
-body.mobile-menu-open .mobile-menu-toggle span, html[data-theme="dark"] body.mobile-menu-open .mobile-menu-toggle span { background: var(--ink); box-shadow: none; }
 
 /* ---------- State colours (semantic only) ---------- */
 .ac-verdict-green, html[data-theme="dark"] .ac-verdict-green, html[data-theme="dark"] .rc-verdict-green { background: var(--surface); border-color: var(--positive); }

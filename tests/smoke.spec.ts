@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 // ─── HOMEPAGE ──────────────────────────────────────────────
 test('homepage loads with expected content', async ({ page }) => {
@@ -145,26 +145,56 @@ test('phone-size CSS rules are written in the form older iPhones understand', as
   expect(classic).toBeGreaterThan(20);
 });
 
-// ─── PHONE MENU ────────────────────────────────────────────
-// Two things went wrong here unnoticed: after scrolling down, the close button jumped off-screen
-// when the menu opened; and at the top of a page it sat on the first row's arrow.
-test('phone menu: the close button stays on screen and clear of the list', async ({ page }) => {
+// ─── PHONE BOTTOM BAR ──────────────────────────────────────
+// At 900px wide and under there is no fixed header: a bar at the bottom of the screen carries the menu.
+// By position: a locator click could scroll the page first and hide the very thing being checked.
+async function tapCentre(page: Page, selector: string) {
+  const b = (await page.locator(selector).boundingBox())!;
+  await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+}
+test('phone bottom bar: stays on screen, opens its lists and the full menu', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   for (const top of [0, 1500]) {
     await page.goto('/for-renters');
     await page.evaluate(y => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, y); }, top);
-    const toggle = page.locator('.mobile-menu-toggle');
-    const box = async () => (await toggle.boundingBox())!;
-    let b = await box();
-    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);   // by position: a locator click would scroll the page first
+    const bar = page.locator('nav[data-bn]');
+    await expect(bar.locator('.bn-label')).toHaveText(['Home', 'Rental', 'Contact', 'Buyer', 'Seller', 'More']);
+    const bb = (await bar.boundingBox())!;
+    expect(Math.round(bb.y + bb.height)).toBe(844);                    // on the bottom edge, also after scrolling
+    await expect(bar.getByRole('link', { name: /Contact/ })).toHaveAttribute('href', 'https://wa.me/16478888472');
+
+    // Buyer opens its links above the bar; a tap elsewhere closes the list and does nothing more
+    await tapCentre(page, '[data-bn-open="buyer"]');
+    const panel = page.locator('#bn-panel');
+    await expect(panel.getByRole('link', { name: 'Buyer Guide' })).toBeVisible();
+    const pb = (await panel.boundingBox())!;
+    expect(pb.y).toBeGreaterThanOrEqual(0);
+    expect(Math.abs(pb.y + pb.height - bb.y)).toBeLessThanOrEqual(1.5);       // the list ends where the bar begins
+    await page.mouse.click(195, 40);
+    await expect(panel).toBeHidden();
+    expect(page.url()).toContain('/for-renters');
+
+    // More opens the full menu and turns into Close; the same button closes it. The page stays where it was.
+    await tapCentre(page, '[data-bn-more]');
     await expect(page.locator('body')).toHaveClass(/mobile-menu-open/);
-    await page.waitForTimeout(400);                                   // opening animation
-    expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(top);
-    await expect(toggle).toBeInViewport();
-    b = await box();
-    const first = (await page.locator('#mobile-menu .mobile-section-btn').first().boundingBox())!;
-    expect(first.y).toBeGreaterThanOrEqual(b.y + b.height);
-    await page.mouse.click(b.x + b.width / 2, b.y + b.height / 2);
+    await page.waitForTimeout(400);                                    // opening animation
+    await expect(page.locator('[data-bn-more] .bn-label')).toHaveText('Close');
+    await expect(page.locator('#mobile-menu .mobile-section-btn').first()).toBeInViewport();
+    await expect(bar).toBeInViewport();
+    await tapCentre(page, '[data-bn-more]');
     await expect(page.locator('body')).not.toHaveClass(/mobile-menu-open/);
+    await expect(page.locator('[data-bn-more] .bn-label')).toHaveText('More');
+    expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(top);
   }
+  // The header (logo) is no longer fixed on phones: it has scrolled away with the page
+  await expect(page.locator('body > header .logo')).not.toBeInViewport();
+});
+
+test('desktop keeps its fixed header menu and has no bottom bar', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto('/for-renters');
+  await expect(page.locator('nav[data-bn]')).toBeHidden();
+  await expect(page.locator('nav.primary')).toBeVisible();
+  await page.evaluate(() => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, 1500); });
+  await expect(page.locator('body > header .logo')).toBeInViewport();
 });
