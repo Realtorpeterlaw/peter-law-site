@@ -150,6 +150,110 @@ test('Neighborhood map: the pointer passing over a pin keeps the open condo shee
   await expect(page.locator('ul.condos li.picked')).toHaveCount(1);
 });
 
+// ─── CONDO MAP: PANELS, SEARCH, SORTING, COMPARE ───────────
+// A building is chosen through the search box; the map then flies it to the middle of the free strip of map.
+async function openCondo(page: Page, name: string) {
+  await page.fill('#find', name);
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#sheet h2')).toHaveText(name);
+}
+
+// Clicking a pin used to open the district list and the building's sheet together, covering most of a 1024px window.
+test('Condo map: a pin click opens the building sheet only; "Browse buildings" opens the list', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/condo-map');
+  await openCondo(page, 'Minto Plaza');
+  const sheet = page.locator('#sheet'), list = page.locator('#pbody');
+  // the chosen pin comes to rest with its tip in the middle of the map that is left beside the sheet
+  const tip = await page.evaluate(() => {
+    const s = document.getElementById('sheet')!.getBoundingClientRect(), m = document.getElementById('map')!.getBoundingClientRect();
+    return { x: (s.right + m.right) / 2, y: m.top + m.height / 2 };
+  });
+  await expect(async () => {
+    await page.mouse.move(tip.x + 90, tip.y + 110);
+    await page.mouse.move(tip.x, tip.y - 20);                         // the chosen pin is drawn large
+    await expect(page.locator('#map')).toHaveClass(/on-pin/, { timeout: 500 });
+  }).toPass({ timeout: 8000 });
+  await page.keyboard.press('Escape');                                // nothing chosen, no district, no panel
+  await expect(sheet).toBeHidden();
+  await expect(page.locator('#panel')).toBeHidden();
+  await page.mouse.click(tip.x, tip.y - 10);                          // the pin itself, back at its normal size
+  await expect(sheet).toBeVisible();
+  await expect(sheet.locator('h2')).toHaveText('Minto Plaza');
+  await expect(list).toBeHidden();                                    // the list stays folded
+  expect(await sheet.evaluate((s) => s.getBoundingClientRect().right <= innerWidth / 2 + 1)).toBe(true);   // the map keeps half the window
+  const browse = page.getByRole('button', { name: 'Browse buildings' });
+  await browse.focus();
+  await page.keyboard.press('Enter');
+  await expect(list).toBeVisible();
+  await expect(sheet).toBeHidden();                                   // below 1280px: one at a time
+  await expect(page.locator('ul.condos li.picked')).toHaveCount(1);   // the building is still chosen
+  await expect(page.locator('ul.condos li.picked')).toBeFocused();
+});
+
+test('Condo map: layer box folded below 1280px, one search box in the top bar, Map style row', async ({ page }) => {
+  const isOpen = () => page.locator('#layers').evaluate((d) => (d as HTMLDetailsElement).open);
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/condo-map');
+  expect(await isOpen()).toBe(false);
+  await page.locator('#layers summary').click();                      // the visitor opens it
+  await page.reload();
+  expect(await isOpen()).toBe(true);                                  // remembered for the visit
+  await page.evaluate(() => sessionStorage.clear());                  // a new visit
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.reload();
+  expect(await isOpen()).toBe(true);                                  // 1280px and wider: open
+  await expect(page.locator('#find')).toHaveCount(1);
+  await expect(page.locator('.top #find')).toBeVisible();
+  await expect(page.locator('#layers #find')).toHaveCount(0);
+  await expect(page.getByRole('group', { name: 'Map style' }).getByRole('checkbox', { name: 'Street Background' })).toBeVisible();
+  await expect(page.locator('.lcols #l-base')).toHaveCount(0);
+  // the map framed in the Condo page keeps its search box
+  await page.goto('/condo');
+  await page.locator('#nb-map').scrollIntoViewIfNeeded();
+  await expect(page.frameLocator('#nb-map').locator('#find')).toBeVisible();
+});
+
+test('Condo map: list sorted nearest first with distances, sort toggle, no stat without a value', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/condo-map');
+  await openCondo(page, 'Minto Plaza');
+  const rows = page.locator('ul.condos li');
+  await expect(rows.first()).toHaveClass(/picked/);                   // the chosen building leads the list
+  await expect(rows.nth(1).locator('b.far')).toHaveText(/^\d+ m$/);   // "60 m"
+  const metres = (await page.locator('ul.condos b.far').allTextContents()).map((t) => parseFloat(t) * (t.endsWith('km') ? 1000 : 1));
+  expect(metres.length).toBeGreaterThan(50);
+  expect(metres.every((m, k) => k === 0 || metres[k - 1] <= m)).toBe(true);
+  await page.getByRole('button', { name: 'A–Z', exact: true }).click();
+  await expect(page.getByRole('button', { name: 'A–Z', exact: true })).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('ul.condos b.far')).toHaveCount(0);
+  await expect(page.locator('ul.condos li.picked')).toHaveCount(1);   // still chosen
+  const stats = await page.locator('#sheet .sh-stats b').allTextContents();
+  expect(stats.length).toBeGreaterThan(0);
+  expect(stats.every((t) => t.trim() !== '' && t.trim() !== '—')).toBe(true);
+  await expect(page.locator('#sheet')).not.toContainText('—');
+});
+
+test('Condo map: compare two buildings side by side', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/condo-map');
+  for (const name of ['Minto Plaza', 'The Bond Condos']) {
+    await openCondo(page, name);
+    await page.getByRole('button', { name: 'Add to compare' }).click();
+  }
+  await expect(page.locator('#cmp li')).toHaveCount(2);
+  await page.locator('#cmpgo').click();
+  const dialog = page.getByRole('dialog', { name: 'Compare buildings' });
+  await expect(dialog.locator('thead th')).toHaveText(['Minto Plaza', 'The Bond Condos']);
+  await expect(dialog.locator('tbody tr').first()).toContainText('38 Elm St');
+  await expect(dialog).toContainText('Please verify before you rely on it.');
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(page.locator('#sheet')).toBeVisible();                 // Escape closed the table only
+  await page.getByRole('button', { name: 'Remove Minto Plaza from compare' }).click();
+  await expect(page.locator('#cmp li')).toHaveCount(1);
+});
+
 // ─── OLDER PHONES ──────────────────────────────────────────
 // iPhones on iOS 16.3 or older ignore "@media (width <= 720px)" and show the desktop layout.
 // The build must keep the long-standing form, "@media (max-width: 720px)" (astro.config.mjs, cssTarget).
