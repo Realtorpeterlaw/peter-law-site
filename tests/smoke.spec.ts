@@ -274,6 +274,28 @@ test('Condo map: search suggestions show no district codes; typing a code still 
   await expect(page.locator('#panel.open .badge')).toHaveText('C08');
 });
 
+// The map is dark when the site is, and its own Dark switch (Map style) is the site's choice too.
+test('Condo map: dark mode follows the site choice and the Dark switch changes it', async ({ page }) => {
+  const state = () => page.evaluate(() => ({
+    dark: document.documentElement.getAttribute('data-theme') === 'dark',
+    box: (document.getElementById('l-dark') as HTMLInputElement).checked,
+    panel: getComputedStyle(document.getElementById('layers')!).backgroundColor,
+    saved: localStorage.getItem('theme'),
+  }));
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/condo-map');
+  expect(await state()).toEqual({ dark: false, box: false, panel: 'rgb(255, 255, 255)', saved: null });
+  await page.getByRole('group', { name: 'Map style' }).getByRole('checkbox', { name: 'Dark mode' }).check();
+  expect(await state()).toEqual({ dark: true, box: true, panel: 'rgb(28, 31, 43)', saved: 'dark' });
+  await page.goto('/');                                               // the rest of the site is now dark as well
+  await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await page.goto('/condo-map');                                      // and the map opens dark
+  expect(await state()).toEqual({ dark: true, box: true, panel: 'rgb(28, 31, 43)', saved: 'dark' });
+  await page.locator('#l-dark').focus();
+  await page.keyboard.press('Space');                                 // back to light, by keyboard
+  expect(await state()).toEqual({ dark: false, box: false, panel: 'rgb(255, 255, 255)', saved: 'light' });
+});
+
 // ─── OLDER PHONES ──────────────────────────────────────────
 // iPhones on iOS 16.3 or older ignore "@media (width <= 720px)" and show the desktop layout.
 // The build must keep the long-standing form, "@media (max-width: 720px)" (astro.config.mjs, cssTarget).

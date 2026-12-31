@@ -12,6 +12,11 @@ const COL={W:["#e2a33a","#b97d16"],C:["#4b7fe3","#2a56b0"],E:["#31a59c","#167a72
 const LINE={1:"#f2b600",2:"#1a9a50",4:"#a3238e"};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
+/* Light or dark. The page has already put data-theme="dark" on <html> as it loaded, by the site's own rule (the
+   visitor's choice on the site, else their device setting). The stylesheet does most of the work; DARK is for what
+   is drawn in script: the name labels and the outlines of the chosen district and community. */
+const HTML=document.documentElement;let DARK=HTML.getAttribute("data-theme")==="dark";
+const tc=(light,dark)=>DARK?dark:light;
 const small=matchMedia("(max-width:720px)");
 /* The layer box: the page has already set it open (1280px and wider) or folded (narrower) as it loaded. When the visitor
    folds or opens it by hand (a click, or Enter or Space, on its header), that choice is kept for the rest of the visit
@@ -85,7 +90,8 @@ function sprSvg(name,svg,size){const key=name+"@"+DPR;if(key in SPR)return SPR[k
    size, colour and soft white halo, centred on its point (st: weight, size, colour, halo blur radii, line height,
    height of the old label box, and for some a wrap width or letter spacing) */
 const LBF=getComputedStyle(map.getContainer()).fontFamily;
-function sprText(text,st){const key=st.k+"|"+text+"@"+DPR;if(SPR[key])return SPR[key];
+const LBD={"#16202b":"#E8E9EE","#3c4754":"#D3D5DE","#1c5fa8":"#9BA2E0","#7a4b00":"#ffb400"};   /* label colours on the dark map; the halo turns dark with it */
+function sprText(text,st){const key=st.k+"|"+text+"@"+DPR+(DARK?"d":"");if(SPR[key])return SPR[key];
   const c=document.createElement("canvas"),x=c.getContext("2d"),font=st.wt+" "+st.fs+"px "+LBF,ls=(st.ls||0)*st.fs;x.font=font;
   const W=t=>x.measureText(t).width+ls*t.length;let lines=[text];
   if(st.wrap){lines=[];let cur="";(text.match(/[^ -]+[ -]*|[ -]+/g)||[text]).forEach(t=>{if(cur&&W((cur+t).trimEnd())>st.wrap){lines.push(cur.trimEnd());cur=t}else cur+=t});if(cur.trim())lines.push(cur.trimEnd())}
@@ -93,8 +99,8 @@ function sprText(text,st){const key=st.k+"|"+text+"@"+DPR;if(SPR[key])return SPR
     w=2*Math.ceil(Math.max(...lines.map(W))/2+pad),y0=pad-Math.floor(Math.min(0,half)),H=y0+Math.ceil(Math.max(st.box,lines.length*LH-half))+pad;
   c.width=Math.round(w*DPR);c.height=Math.round(H*DPR);x.scale(DPR,DPR);x.font=font;x.textBaseline="alphabetic";
   const draw=()=>lines.forEach((t,i)=>{let px=w/2-W(t)/2;const py=y0+Math.round(i*LH)+Math.floor(half+A);if(ls)for(const ch of t){x.fillText(ch,px,py);px+=x.measureText(ch).width+ls}else x.fillText(t,px,py)});
-  x.fillStyle=x.shadowColor="#fff";st.halo.forEach(r=>{x.shadowBlur=r*DPR;draw()});
-  x.shadowColor="transparent";x.shadowBlur=0;x.fillStyle=st.col;draw();
+  x.fillStyle=x.shadowColor=tc("#fff","#14161F");st.halo.forEach(r=>{x.shadowBlur=r*DPR;draw()});
+  x.shadowColor="transparent";x.shadowBlur=0;x.fillStyle=DARK&&LBD[st.col]||st.col;draw();
   return SPR[key]={c,w,h:H,ax:w/2,ay:y0+st.box/2}}
 const lbSpr=st=>it=>sprText(it.t,st);
 const LB={};[["dl11",800,11,"#16202b",[3,3,4,4],1.45,20],["dl15",800,15,"#16202b",[3,3,4,4],1.45,20],["dl20",800,20,"#16202b",[3,3,4,4],1.45,20],["cl",600,11,"#3c4754",[3,3,3],1.1,14,110],
@@ -155,12 +161,12 @@ let sel=null,selComm=null,showComm=true;const walk=false;
 const distLayer=L.geoJSON(DIST,{pane:"pDist",style:f=>dStyle(f.properties.d),onEachFeature:(f,l)=>{
   const id=f.properties.d;l.bindTooltip(id+" · "+dName(id,DISTRICTS[id].name),{sticky:true,className:"tt",direction:"top"});
   l.on({mouseover:()=>{if(id!==sel)l.setStyle({fillOpacity:hasBase?.34:.8})},mouseout:()=>distLayer.resetStyle(l),click:()=>{if(sel===id)unpick();else{pick(id,null);l.bringToFront()}}});}}).addTo(map);
-function dStyle(id){const c=COL[id[0]],on=id===sel;return{color:on?"#16202b":c[1],weight:on?6:1.8,fillColor:on?c[1]:c[0],fillOpacity:walk?0:(hasBase?(on?.42:.16):(on?.95:.62)),interactive:!showComm}}
+function dStyle(id){const c=COL[id[0]],on=id===sel;return{color:on?tc("#16202b","#E8E9EE"):c[1],weight:on?6:1.8,fillColor:on?c[1]:c[0],fillOpacity:walk?0:(hasBase?(on?.42:.16):(on?.95:.62)),interactive:!showComm}}
 COMM.features.forEach(f=>{const c=L.geoJSON(f).getBounds().getCenter();f.properties.c=[c.lat,c.lng];f.properties.near=nearest([c.lat,c.lng])});
 const commLayer=L.geoJSON(COMM,{pane:"pComm",style:cStyle,onEachFeature:(f,l)=>{
   l.bindTooltip(()=>f.properties.n+" · "+f.properties.d,{sticky:true,className:"tt",direction:"top"});
-  l.on({mouseover:()=>l.setStyle({weight:2.5,color:"#16202b"}),mouseout:()=>commLayer.resetStyle(l),click:()=>{const p=f.properties;if(sel===p.d&&(selComm===null||selComm===p.n))unpick();else pick(p.d,p.n)}});}});
-function cStyle(f){const p=f.properties,on=p.n===selComm&&p.d===sel;return{color:on?"#16202b":"#5d6976",weight:on?2.6:.9,dashArray:on?null:"3 3",fillColor:walk?walkCol(p.near.d):"#fff",fillOpacity:walk?.62:(on?.25:.01)}}
+  l.on({mouseover:()=>l.setStyle({weight:2.5,color:tc("#16202b","#E8E9EE")}),mouseout:()=>commLayer.resetStyle(l),click:()=>{const p=f.properties;if(sel===p.d&&(selComm===null||selComm===p.n))unpick();else pick(p.d,p.n)}});}});
+function cStyle(f){const p=f.properties,on=p.n===selComm&&p.d===sel;return{color:on?tc("#16202b","#E8E9EE"):tc("#5d6976","#9093A3"),weight:on?2.6:.9,dashArray:on?null:"3 3",fillColor:walk?walkCol(p.near.d):"#fff",fillOpacity:walk?.62:(on?.25:.01)}}
 const gDL=mkGroup({z:441,x:mkLX,on:()=>map.hasLayer(distLayer)&&mkZ>=9.5,spr:()=>lbSpr(mkZ<11?LB.dl11:mkZ>=13?LB.dl20:LB.dl15)});
 Object.keys(DLABEL).forEach(k=>mkAdd(gDL,DLABEL[k][0],DLABEL[k][1],null,{t:DLABEL[k][2]||k}));mkSort(gDL);
 const gCL=mkGroup({z:442,x:mkLX,on:()=>showComm&&mkZ>=13.5,spr:()=>lbSpr(LB.cl)});
@@ -351,6 +357,19 @@ $("l-day").onchange=e=>{dayOn=e.target.checked;if(!dayOn){mkDirty();return}
   schData().then(()=>{mkDirty();if(map.getZoom()<13)note(T.schZoom)},()=>{e.target.checked=false;schMask&=~f;note(T.schFail)})}});
 ["pre","condo","loft"].forEach(k=>{$("l-"+k).onchange=e=>{showKind[k]=e.target.checked;mkDirty()}});
 $("l-base").onchange=e=>{tilesOk=tilesBad=0;setBase(e.target.checked)};
+/* The Dark switch (Map style) is the site's own light/dark choice, not a separate one. Flipping it stores the choice
+   where the site keeps it (localStorage "theme"); inside a page's frame it also presses that page's switch, so the
+   page and its map change together. A change made elsewhere (the site's header switch, another tab, the device
+   setting while no choice is stored) reaches the map through the two listeners below. */
+const themeWant=()=>{try{const t=localStorage.getItem("theme");return t?t==="dark":matchMedia("(prefers-color-scheme: dark)").matches}catch(e){return DARK}};
+function themeApply(d){d=!!d;$("l-dark").checked=d;if(d===DARK)return;DARK=d;d?HTML.setAttribute("data-theme","dark"):HTML.removeAttribute("data-theme");restyle();mkDirty()}
+$("l-dark").checked=DARK;
+$("l-dark").onchange=e=>{const d=e.target.checked;
+  try{localStorage.setItem("theme",d?"dark":"light")}catch(_){}
+  try{if(window.top!==window){const pd=parent.document;if((pd.documentElement.getAttribute("data-theme")==="dark")!==d){const b=pd.querySelector("[data-theme-toggle]");if(b)b.click()}}}catch(_){}
+  themeApply(d)};
+window.addEventListener("storage",e=>{if(!e.key||e.key==="theme")themeApply(themeWant())});
+{const mq=matchMedia("(prefers-color-scheme: dark)"),f=()=>themeApply(themeWant());mq.addEventListener?mq.addEventListener("change",f):mq.addListener&&mq.addListener(f)}
 base.addTo(map);
 
 /* Selection glow: whatever was just chosen (a district, a community, a region, or a place from the quick buttons)

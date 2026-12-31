@@ -941,3 +941,52 @@ ul.condos li:focus-visible,.sort button:focus-visible,.views button:focus-visibl
  .leaflet-touch .leaflet-bar a{width:36px;height:36px;line-height:36px}
  .top a{padding:8px 12px}
 }
+
+/* ---- Dark mode ----
+   The map is dark when the site is: <html data-theme="dark">, set as the page loads (the visitor's choice on the
+   site, else their device setting) and by the Dark switch under Map style. The colours are the site's dark palette:
+   page #14161F, panels #1C1F2B, text #E8E9EE and #D3D5DE, muted #9093A3, lines #4D5268, links #9BA2E0, good news
+   #5FBF93. The street map is the same OpenStreetMap picture, turned dark by the browser (the filter below); pins,
+   labels and outlines are drawn over it and are not filtered. Light mode is untouched: every rule here starts
+   with html[data-theme="dark"]. */
+html[data-theme="dark"]{--ink:#E8E9EE;--mute:#9093A3;--line:#4D5268;color-scheme:dark}
+html[data-theme="dark"] body{background:#14161F}
+html[data-theme="dark"] #map{background:#14161F}
+html[data-theme="dark"] .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(1.05) saturate(.65)}
+html[data-theme="dark"] .leaflet-container .leaflet-control-attribution a{color:#9093A3}
+html[data-theme="dark"] .leaflet-bar{outline:1px solid #4D5268}
+html[data-theme="dark"] .leaflet-bar a{background-color:#1C1F2B;color:#E8E9EE;border-bottom-color:#4D5268}
+html[data-theme="dark"] .leaflet-bar a:hover,html[data-theme="dark"] .leaflet-bar a:focus{background-color:#14161F}
+html[data-theme="dark"] .top{border-bottom:1px solid #4D5268}
+html[data-theme="dark"] .cmp{border-top:1px solid #4D5268}
+/* panels */
+html[data-theme="dark"] .layers,html[data-theme="dark"] .panel,html[data-theme="dark"] .sheet,html[data-theme="dark"] .cmpv-box{background:#1C1F2B;color:#E8E9EE;outline:1px solid #4D5268}
+html[data-theme="dark"] .panel.mini{background:#16202b;color:#fff}
+html[data-theme="dark"] .note{background:#1C1F2B;border-color:#4D5268;color:#E8E9EE}
+html[data-theme="dark"] .comm,html[data-theme="dark"] .sh-stats div,html[data-theme="dark"] .sh-amen li,html[data-theme="dark"] .cmpt td.na{background:#14161F}
+html[data-theme="dark"] .find input,html[data-theme="dark"] .cfind{background:#14161F;color:#E8E9EE;border-color:#4D5268}
+html[data-theme="dark"] .find input::placeholder,html[data-theme="dark"] .cfind::placeholder{color:#9093A3}
+/* buttons: quiet ones sit on the page colour; the chosen one is the light one */
+html[data-theme="dark"] .views button,html[data-theme="dark"] .sort button,html[data-theme="dark"] .retry,html[data-theme="dark"] .sh-browse,html[data-theme="dark"] .sh-cmp{background:#14161F;color:#E8E9EE;border-color:#4D5268}
+html[data-theme="dark"] #v-all{background:#4D5268;border-color:#4D5268}
+html[data-theme="dark"] .sort button:hover,html[data-theme="dark"] .sh-browse:hover,html[data-theme="dark"] .sh-cmp:hover,html[data-theme="dark"] .pmin{background:#4D5268;color:#E8E9EE}
+html[data-theme="dark"] .pmin:hover{background:#5d6976}
+html[data-theme="dark"] .views button.on,html[data-theme="dark"] #v-all.on,html[data-theme="dark"] .sort button.on,html[data-theme="dark"] .sh-cmp[aria-pressed=true]{background:#E8E9EE;color:#14161F;border-color:#E8E9EE}
+html[data-theme="dark"] .sh-cmp[aria-disabled=true]{color:#9093A3}
+/* text */
+html[data-theme="dark"] .find-ic,html[data-theme="dark"] .sh-addr span,html[data-theme="dark"] .sh-stats small,html[data-theme="dark"] .sheet h3,html[data-theme="dark"] .sh-n small,html[data-theme="dark"] .sh-fine,html[data-theme="dark"] .sh-by,html[data-theme="dark"] .tag{color:#9093A3}
+html[data-theme="dark"] .sh-about,html[data-theme="dark"] ul.condos li.hot small,html[data-theme="dark"] ul.condos li.picked small,html[data-theme="dark"] ul.condos li:hover:not(.nopin) small,html[data-theme="dark"] .cmpt tr.dif td{color:#D3D5DE}
+html[data-theme="dark"] .sh-blk h4,html[data-theme="dark"] .sh-amen li,html[data-theme="dark"] .cmpt tr.dif th{color:#E8E9EE}
+html[data-theme="dark"] .chips span u,html[data-theme="dark"] .sch summary h3 em,html[data-theme="dark"] .nbg summary b em,html[data-theme="dark"] .beta a,html[data-theme="dark"] .sh-map a,html[data-theme="dark"] .sh-blk h4 svg{color:#9BA2E0}
+html[data-theme="dark"] ul.nb em,html[data-theme="dark"] ul.condos small.wk,html[data-theme="dark"] .sh-d,html[data-theme="dark"] .cmpt td.y{color:#5FBF93}
+html[data-theme="dark"] ul.condos em,html[data-theme="dark"] .sh-about em{color:#e2a33a}
+/* lines */
+html[data-theme="dark"] .sh-stats{background:#4D5268;border-color:#4D5268}
+html[data-theme="dark"] .sheet h3,html[data-theme="dark"] .sh-list,html[data-theme="dark"] .sh-list li,html[data-theme="dark"] .sh-amen li{border-color:#4D5268}
+html[data-theme="dark"] .cmpt thead th,html[data-theme="dark"] .cmpt thead td{background:#1C1F2B;border-bottom-color:#E8E9EE}
+html[data-theme="dark"] .cmpt tbody th{border-left-color:#1C1F2B}
+html[data-theme="dark"] .cmpt tr.dif th{border-left-color:#e2a33a}
+/* the gold highlight (a row under the pointer, the chosen building, a found school or park, rows that differ) is a tint here, so light text stays readable on it */
+html[data-theme="dark"] ul.condos li.hot,html[data-theme="dark"] ul.condos li:hover:not(.nopin),html[data-theme="dark"] ul.condos li.picked,html[data-theme="dark"] .chips span.found,html[data-theme="dark"] .spot.found,html[data-theme="dark"] .cmpt tr.dif th,html[data-theme="dark"] .cmpt tr.dif td,html[data-theme="dark"] .cmp-key i{background:rgba(255,180,0,.16)}
+/* focus rings that are blue on white are the site's light indigo here */
+html[data-theme="dark"] .leaflet-container:focus-visible,html[data-theme="dark"] ul.condos li:focus-visible,html[data-theme="dark"] .sort button:focus-visible,html[data-theme="dark"] .views button:focus-visible,html[data-theme="dark"] .layers summary:focus-visible,html[data-theme="dark"] .retry:focus-visible,html[data-theme="dark"] .lbody input:focus-visible,html[data-theme="dark"] .cfind:focus-visible,html[data-theme="dark"] .sheet a:focus-visible,html[data-theme="dark"] .sh-browse:focus-visible,html[data-theme="dark"] .sh-cmp:focus-visible,html[data-theme="dark"] .cmpv-body:focus-visible,html[data-theme="dark"] .cmpv .pmin:focus-visible{outline-color:#9BA2E0}
