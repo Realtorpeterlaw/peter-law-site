@@ -251,7 +251,7 @@ function sprPin(kind,far,big,k){const key="pin"+kind+(far?"f":"")+(big?"b":"")+M
 const gPin=mkGroup({z:640,on:()=>mkZ>=9.5,ok:it=>showKind[it.k],off:()=>14*pinK(),
   spr:big=>{const far=mkZ<11,k=pinK(),m={condo:sprPin("condo",far,big,k),loft:sprPin("loft",far,big,k),pre:sprPin("pre",far,big,k)};return it=>m[it.k]},
   hit:(it,dx,dy)=>{const f=(it===hotPin?pinHot():1)*pinK(),far=mkZ<11,R=(far?5:6)*f,h=(far?8.5:10.5)*f;return dx*dx+(dy+h)*(dy+h)<=(R+3)*(R+3)||(Math.abs(dx)<=R*.6&&dy<=1&&dy>=-h)},
-  click:it=>{if(sel!==it.id)pick(it.id,null);hot(it.id,it.i,false,true);mkTip(mkMouse?null:it);zoomPop(it.ll)}});   /* by touch there is no hover, so the tapped building keeps its name label */
+  click:it=>{if(sel!==it.id)pick(it.id,null,false,true);hot(it.id,it.i,false,true);mkTip(mkMouse?null:it);zoomPop(it.ll)}});   /* by touch there is no hover, so the tapped building keeps its name label */
 Object.keys(PINS).forEach(id=>PINS[id].forEach((p,i)=>{if(!p)return;const cs=DISTRICTS[id].condos[i].split(";").map(x=>x.split("|")),w=walkTo(p);
   pinOf[id+"|"+i]=mkAdd(gPin,p[0],p[1],(cs.every(c=>c[0]===cs[0][0])?"<b>"+esc(cs[0][0])+"</b><br><span style=\"font-weight:400\">"+cs.map(c=>esc(c[1])).join(" \u00b7 ")+"</span>":cs.map(c=>"<b>"+esc(c[0])+"</b><br><span style=\"font-weight:400\">"+esc(c[1])+"</span>").join("<br>"))+(cs.some(c=>c[2]==="pre")?"<br><i>"+T.preCon+esc(preWhen(cs.find(c=>c[2]==="pre")))+"</i>":kindOf(cs)==="loft"?"<br><i>"+T.loft+"</i>":"")+(p[2]?"":"<br><i>"+T.approx+"</i>")+(w?"<br><span style=\"font-weight:400\">"+esc(walkTxt(w))+"</span>":""),{id,i,k:kindOf(cs)})}));
 mkSort(gPin);
@@ -358,8 +358,17 @@ function glowPoint(ll){glowClear();
   selGlow.addLayer(L.circleMarker(ll,{pane:"pRing",interactive:false,radius:24,color:"#ffb400",weight:5,opacity:.95,fillColor:"#ffb400",fillOpacity:.16,className:"sel-glow-ring"}))}
 function glowLayersOf(group,match){const ll=[];group.eachLayer(l=>{if(match(l.feature.properties))ll.push(l.getLatLngs())});return ll}
 
-/* panel */
-function pick(id,comm,fly){plStatic().catch(()=>{});
+/* The building list (#panel) and a building's information sheet (#sheet).
+   From 1280px wide they may sit side by side; below that only one is open at a time, so opening one folds the other.
+   A list that is not open is one "Browse buildings" button away: the pill at the panel's corner (#pbar) while no sheet
+   is open, the button at the top of the sheet (#sbrowse) while one is. A sheet with no list beside it docks at the left
+   edge and takes at most half the window (.sheet.solo in the stylesheet), so the map keeps the other half. */
+const roomy=matchMedia("(min-width:1280px)");
+const listOpen=()=>{const c=$("panel").classList;return c.contains("open")&&!c.contains("mini")};
+function panels(){$("sheet").classList.toggle("solo",!listOpen())}
+/* panel. quiet (a pin click): the district's list is made ready but not opened; a list already open stays open */
+function pick(id,comm,fly,quiet){plStatic().catch(()=>{});
+  const shut=quiet&&!listOpen();
   sel=id;selComm=comm||null;restyle();
   {const ll=comm?glowLayersOf(commLayer,p=>p.d===id&&p.n===comm):glowLayersOf(distLayer,p=>p.d===id);if(ll.length)glowShape(ll)}
   const d=DISTRICTS[id],spots=d.spots.map(s=>s.split("|")),condos=d.condos.map(s=>s.split(";").map(x=>x.split("|"))),nb=condos.reduce((a,c)=>a+c.length,0);
@@ -379,8 +388,8 @@ function pick(id,comm,fly){plStatic().catch(()=>{});
   if($("nearby"))$("nearby").addEventListener("toggle",e=>{nbOpen=e.target.open});
   hot(null);cfilter="";if($("cfind"))$("cfind").oninput=e=>{cfilter=e.target.value;hot(null);fillCondos(id)};if($("csort")){$("csort").value=csort;$("csort").onchange=e=>{csort=e.target.value;hot(null);fillCondos(id)};fillCondos(id)}
   $("cta").innerHTML='<a class="cta-call" href="https://wa.me/1'+AGENT.phone.replace(/\D/g,"")+'" target="_blank" rel="noopener" aria-label="'+esc(T.callMeAria)+'">'+esc(T.callMe)+'</a>';
-  $("panel").classList.remove("mini");$("panel").classList.add("open");
-  $("pbar").innerHTML='<span class="pb-badge" style="background:'+COL[id[0]][1]+'">'+id+'</span><span class="pb-txt"><b>'+esc(comm||dName(id,d.name))+'</b><small>'+(nb?T.buildings(nb)+" \u00b7 ":"")+T.showDetails+'</small></span><svg class="pb-up" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  $("panel").classList.add("open");$("panel").classList.toggle("mini",!!shut);panels();
+  {const nm=esc(comm||dName(id,d.name));$("pbar").innerHTML='<span class="pb-badge" style="background:'+COL[id[0]][1]+'">'+id+'</span><span class="pb-txt"><b>'+(nb?T.browse:nm)+'</b><small>'+(nb?nm+" \u00b7 "+T.buildings(nb):T.showDetails)+'</small></span><svg class="pb-up" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 10l4-4 4 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'}
   if(fly){let b=null;(comm?commLayer:distLayer).eachLayer(l=>{const p=l.feature.properties;if(p.d===id&&(!comm||p.n===comm))b=b?b.extend(l.getBounds()):L.latLngBounds(l.getBounds().getSouthWest(),l.getBounds().getNorthEast())});
     if(b)map.flyToBounds(b,{paddingTopLeft:small.matches?[20,20]:[400,30],paddingBottomRight:small.matches?[20,innerHeight*.5]:[30,30],maxZoom:14.5,duration:DUR_SLOW})}
 }
@@ -492,15 +501,19 @@ function sheetShow(id,i){
    +shBlock("sch",T.shSchoolsH,'<div id="shsch">'+(gSch.items.length?shSchools(ll):'<p class="sh-none">'+T.shLoading+'</p>')+'</div>')
    +'<p class="sh-fine">'+T.shFine+'</p>';
   $("shbody").innerHTML=h;$("shbody").scrollTop=0;$("sheet").hidden=false;
+  if(!roomy.matches&&listOpen()){const had=$("panel").contains(document.activeElement);$("panel").classList.add("mini");panels();if(had)$("sbrowse").focus({preventScroll:true})}else panels();
   if(!gSch.items.length)schData().then(()=>{mkDirty();if(shShown&&shShown[0]===id&&shShown[1]===i&&$("shsch"))$("shsch").innerHTML=shSchools(ll)},()=>{if(shShown&&shShown[0]===id&&shShown[1]===i&&$("shsch"))$("shsch").innerHTML='<p class="sh-none">'+T.shSchoolsFail+'</p>'});
 }
 function sheetHide(){shShown=null;const s=$("sheet");if(s&&!s.hidden)s.hidden=true}
 /* The sheet is docked beside the district list, so on wide screens the map is clear between the sheet and the layer
    box. sheetGap() is the part of that clear strip [left,right], in map pixels, where a building shows with its whole
    name label (inset by half a label, 150px, on each side); null when the sheet is closed, covers the map (narrow
-   screens) or the strip is too narrow for a label (under 290px), in which case nothing changes. sheetCentre() is
+   screens) or the strip is too narrow to show a building (under 120px), in which case nothing changes. sheetCentre() is
    the map centre that puts a building in the middle of the strip, so it is not hidden behind its own sheet. */
-function sheetGap(){const s=$("sheet"),y=$("layers");if(small.matches||!s||s.hidden)return null;const a=s.offsetLeft+s.offsetWidth,b=y?y.offsetLeft:map.getSize().x,m=Math.min(150,(b-a)/2-10);return b-a>=290?[a+m,b-m]:null}
+function sheetStrip(){const s=$("sheet"),y=$("layers");if(small.matches||!s||s.hidden)return null;return[s.offsetLeft+s.offsetWidth,y&&y.open?y.offsetLeft:map.getSize().x]}   /* a folded layer box is only a bar along the top: the map is clear below it */
+function sheetGap(){const t=sheetStrip();if(!t)return null;const a=t[0],b=t[1],m=Math.min(150,(b-a)/2-10);return b-a>=120?[a+m,b-m]:null}
+/* the panels have changed places: bring the chosen building back out from behind them */
+function pinClear(){const t=stick&&hotPin&&sheetStrip();if(!t)return;const x=map.latLngToContainerPoint(hotPin.ll).x;if(x<t[0]+16||x>t[1]-16)map.panTo(sheetCentre(hotPin.ll,map.getZoom()),{animate:true,duration:DUR_SLOW})}
 function sheetCentre(ll,z){const g=sheetGap();ll=L.latLng(ll);return g?map.unproject(map.project(ll,z).add([map.getSize().x/2-(g[0]+g[1])/2,0]),z):ll}
 $("smin").onclick=()=>{hot(null)};
 /* condominium list: sorted view of DISTRICTS[id].condos; data-i keeps the original index so pins still line up */
@@ -523,15 +536,24 @@ function fillCondos(id){
   $("clist").innerHTML=(f?'<p class="none cf">'+T.match(rows.length,all)+'</p>':'')+'<ul class="condos">'+rows.map(r=>'<li data-i="'+r.i+'"'+' class="k-'+kindOf(r.c)+(r.p?'" tabindex="0"':' nopin"')+'>'+cHtml(r.c)+(r.p?(r.p[2]?'':'<small><em>'+T.approx+'</em></small>'):'<small><em>'+T.notOnMap+'</em></small>')+(r.w?'<small class="wk">'+esc(walkTxt(r.w))+'</small>':(csort==="walk"?'<small class="nw">'+(r.p&&r.p[2]?T.noSubway:T.noWalk)+'</small>':''))+'</li>').join("")+'</ul>';
   $("clist").querySelectorAll("li:not(.nopin)").forEach(li=>{const i=+li.dataset.i;
     li.addEventListener("mouseenter",()=>{clearTimeout(listHoverT);if(stick||listScrolling)return;listHoverT=setTimeout(()=>{if(!stick&&!listScrolling)hot(id,i,"peek",false)},110)});li.addEventListener("mouseleave",()=>{clearTimeout(listHoverT);if(!stick)hot(null)});
-    li.addEventListener("focus",()=>hot(id,i,"peek",false));
+    li.addEventListener("focus",()=>{if(!stick)hot(id,i,"peek",false)});
     li.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();li.click()}});
-    li.addEventListener("click",()=>{const same=stick&&hotPin===pinOf[id+"|"+i];hot(null);if(!same)hot(id,i,true,true)})});
+    li.addEventListener("click",()=>{const same=stick&&hotPin===pinOf[id+"|"+i]&&!$("sheet").hidden;hot(null);if(!same)hot(id,i,true,true)})});
 }
-function unpick(){hot(null);glowClear();$("panel").classList.remove("open","mini");sel=selComm=null;restyle()}
+function unpick(){hot(null);glowClear();$("panel").classList.remove("open","mini");panels();sel=selComm=null;restyle()}
 /* minimize: the panel folds into a small bar (district badge, name, "Show details") so the map is free again;
    clicking the bar brings the full panel back exactly where it was. */
-$("pmin").onclick=()=>{$("panel").classList.add("mini");$("pbar").focus({preventScroll:true})};
-$("pbar").onclick=()=>{$("panel").classList.remove("mini");$("pmin").focus({preventScroll:true})};
+$("pmin").onclick=()=>{$("panel").classList.add("mini");panels();($("sheet").hidden?$("pbar"):$("sbrowse")).focus({preventScroll:true});pinClear()};
+/* "Browse buildings" (the pill, or the button on a sheet): open the list. Below 1280px it takes the sheet's place; the
+   building stays chosen, lit in the list and in view, and its row or its pin brings the sheet back. */
+function listShow(){const p=$("panel");p.classList.remove("mini");p.classList.add("open");
+  if(!roomy.matches&&!$("sheet").hidden){shShown=null;$("sheet").hidden=true}
+  panels();const li=stick&&document.querySelector("ul.condos li.picked");
+  if(li){panelScrollTo(li,true);li.focus({preventScroll:true})}else $("pmin").focus({preventScroll:true});pinClear()}
+$("pbar").onclick=listShow;$("sbrowse").onclick=listShow;
+$("sbrowse").innerHTML='<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2.5 4h11M2.5 8h11M2.5 12h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>'+T.browse+'</span>';panels();
+/* a window narrowed below 1280px with both open: the sheet stays, the list folds */
+window.addEventListener("resize",()=>{if(!roomy.matches&&listOpen()&&!$("sheet").hidden){const had=$("panel").contains(document.activeElement);$("panel").classList.add("mini");if(had)$("sbrowse").focus({preventScroll:true})}panels()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("panel").classList.contains("open")&&!e.defaultPrevented){unpick();map.getContainer().focus({preventScroll:true})}});
 map.on("click",()=>{if(stick)hot(null)});
 

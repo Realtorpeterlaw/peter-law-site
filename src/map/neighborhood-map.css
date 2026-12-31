@@ -823,7 +823,7 @@ ul.condos li:focus-visible,.views button:focus-visible,.layers summary:focus-vis
 .pb-badge{flex:none;min-width:38px;height:38px;padding:0 6px;border-radius:999px;color:#fff;font-weight:800;font-size:13.5px;display:grid;place-items:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
 .pb-txt{display:flex;flex-direction:column;line-height:1.2;min-width:0}
 .pb-txt b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
-.pb-txt small{font-size:11.5px;color:#cfd6de}
+.pb-txt small{font-size:11.5px;color:#cfd6de;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
 .pb-up{flex:none;opacity:.8}
 .pbar:focus-visible,.pmin:focus-visible{outline:3px solid #ffb400;outline-offset:2px;border-radius:999px}
 @keyframes pbIn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
@@ -857,6 +857,17 @@ ul.condos li:focus-visible,.views button:focus-visible,.layers summary:focus-vis
 
 .sheet a:focus-visible{outline:3px solid #2a56b0;outline-offset:2px}
 @media (max-width:980px){.sheet{left:10px;right:10px;max-width:none;z-index:1150}}
+/* A sheet with no list beside it (always the case below 1280px) docks at the left edge and takes at most half the
+   window, so the map keeps the other half. Its top bar carries "Browse buildings", which opens the list; while a
+   sheet is open, the folded list's pill steps aside for that button. */
+@media (min-width:981px){.sheet.solo{left:10px;right:auto;width:calc(50% - 10px);max-width:560px}}
+.sh-bar{display:none;flex:none;padding:8px 48px 0 12px}
+.sheet.solo .sh-bar{display:block}
+.sheet.solo .sh-scroll{padding-top:12px}
+.sh-browse{display:inline-flex;align-items:center;gap:7px;font:inherit;font-size:13px;font-weight:600;color:#16202b;padding:6px 11px;border:1px solid #c5ccd4;border-radius:2px;background:#fff;cursor:pointer}
+.sh-browse:hover{background:#eef1f4}
+.sh-browse:focus-visible{outline:3px solid #2a56b0;outline-offset:2px}
+.sheet:not([hidden])~.panel.mini{display:none}
 @media (max-width:720px){.sheet{top:56px;left:0;right:0;bottom:0;border-radius:2px 2px 0 0}.sheet h2{font-size:18px}}
 .sh-by{margin:-8px 0 14px;font-size:13px;color:#5d6976}
 .sh-stats.sh-prime{grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px;background:#16202b;border-color:#16202b}
@@ -870,6 +881,7 @@ ul.condos li:focus-visible,.views button:focus-visible,.layers summary:focus-vis
 /* Touch devices: 16px fields stop iOS zooming in on tap; larger zoom buttons */
 @media (pointer:coarse){
  .find input,.cfind{font-size:16px}
+ .sh-browse{min-height:40px}
  .leaflet-touch .leaflet-bar a{width:36px;height:36px;line-height:36px}
  .top a{padding:8px 12px}
 }
