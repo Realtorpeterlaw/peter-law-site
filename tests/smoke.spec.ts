@@ -158,10 +158,9 @@ test('phone bottom bar: stays on screen, opens its lists and the full menu', asy
     await page.goto('/for-renters');
     await page.evaluate(y => { document.documentElement.style.scrollBehavior = 'auto'; window.scrollTo(0, y); }, top);
     const bar = page.locator('nav[data-bn]');
-    await expect(bar.locator('.bn-label')).toHaveText(['Home', 'Rental', 'Contact', 'Buyer', 'Seller', 'More']);
+    await expect(bar.locator('.bn-label')).toHaveText(['Home', 'Rental', 'Buyer', 'Seller', 'More']);
     const bb = (await bar.boundingBox())!;
     expect(Math.round(bb.y + bb.height)).toBe(844);                    // on the bottom edge, also after scrolling
-    await expect(bar.getByRole('link', { name: /Contact/ })).toHaveAttribute('href', 'https://wa.me/16478888472');
 
     // Buyer opens its links above the bar; a tap elsewhere closes the list and does nothing more
     await tapCentre(page, '[data-bn-open="buyer"]');

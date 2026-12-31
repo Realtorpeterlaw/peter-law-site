@@ -1,10 +1,9 @@
 ---
-// Bottom bar for phones and tablets (900px wide and under): Home, Rental, Contact, Buyer, Seller, More.
+// Bottom bar for phones and tablets (900px wide and under): Home, Rental, Buyer, Seller, More.
 // It replaces the fixed header there. Desktop keeps the header menu and never shows this bar.
 //  - Rental, Buyer and Seller open a list of links above the bar. The lists are copied in the browser
 //    from the full menu in the header (the rows marked data-nav), so every menu link is written once
 //    per language, in the header file. A tap anywhere else closes the list and does nothing more.
-//  - Contact opens WhatsApp, as the old Call Me button did.
 //  - More opens the full menu (the header's #mobile-menu); the same button closes it.
 // The bar's height is the --bn-h token (global.css, "Bottom bar"), which the page end and the chat bubble also use.
 interface Props { lang?: 'en' | 'zh' | 'fr'; active?: string | null; }
@@ -12,9 +11,9 @@ const { lang = 'en', active = null } = Astro.props;
 const HOME = { en: '/', zh: '/chinese', fr: '/french' }[lang];
 const path = Astro.url.pathname.replace(/\/+$/, '') || '/';
 const T = {
-  en: { nav: 'Quick menu', home: 'Home', rental: 'Rental', contact: 'Contact', contactAria: 'Contact Peter on WhatsApp, 647-888-8472', buyer: 'Buyer', seller: 'Seller', more: 'More', close: 'Close' },
-  zh: { nav: '快捷菜单', home: '首页', rental: '租赁', contact: '联系', contactAria: '联系 Peter：通过 WhatsApp，647-888-8472', buyer: '买家', seller: '卖家', more: '更多', close: '关闭' },
-  fr: { nav: 'Menu rapide', home: 'Accueil', rental: 'Location', contact: 'Contact', contactAria: 'Contact : Peter sur WhatsApp, 647-888-8472', buyer: 'Acheteurs', seller: 'Vendeurs', more: 'Plus', close: 'Fermer' },
+  en: { nav: 'Quick menu', home: 'Home', rental: 'Rental', buyer: 'Buyer', seller: 'Seller', more: 'More', close: 'Close' },
+  zh: { nav: '快捷菜单', home: '首页', rental: '租赁', buyer: '买家', seller: '卖家', more: '更多', close: '关闭' },
+  fr: { nav: 'Menu rapide', home: 'Accueil', rental: 'Location', buyer: 'Acheteurs', seller: 'Vendeurs', more: 'Plus', close: 'Fermer' },
 }[lang];
 // Which button is marked as the current section
 const cur = path === HOME ? 'home'
@@ -34,10 +33,6 @@ const here = (k: string) => (cur === k ? 'true' : undefined);
     <svg class="bn-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="8" cy="16" r="4"/><path d="M11 13 20 4"/><path d="m16.5 7.5 2.5 2.5"/><path d="m13.8 10.2 2 2"/></svg>
     <span class="bn-label">{T.rental}</span>
   </button>
-  <a class="bn-item bn-contact" href="https://wa.me/16478888472" aria-label={T.contactAria}>
-    <span class="bn-dial"><svg class="bn-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6.6 3.5h3.1l1.5 4.1-2 1.6a12.3 12.3 0 0 0 5.6 5.6l1.6-2 4.1 1.5v3.1a2 2 0 0 1-2.2 2A16.6 16.6 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg></span>
-    <span class="bn-label">{T.contact}</span>
-  </a>
   <button type="button" class={cls('buyer')} aria-current={here('buyer')} data-bn-open="buyer" aria-expanded="false" aria-controls="bn-panel">
     <svg class="bn-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5.5 5.5"/></svg>
     <span class="bn-label">{T.buyer}</span>
@@ -137,9 +132,8 @@ const here = (k: string) => (cur === k ? 'true' : undefined);
       .bn { bottom: auto; top: calc(100svh - var(--bn-h)); }
       .bn::after { content: ''; position: absolute; left: 0; right: 0; top: 100%; height: 200px; background: var(--bg); }
     }
-    /* Labels share one baseline; icons sit above them. */
-    .bn-item { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px;
-               margin: 5px 1px; padding: 0 0 5px; background: none; border: 0; border-radius: 2px; cursor: pointer;
+    .bn-item { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+               margin: 5px 1px; padding: 0; background: none; border: 0; border-radius: 2px; cursor: pointer;
                font: inherit; color: var(--ink-soft); text-decoration: none; -webkit-tap-highlight-color: transparent; }
     /* Open (a list, or the full menu): filled. The section the page belongs to: a short marker on the bar's top edge. */
     .bn-item[aria-expanded="true"], .bn-item.is-open { color: var(--ink); background: var(--surface); }
@@ -150,10 +144,6 @@ const here = (k: string) => (cur === k ? 'true' : undefined);
     .bn-label { font-size: 11px; font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; white-space: nowrap; }
     .bn-icon-close, .bn-item.is-open .bn-icon-more { display: none; }
     .bn-item.is-open .bn-icon-close { display: block; }
-    /* Contact: the phone in a filled circle (it takes over from the filled Call Me button). */
-    .bn-contact { color: var(--ink); }
-    .bn-dial { flex: none; display: flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 50%;
-               background: var(--btn-bg); color: var(--btn-fg); }
 
     .bn-panel { position: absolute; left: 0; right: 0; bottom: 100%; max-height: calc(100vh - var(--bn-h) - 96px); max-height: calc(100svh - var(--bn-h) - 24px); overflow-y: auto;
                 background: var(--bg); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 14px 20px 10px; -webkit-overflow-scrolling: touch; }
@@ -172,18 +162,14 @@ const here = (k: string) => (cur === k ? 'true' : undefined);
   }
   @media (max-width: 900px) and (hover: hover) {
     .bn-item:hover { color: var(--ink); background: var(--surface); }
-    .bn-contact:hover .bn-dial { background: var(--indigo); }
   }
   @media (max-width: 900px) and (max-height: 480px) and (orientation: landscape) {
-    .bn-item { flex-direction: row; justify-content: center; gap: 6px; padding: 0; }
+    .bn-item { flex-direction: row; gap: 6px; }
     .bn-icon { width: 20px; height: 20px; }
-    .bn-dial { width: 28px; height: 28px; }
-    .bn-dial .bn-icon { width: 16px; height: 16px; }
     .bn-panel { padding-top: 8px; }
     .bn-panel-list :global(a) { min-height: 40px; font-size: 15px; }
   }
-  /* Small phones: the longest label (French "Acheteurs") needs every pixel of its sixth of the bar. */
-  @media (max-width: 380px) { .bn { padding: 0 2px; } .bn-item { margin-left: 0; margin-right: 0; } .bn-label { font-size: 10px; letter-spacing: 0; } }
-  @media (max-width: 300px) { .bn-label { font-size: 9px; } }
+  /* Very small phones: the longest label (French "Acheteurs") stays inside its fifth of the bar. */
+  @media (max-width: 330px) { .bn-label { font-size: 10px; letter-spacing: 0; } }
   @media print { .bn { display: none; } }
 </style>
