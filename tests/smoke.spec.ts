@@ -382,6 +382,10 @@ test('Condo map: a building with pictures shows a slideshow above "About"', asyn
   await expect(page.getByRole('list', { name: 'Pictures of Omega on the Park' }).locator('img')).toHaveCount(9);
   await expect(count).toHaveText('1 / 9');
   for (let k = 1; k <= 9; k++) expect((await request.get('/map/pics/113-117-mcmahon-dr/' + k + '.jpg')).ok(), 'Omega on the Park ' + k).toBe(true);
+  await openCondo(page, 'Liberty Central by the Lake');
+  await expect(page.getByRole('list', { name: 'Pictures of Liberty Central by the Lake' }).locator('img')).toHaveCount(9);
+  await expect(count).toHaveText('1 / 9');
+  for (let k = 1; k <= 9; k++) expect((await request.get('/map/pics/51-east-liberty-st/' + k + '.jpg')).ok(), 'Liberty Central by the Lake ' + k).toBe(true);
   await openCondo(page, 'Minto Plaza');                                 // a building without pictures has no slideshow
   await expect(page.locator('.sh-pics')).toHaveCount(0);
 });
