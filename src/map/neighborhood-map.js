@@ -48,6 +48,11 @@ base.on("tileerror",()=>{tilesBad++;if(!tilesOk&&tilesBad>=4&&hasBase){$("l-base
   note(T.tilesFail)}});
 let noteT=0;function note(t){const n=$("note");n.textContent=t;n.style.display="block";clearTimeout(noteT);noteT=setTimeout(()=>n.style.display="none",9000)}
 function setBase(on){hasBase=on;on?base.addTo(map):map.removeLayer(base);restyle()}
+/* Camera safety net. During a flight Leaflet re-positions the street tiles only when the zoom changes on the way. A
+   flight that keeps its zoom and gets no animation frame before its time is up (a frozen or background browser) jumps
+   straight to its end without one zoom step: the pins moved and the streets stayed on the old view, out of place until
+   the next zoom. When a zoom-type move ends without a zoom step, tell the layers to take up the new view. */
+{let stepped=false;map.on("zoomstart",()=>{stepped=false});map.on("zoom",()=>{stepped=true});map.on("zoomend",()=>{if(!stepped)map.fire("viewreset")})}
 
 /* helpers */
 function km(a,b){const R=6371,r=Math.PI/180,dLa=(b[0]-a[0])*r,dLo=(b[1]-a[1])*r,x=Math.sin(dLa/2)**2+Math.cos(a[0]*r)*Math.cos(b[0]*r)*Math.sin(dLo/2)**2;return 2*R*Math.asin(Math.sqrt(x))}

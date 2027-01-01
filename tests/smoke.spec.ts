@@ -296,6 +296,44 @@ test('Condo map: dark mode follows the site choice and the Dark switch changes i
   expect(await state()).toEqual({ dark: false, box: false, panel: 'rgb(255, 255, 255)', saved: 'light' });
 });
 
+// A search flies the map to the building in 0.4 s. When the browser gave the map no animation frame in that time
+// (a frozen or background tab), the pins jumped to the new view and the street background stayed on the old one.
+test('Condo map: streets stay in step with the pins when the browser freezes during the move to a building', async ({ page }) => {
+  const TILE = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=', 'base64');
+  await page.route(/tile\.openstreetmap\.org/, r => r.fulfill({ status: 200, contentType: 'image/png', body: TILE }));
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/condo-map');
+  // Where on the street background the chosen building's ring sits, in street-tile pixels.
+  const under = () => page.evaluate(() => {
+    const ring = document.querySelector('path.sel-glow-ring');
+    if (!ring) return null;
+    const r = ring.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    for (const im of Array.from(document.querySelectorAll<HTMLImageElement>('img.leaflet-tile'))) {
+      const q = im.getBoundingClientRect(), m = im.src.match(/\/(\d+)\/(\d+)\/(\d+)\.png/);
+      if (m && x >= q.left && x < q.right && y >= q.top && y < q.bottom) return { z: +m[1], x: (+m[2] + (x - q.left) / q.width) * 256, y: (+m[3] + (y - q.top) / q.height) * 256 };
+    }
+    return null;
+  });
+  await openCondo(page, 'Minto Plaza');
+  await page.waitForTimeout(700);                                      // the 0.4s move, with animation frames as usual
+  const home = await under();
+  expect(home).not.toBeNull();
+  await openCondo(page, 'Aura at College Park');
+  await page.waitForTimeout(700);
+  await page.evaluate(() => {                                           // search again, then hold the page for 0.7s
+    const find = document.getElementById('find') as HTMLInputElement;
+    find.value = 'Minto Plaza';
+    find.dispatchEvent(new KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    const t = performance.now();
+    while (performance.now() - t < 700) { /* no animation frame can run */ }
+  });
+  await expect(page.locator('#sheet h2')).toHaveText('Minto Plaza');
+  await expect.poll(async () => {
+    const now = await under();
+    return now && now.z === home!.z ? Math.hypot(now.x - home!.x, now.y - home!.y) : 999;
+  }, { timeout: 5000 }).toBeLessThan(3);
+});
+
 // ─── OLDER PHONES ──────────────────────────────────────────
 // iPhones on iOS 16.3 or older ignore "@media (width <= 720px)" and show the desktop layout.
 // The build must keep the long-standing form, "@media (max-width: 720px)" (astro.config.mjs, cssTarget).
