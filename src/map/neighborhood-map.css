@@ -898,6 +898,21 @@ ul.condos li:focus-visible,.sort button:focus-visible,.views button:focus-visibl
 .sh-act{margin:-6px 0 16px}
 .sh-cmp[aria-pressed=true]{background:#16202b;color:#fff;border-color:#16202b}
 .sh-cmp[aria-disabled=true]{color:#5d6976}
+/* pictures of the building, above "About": one at a time, swiped or moved with the arrows; each is shown whole */
+.sh-pics{position:relative;margin:0 0 16px}
+.sh-pics-strip{list-style:none;margin:0;padding:0;display:flex;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-width:none;border:1px solid #d8dee5;border-radius:2px;background:#f6f8fa}
+.sh-pics-strip::-webkit-scrollbar{display:none}
+.sh-pics-strip li{position:relative;flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
+.sh-pics-strip li::before{content:"";display:block;padding-top:66.667%}
+.sh-pics-strip img{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none}
+.sh-pics-strip:focus-visible{outline:3px solid #2a56b0;outline-offset:2px}
+.sh-pics-b{position:absolute;top:50%;width:36px;height:36px;margin-top:-18px;display:flex;align-items:center;justify-content:center;padding:0;border:1px solid #c5ccd4;border-radius:50%;background:#fff;color:#16202b;cursor:pointer}
+.sh-pics-b.prev{left:8px}.sh-pics-b.next{right:8px}
+.sh-pics-b:hover{background:#eef1f4}
+.sh-pics-b:focus-visible{outline:3px solid #2a56b0;outline-offset:2px}
+.sh-pics-b[aria-disabled=true]{opacity:.45;cursor:default}.sh-pics-b[aria-disabled=true]:hover{background:#fff}
+.sh-pics-n{position:absolute;right:8px;bottom:8px;margin:0;padding:2px 8px;border-radius:999px;background:#16202b;color:#fff;font-size:11.5px;line-height:1.5;font-variant-numeric:tabular-nums;pointer-events:none}
+@media (max-width:720px){.sh-pics-b{width:40px;height:40px;margin-top:-20px}}
 .cmp{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:8px 14px;background:#16202b;color:#fff;font-size:13px}
 .cmp[hidden],.cmpv[hidden]{display:none}
 .cmp-h{font-size:13.5px;white-space:nowrap}
@@ -990,3 +1005,8 @@ html[data-theme="dark"] .cmpt tr.dif th{border-left-color:#e2a33a}
 html[data-theme="dark"] ul.condos li.hot,html[data-theme="dark"] ul.condos li:hover:not(.nopin),html[data-theme="dark"] ul.condos li.picked,html[data-theme="dark"] .chips span.found,html[data-theme="dark"] .spot.found,html[data-theme="dark"] .cmpt tr.dif th,html[data-theme="dark"] .cmpt tr.dif td,html[data-theme="dark"] .cmp-key i{background:rgba(255,180,0,.16)}
 /* focus rings that are blue on white are the site's light indigo here */
 html[data-theme="dark"] .leaflet-container:focus-visible,html[data-theme="dark"] ul.condos li:focus-visible,html[data-theme="dark"] .sort button:focus-visible,html[data-theme="dark"] .views button:focus-visible,html[data-theme="dark"] .layers summary:focus-visible,html[data-theme="dark"] .retry:focus-visible,html[data-theme="dark"] .lbody input:focus-visible,html[data-theme="dark"] .cfind:focus-visible,html[data-theme="dark"] .sheet a:focus-visible,html[data-theme="dark"] .sh-browse:focus-visible,html[data-theme="dark"] .sh-cmp:focus-visible,html[data-theme="dark"] .cmpv-body:focus-visible,html[data-theme="dark"] .cmpv .pmin:focus-visible{outline-color:#9BA2E0}
+html[data-theme="dark"] .sh-pics-strip{background:#14161F;border-color:#4D5268}
+html[data-theme="dark"] .sh-pics-b,html[data-theme="dark"] .sh-pics-b[aria-disabled=true]:hover{background:#14161F;color:#E8E9EE;border-color:#4D5268}
+html[data-theme="dark"] .sh-pics-b:hover{background:#4D5268}
+html[data-theme="dark"] .sh-pics-n{background:#14161F;color:#E8E9EE}
+html[data-theme="dark"] .sh-pics-strip:focus-visible,html[data-theme="dark"] .sh-pics-b:focus-visible{outline-color:#9BA2E0}

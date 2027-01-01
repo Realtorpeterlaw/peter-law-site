@@ -334,6 +334,37 @@ test('Condo map: streets stay in step with the pins when the browser freezes dur
   }, { timeout: 5000 }).toBeLessThan(3);
 });
 
+// A building with pictures (PICS in neighborhood-data.js) shows them one at a time, above "About" in its sheet.
+test('Condo map: a building with pictures shows a slideshow above "About"', async ({ page, request }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/condo-map');
+  await openCondo(page, 'Kipling Station Condos');
+  const strip = page.getByRole('list', { name: 'Pictures of Kipling Station Condos' });
+  await expect(strip.locator('img')).toHaveCount(13);
+  expect(await page.evaluate(() => {                                    // between "Add to compare" and the "About" heading
+    const kids = Array.from(document.getElementById('shbody')!.children), at = (s: string) => kids.findIndex(e => e.matches(s));
+    return at('.sh-act') >= 0 && at('.sh-pics') === at('.sh-act') + 1 && at('h3') === at('.sh-pics') + 1;
+  })).toBe(true);
+  const first = strip.locator('img').first();
+  await expect(first).toHaveAttribute('alt', 'Kipling Station Condos: picture 1 of 13');
+  await expect.poll(() => first.evaluate((i: HTMLImageElement) => i.complete && i.naturalWidth > 0)).toBe(true);
+  const count = page.locator('#shpn');
+  const prev = page.getByRole('button', { name: 'Previous picture' }), next = page.getByRole('button', { name: 'Next picture' });
+  await expect(count).toHaveText('1 / 13');
+  await expect(prev).toHaveAttribute('aria-disabled', 'true');
+  await next.click();
+  await expect(count).toHaveText('2 / 13');
+  await strip.focus();
+  await page.keyboard.press('ArrowRight');                              // and by keyboard
+  await expect(count).toHaveText('3 / 13');
+  await page.keyboard.press('End');
+  await expect(count).toHaveText('13 / 13');
+  await expect(next).toHaveAttribute('aria-disabled', 'true');
+  expect((await request.get('/map/pics/5251-dundas-st-w/13.jpg')).ok()).toBe(true);
+  await openCondo(page, 'Minto Plaza');                                 // a building without pictures has no slideshow
+  await expect(page.locator('.sh-pics')).toHaveCount(0);
+});
+
 // ─── OLDER PHONES ──────────────────────────────────────────
 // iPhones on iOS 16.3 or older ignore "@media (width <= 720px)" and show the desktop layout.
 // The build must keep the long-standing form, "@media (max-width: 720px)" (astro.config.mjs, cssTarget).

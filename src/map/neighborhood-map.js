@@ -4,7 +4,7 @@
 import L from "leaflet";
 /* Map camera speed follows the site motion token --dur-slow (400ms) */
 const DUR_SLOW=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-slow'))||400)/1000;
-import {DISTRICTS,AGENT,DIST,COMM,DLABEL,STATIONS,PINS,REGIONS,STREETS,NEARBY,UNIS,GROCERY,SCHOOLS,MALLS,FACTS} from "./neighborhood-data.js";
+import {DISTRICTS,AGENT,DIST,COMM,DLABEL,STATIONS,PINS,REGIONS,STREETS,NEARBY,UNIS,GROCERY,SCHOOLS,MALLS,FACTS,PICS} from "./neighborhood-data.js";
 import {T,ALIAS,ALIAS_OPTS,dName,spotLine} from "./map-i18n.js";
 
 const TYPE=T.types;
@@ -509,6 +509,25 @@ function shSchools(ll){
   const groups=[[T.shPubK8,pick(1,2)],[T.shPub912,pick(2,1)],[T.shPrivate,pick(12,1)]].filter(g=>g[1].length);
   if(!groups.length)return "";
   return shBlock("sch",T.shSchoolsH,'<ul class="sh-list">'+groups.map(g=>g[1].map(o=>shRow("",o.x.n,g[0]+(o.x.inf&&/Grades?\s/i.test(o.x.inf)?" \u00b7 "+o.x.inf.replace(/^.*?(Grades?\s[^\u00b7]+).*$/i,"$1").trim():""),shDist(o.k))).join("")).join("")+'</ul><p class="sh-fine">'+T.shSchoolNote+'</p>')}
+/* Pictures of the building, for those that have them (PICS), above "About": one at a time in a strip that is swiped or
+   scrolled sideways, or moved with the two arrow buttons or the arrow keys. Each picture is shown whole. Only the one
+   in view and its neighbours are fetched. */
+const picDir=a=>"/map/pics/"+a.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"/";
+const picIc=d=>'<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function shPics(cs,name){const c=cs.find(c=>PICS[c[1].toLowerCase()]);if(!c)return"";const n=PICS[c[1].toLowerCase()],dir=picDir(c[1]);let li="";
+  for(let k=1;k<=n;k++)li+='<li><img '+(k<3?"src":"data-src")+'="'+dir+k+'.jpg" alt="'+esc(T.picAlt(name,k,n))+'" decoding="async" draggable="false"></li>';
+  return '<div class="sh-pics"><ul class="sh-pics-strip" id="shpstrip" tabindex="0" aria-label="'+esc(T.picsOf(name))+'">'+li+'</ul>'
+   +(n>1?'<button type="button" class="sh-pics-b prev" id="shpprev" aria-label="'+esc(T.picPrev)+'">'+picIc("M10 3 5 8l5 5")+'</button><button type="button" class="sh-pics-b next" id="shpnext" aria-label="'+esc(T.picNext)+'">'+picIc("M6 3l5 5-5 5")+'</button>'
+    +'<p class="sh-pics-n"><span id="shpn" aria-hidden="true"></span><span class="vh" id="shpl" aria-live="polite"></span></p>':'')+'</div>'}
+function picsInit(){const st=$("shpstrip");if(!st)return;const im=[...st.querySelectorAll("img")],n=im.length;if(n<2)return;let cur=0,aim=0,aimT=0;
+  const load=k=>{const e=im[k];if(e&&e.dataset.src){e.src=e.dataset.src;delete e.dataset.src}};
+  const show=()=>{$("shpn").textContent=(cur+1)+" / "+n;$("shpprev").setAttribute("aria-disabled",cur===0);$("shpnext").setAttribute("aria-disabled",cur===n-1);load(cur-1);load(cur);load(cur+1)};
+  const go=k=>{aim=Math.max(0,Math.min(n-1,k));aimT=Date.now();const x=aim*st.clientWidth;
+    if(st.scrollTo)st.scrollTo({left:x,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});else st.scrollLeft=x};
+  const from=()=>Date.now()-aimT<700?aim:cur;   /* a second press while the strip is still sliding counts from where it is heading */
+  st.addEventListener("scroll",()=>{const k=Math.round(st.scrollLeft/st.clientWidth);if(k!==cur&&k>=0&&k<n){cur=k;show();$("shpl").textContent=T.picN(cur+1,n)}},{passive:true});
+  st.addEventListener("keydown",e=>{const k={ArrowLeft:from()-1,ArrowRight:from()+1,Home:0,End:n-1}[e.key];if(k!==undefined){e.preventDefault();go(k)}});
+  $("shpprev").onclick=()=>go(from()-1);$("shpnext").onclick=()=>go(from()+1);show()}
 function sheetShow(id,i){
   const p=(PINS[id]||[])[i],d=DISTRICTS[id];if(!p||!d)return;
   const cs=d.condos[i].split(";").map(x=>x.split("|")),ll=[p[0],p[1]],kind=kindOf(cs),same=cs.every(c=>c[0]===cs[0][0]);
@@ -528,12 +547,13 @@ function sheetShow(id,i){
    +(prime?'<div class="sh-stats sh-prime">'+prime+'</div>':'')
    +'<div class="sh-stats">'+stat(T.shType,esc(T.kind[kind]))+stat(T.shSubway,w?esc(shDist(w.k)):"")+(pre?stat(T.shStatus,esc(preWhen(pre).replace(/^\s*\u00b7\s*/,"")||T.preCon)):"")+'</div>'
    +'<p class="sh-act"><button type="button" class="sh-cmp" id="shcmp" aria-pressed="false"></button></p>'
+   +shPics(cs,name)
    +'<h3>'+T.shAbout+'</h3><p class="sh-about">'+esc(T.shAboutTxt(name,addr,dName(id,d.name),id,kind,w?T.station(w.x[0]):"",w?shDist(w.k):""))+(p[2]?'':' <em>'+esc(T.shApprox)+'</em>')+'</p>'
    +'<p class="sh-map"><a href="https://www.google.com/maps/search/?api=1&amp;query='+encodeURIComponent(cs[0][1].split(/\s*&\s*|\s*;\s*/)[0].replace(/^(\d+)\s*-\s*\d+\s/,"$1 ")+", Toronto, ON")+'" target="_blank" rel="noopener noreferrer">'+T.shGmaps+' <span aria-hidden="true">\u2197</span></a></p>'
    +(amen.length?'<h3>'+T.shAmen+'</h3><ul class="sh-amen">'+amen.map(a=>'<li>'+esc(a)+'</li>').join("")+'</ul><p class="sh-fine sh-amen-note">'+(pre?T.shAmenPre:T.shAmenNote)+'</p>':'')
    +'<div id="shguide">'+guide(gSch.items.length?shSchools(ll):"")+'</div>'
    +'<p class="sh-fine">'+T.shFine+'</p>';
-  $("shbody").innerHTML=h;$("shbody").scrollTop=0;$("sheet").hidden=false;cmpBtn();
+  $("shbody").innerHTML=h;$("shbody").scrollTop=0;$("sheet").hidden=false;cmpBtn();picsInit();
   if(!roomy.matches&&listOpen()){const had=$("panel").contains(document.activeElement);$("panel").classList.add("mini");panels();if(had)$("sbrowse").focus({preventScroll:true})}else panels();
   if(!gSch.items.length)schData().then(()=>{mkDirty();if(shShown&&shShown[0]===id&&shShown[1]===i&&$("shguide"))$("shguide").innerHTML=guide(shSchools(ll))},()=>{});
 }
