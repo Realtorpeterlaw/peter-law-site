@@ -367,6 +367,13 @@ test('Condo map: a building with pictures shows a slideshow above "About"', asyn
   await page.keyboard.press('ArrowRight');                              // the arrow keys go round as well
   await expect(count).toHaveText('1 / 13');
   expect((await request.get('/map/pics/5251-dundas-st-w/13.jpg')).ok()).toBe(true);
+  await openCondo(page, 'Dundas Square Gardens');                       // a second building with pictures: two addresses, one set
+  const more = page.getByRole('list', { name: 'Pictures of Dundas Square Gardens' }).locator('img');
+  await expect(more).toHaveCount(17);
+  await expect(count).toHaveText('1 / 17');
+  for (const src of await more.evaluateAll(a => a.map(i => i.getAttribute('src') || i.getAttribute('data-src')!))) {
+    expect((await request.get(src)).ok(), src).toBe(true);              // every picture in the set is there
+  }
   await openCondo(page, 'Minto Plaza');                                 // a building without pictures has no slideshow
   await expect(page.locator('.sh-pics')).toHaveCount(0);
 });

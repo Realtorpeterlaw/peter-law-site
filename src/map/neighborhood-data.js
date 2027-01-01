@@ -159,4 +159,4 @@ export const FACTS={"30 & 50 ordnance st":[35,432,0,"Cityzen Development Group",
 /* Pictures by street address (lower case, as in FACTS): how many the building has. The files are
    public/map/pics/<the address with dashes>/1.jpg, 2.jpg, ... in the order they are shown, for example
    "5251 dundas st w" -> public/map/pics/5251-dundas-st-w/. Each is the whole picture, at most 1280px wide. */
-export const PICS={"5251 dundas st w":13};
+export const PICS={"5251 dundas st w":13,"200 dundas st e":17};
