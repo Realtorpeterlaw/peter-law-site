@@ -511,7 +511,8 @@ function shSchools(ll){
   return shBlock("sch",T.shSchoolsH,'<ul class="sh-list">'+groups.map(g=>g[1].map(o=>shRow("",o.x.n,g[0]+(o.x.inf&&/Grades?\s/i.test(o.x.inf)?" \u00b7 "+o.x.inf.replace(/^.*?(Grades?\s[^\u00b7]+).*$/i,"$1").trim():""),shDist(o.k))).join("")).join("")+'</ul><p class="sh-fine">'+T.shSchoolNote+'</p>')}
 /* Pictures of the building, for those that have them (PICS), above "About": one at a time in a strip that is swiped or
    scrolled sideways, or moved with the two arrow buttons or the arrow keys. Each picture is shown whole. Only the one
-   in view and its neighbours are fetched. */
+   in view and its neighbours are fetched. The arrows go round: Next on the last picture shows the first, Previous on
+   the first shows the last. */
 const picDir=a=>"/map/pics/"+a.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")+"/";
 const picIc=d=>'<svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function shPics(cs,name){const c=cs.find(c=>PICS[c[1].toLowerCase()]);if(!c)return"";const n=PICS[c[1].toLowerCase()],dir=picDir(c[1]);let li="";
@@ -519,13 +520,22 @@ function shPics(cs,name){const c=cs.find(c=>PICS[c[1].toLowerCase()]);if(!c)retu
   return '<div class="sh-pics"><ul class="sh-pics-strip" id="shpstrip" tabindex="0" aria-label="'+esc(T.picsOf(name))+'">'+li+'</ul>'
    +(n>1?'<button type="button" class="sh-pics-b prev" id="shpprev" aria-label="'+esc(T.picPrev)+'">'+picIc("M10 3 5 8l5 5")+'</button><button type="button" class="sh-pics-b next" id="shpnext" aria-label="'+esc(T.picNext)+'">'+picIc("M6 3l5 5-5 5")+'</button>'
     +'<p class="sh-pics-n"><span id="shpn" aria-hidden="true"></span><span class="vh" id="shpl" aria-live="polite"></span></p>':'')+'</div>'}
-function picsInit(){const st=$("shpstrip");if(!st)return;const im=[...st.querySelectorAll("img")],n=im.length;if(n<2)return;let cur=0,aim=0,aimT=0;
+function picsInit(){const st=$("shpstrip");if(!st)return;const im=[...st.querySelectorAll("img")],n=im.length;if(n<2)return;let cur=0,aim=0,aimT=0,sent=false,restT=0;
   const load=k=>{const e=im[k];if(e&&e.dataset.src){e.src=e.dataset.src;delete e.dataset.src}};
-  const show=()=>{$("shpn").textContent=(cur+1)+" / "+n;$("shpprev").setAttribute("aria-disabled",cur===0);$("shpnext").setAttribute("aria-disabled",cur===n-1);load(cur-1);load(cur);load(cur+1)};
-  const go=k=>{aim=Math.max(0,Math.min(n-1,k));aimT=Date.now();const x=aim*st.clientWidth;
-    if(st.scrollTo)st.scrollTo({left:x,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});else st.scrollLeft=x};
+  const show=()=>{$("shpn").textContent=(cur+1)+" / "+n;load(cur-1);load(cur);load(cur+1)};
+  /* Going round from one end to the other is a jump: sliding back across every picture in between would look like a
+     rewind. A jump made while the strip is still sliding gets nudged off by the slide's last step, so the strip is
+     held on the picture for the next few frames. */
+  const go=k=>{const round=k<0||k>n-1;aim=(k+n)%n;aimT=Date.now();sent=true;load(aim);const a=aim,x=a*st.clientWidth;
+    if(st.scrollTo)st.scrollTo({left:x,behavior:round||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});else st.scrollLeft=x;
+    if(round){let f=0;const hold=()=>{if(sent&&aim===a&&f++<6){if(Math.abs(st.scrollLeft-x)>1)st.scrollLeft=x;requestAnimationFrame(hold)}};requestAnimationFrame(hold)}
+    rest()};
+  /* And once the strip stops after any move made with the arrows, see that it is exactly on the picture it was sent
+     to. A finger or the wheel taking over ends that care (the browser then settles the strip itself). */
+  const rest=()=>{clearTimeout(restT);restT=setTimeout(()=>{const x=aim*st.clientWidth;if(sent&&Math.abs(st.scrollLeft-x)>1)st.scrollLeft=x},140)};
+  ["pointerdown","touchstart","wheel"].forEach(t=>st.addEventListener(t,()=>{sent=false},{passive:true}));
   const from=()=>Date.now()-aimT<700?aim:cur;   /* a second press while the strip is still sliding counts from where it is heading */
-  st.addEventListener("scroll",()=>{const k=Math.round(st.scrollLeft/st.clientWidth);if(k!==cur&&k>=0&&k<n){cur=k;show();$("shpl").textContent=T.picN(cur+1,n)}},{passive:true});
+  st.addEventListener("scroll",()=>{const k=Math.round(st.scrollLeft/st.clientWidth);if(k!==cur&&k>=0&&k<n){cur=k;show();$("shpl").textContent=T.picN(cur+1,n)}rest()},{passive:true});
   st.addEventListener("keydown",e=>{const k={ArrowLeft:from()-1,ArrowRight:from()+1,Home:0,End:n-1}[e.key];if(k!==undefined){e.preventDefault();go(k)}});
   $("shpprev").onclick=()=>go(from()-1);$("shpnext").onclick=()=>go(from()+1);show()}
 function sheetShow(id,i){

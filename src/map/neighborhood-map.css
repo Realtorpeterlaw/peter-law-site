@@ -910,7 +910,6 @@ ul.condos li:focus-visible,.sort button:focus-visible,.views button:focus-visibl
 .sh-pics-b.prev{left:8px}.sh-pics-b.next{right:8px}
 .sh-pics-b:hover{background:#eef1f4}
 .sh-pics-b:focus-visible{outline:3px solid #2a56b0;outline-offset:2px}
-.sh-pics-b[aria-disabled=true]{opacity:.45;cursor:default}.sh-pics-b[aria-disabled=true]:hover{background:#fff}
 .sh-pics-n{position:absolute;right:8px;bottom:8px;margin:0;padding:2px 8px;border-radius:999px;background:#16202b;color:#fff;font-size:11.5px;line-height:1.5;font-variant-numeric:tabular-nums;pointer-events:none}
 @media (max-width:720px){.sh-pics-b{width:40px;height:40px;margin-top:-20px}}
 .cmp{flex:none;display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;padding:8px 14px;background:#16202b;color:#fff;font-size:13px}
@@ -1006,7 +1005,7 @@ html[data-theme="dark"] ul.condos li.hot,html[data-theme="dark"] ul.condos li:ho
 /* focus rings that are blue on white are the site's light indigo here */
 html[data-theme="dark"] .leaflet-container:focus-visible,html[data-theme="dark"] ul.condos li:focus-visible,html[data-theme="dark"] .sort button:focus-visible,html[data-theme="dark"] .views button:focus-visible,html[data-theme="dark"] .layers summary:focus-visible,html[data-theme="dark"] .retry:focus-visible,html[data-theme="dark"] .lbody input:focus-visible,html[data-theme="dark"] .cfind:focus-visible,html[data-theme="dark"] .sheet a:focus-visible,html[data-theme="dark"] .sh-browse:focus-visible,html[data-theme="dark"] .sh-cmp:focus-visible,html[data-theme="dark"] .cmpv-body:focus-visible,html[data-theme="dark"] .cmpv .pmin:focus-visible{outline-color:#9BA2E0}
 html[data-theme="dark"] .sh-pics-strip{background:#14161F;border-color:#4D5268}
-html[data-theme="dark"] .sh-pics-b,html[data-theme="dark"] .sh-pics-b[aria-disabled=true]:hover{background:#14161F;color:#E8E9EE;border-color:#4D5268}
+html[data-theme="dark"] .sh-pics-b{background:#14161F;color:#E8E9EE;border-color:#4D5268}
 html[data-theme="dark"] .sh-pics-b:hover{background:#4D5268}
 html[data-theme="dark"] .sh-pics-n{background:#14161F;color:#E8E9EE}
 html[data-theme="dark"] .sh-pics-strip:focus-visible,html[data-theme="dark"] .sh-pics-b:focus-visible{outline-color:#9BA2E0}

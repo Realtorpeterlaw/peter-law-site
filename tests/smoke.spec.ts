@@ -352,7 +352,6 @@ test('Condo map: a building with pictures shows a slideshow above "About"', asyn
   const count = page.locator('#shpn');
   const prev = page.getByRole('button', { name: 'Previous picture' }), next = page.getByRole('button', { name: 'Next picture' });
   await expect(count).toHaveText('1 / 13');
-  await expect(prev).toHaveAttribute('aria-disabled', 'true');
   await next.click();
   await expect(count).toHaveText('2 / 13');
   await strip.focus();
@@ -360,7 +359,13 @@ test('Condo map: a building with pictures shows a slideshow above "About"', asyn
   await expect(count).toHaveText('3 / 13');
   await page.keyboard.press('End');
   await expect(count).toHaveText('13 / 13');
-  await expect(next).toHaveAttribute('aria-disabled', 'true');
+  await next.click();                                                   // the arrows go round: after the last picture, the first
+  await expect(count).toHaveText('1 / 13');
+  await prev.click();                                                   // and before the first, the last
+  await expect(count).toHaveText('13 / 13');
+  await strip.focus();
+  await page.keyboard.press('ArrowRight');                              // the arrow keys go round as well
+  await expect(count).toHaveText('1 / 13');
   expect((await request.get('/map/pics/5251-dundas-st-w/13.jpg')).ok()).toBe(true);
   await openCondo(page, 'Minto Plaza');                                 // a building without pictures has no slideshow
   await expect(page.locator('.sh-pics')).toHaveCount(0);
