@@ -692,11 +692,26 @@ $("names").innerHTML=Object.keys(names).filter(k=>names[k][1]).sort().map(k=>'<o
    condos also to their pin. The small tag beside a name gives its kind and its district by name ("Condo · Downtown
    Core & West"), never by code. Names used in more than one district get the district's name added. */
 const places={},placeOpts=[];
+/* Street addresses. A typed address is brought to one spelling ("251 Jarvis Street, Toronto" and "251 jarvis st" are the
+   same), then looked up: the address as listed, each number of "30 & 50 Ordnance St", any number inside "113-117 McMahon Dr". */
+const ADDR={},ADDR_RANGE=[],ADDR_W={street:"st",avenue:"ave",road:"rd",drive:"dr",boulevard:"blvd",crescent:"cres",court:"crt",ct:"crt",place:"pl",square:"sq",circle:"cir",terrace:"ter",parkway:"pkwy",lane:"ln",trail:"trl",gardens:"gdns",heights:"hts",saint:"st",east:"e",west:"w",north:"n",south:"s"};
+const addrKey=s=>s.toLowerCase().replace(/[.,#]/g," ").replace(/\s+(toronto|north york|scarborough|etobicoke|east york|york)?(\s+(on|ontario))?(\s+canada)?(\s+[a-z]\d[a-z]\s?\d[a-z]\d)?\s*$/," ").replace(/\s*([&-])\s*/g,"$1").replace(/[a-z]+/g,w=>ADDR_W[w]||w).replace(/\s+/g," ").trim();
+function addrAdd(a,t){const k=addrKey(a),m=k.match(/^(\d+[a-z]?(?:[&-]\d+[a-z]?)+) (.+)$/);if(!ADDR[k])ADDR[k]=t;if(!m)return;
+  if(m[1].includes("&"))m[1].split("&").forEach(n=>{const x=n+" "+m[2];if(!ADDR[x])ADDR[x]=t});
+  else{const r=m[1].split("-").map(n=>parseInt(n,10));ADDR_RANGE.push([r[0],r[r.length-1],m[2],t])}}
+function addrFind(q){const k=addrKey(q);if(!/^\d/.test(k))return null;if(ADDR[k])return ADDR[k];
+  const look=s=>{const m=s.match(/^(\d+)[a-z]? (.+)$/);if(!m)return null;const n=+m[1],r=ADDR_RANGE.find(r=>r[2]===m[2]&&n>=r[0]&&n<=r[1]);return r?r[3]:null};
+  const u=k.match(/^\d+[a-z]?-(\d+[a-z]? .+)$/);   /* "1203-251 Jarvis St": a unit number in front */
+  let t=look(k)||(u&&(ADDR[u[1]]||look(u[1])));if(t)return t;
+  if(k.length>=5&&/^\d+[a-z]? [a-z]/.test(k)){const pk=Object.keys(ADDR).find(x=>x.startsWith(k+" "))||Object.keys(ADDR).find(x=>x.startsWith(k));if(pk)return ADDR[pk]}
+  return null}
 (function(){const dTag=id=>dName(id,DISTRICTS[id].name);
   const add=(name,lab,t)=>{let v=name,k=v.toLowerCase();if(places[k]&&!(places[k].t==="c"&&t.t==="c"&&places[k].id===t.id&&places[k].i===t.i)){v=name+" ("+(t.id?dTag(t.id):lab)+")";k=v.toLowerCase();if(places[k])return}
     if(places[k])return;places[k]=t;placeOpts.push([v,lab])};
   Object.keys(DISTRICTS).forEach(id=>{const d=DISTRICTS[id];
     d.condos.forEach((c,i)=>c.split(";").forEach(x=>add(x.split("|")[0],KIND[kindOf([x.split("|")])]+" · "+dTag(id),{t:"c",id,i})));
+    d.condos.forEach((c,i)=>c.split(";").forEach(x=>{const a=x.split("|");if(!a[1])return;addrAdd(a[1],{t:"c",id,i});   /* and by street address, tagged with the building's name */
+      if(a[1].toLowerCase()!==a[0].toLowerCase())add(a[1],a[0]+" · "+dTag(id),{t:"c",id,i})}));
     (SCHOOLS[id]||[]).forEach(sc=>add(sc[0],T.school+" · "+dTag(id),{t:"s",id,n:sc[0]}));
     d.spots.forEach(sp=>{const a=sp.split("|");if(a[1]==="park")add(a[0],T.park+" · "+dTag(id),{t:"p",id,n:a[0]})})});
   MALLS.forEach(m=>add(m[0],T.mall,{t:"m",ll:[m[1],m[2]]}));
@@ -725,6 +740,7 @@ function find(){let q=$("find").value.trim().toLowerCase();q=ALIAS[q]||q;if(!q)r
   const rp=regPoly[q]||regPoly[q.replace(/ (region|county)$/,"")]||(q==="grey"&&regPoly["grey county"]);
   if(rp&&!names[q]){glowShape([rp.getLatLngs()]);map.flyToBounds(rp.getBounds(),{padding:[30,30],duration:DUR_SLOW});return}
   if(!hit&&places[q]){goPlace(places[q]);return}
+  if(!hit){const at=addrFind(q);if(at){goPlace(at);return}}
   if(!hit){const k=Object.keys(names).find(k=>k.startsWith(q))||Object.keys(names).find(k=>k.includes(q));hit=k&&names[k]}
   if(!hit){const rk=Object.keys(regPoly).find(k=>k.startsWith(q));if(rk){glowShape([regPoly[rk].getLatLngs()]);map.flyToBounds(regPoly[rk].getBounds(),{padding:[30,30],duration:DUR_SLOW});return}}
   if(!hit&&q.length>=3){const pk=Object.keys(places).find(k=>k.startsWith(q))||Object.keys(places).find(k=>k.includes(q));if(pk){goPlace(places[pk]);return}}

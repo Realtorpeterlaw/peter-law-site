@@ -274,6 +274,32 @@ test('Condo map: search suggestions show no district codes; typing a code still 
   await expect(page.locator('#panel.open .badge')).toHaveText('C08');
 });
 
+// A visitor who knows the address and not the building's name: the address finds the building.
+test('Condo map: a street address finds its building, however it is typed', async ({ page }) => {
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/condo-map');
+  const h2 = page.locator('#sheet h2');
+  for (const [typed, name] of [
+    ['251 jarvis st', 'Dundas Square Gardens'],             // the second address of a two-address building
+    ['200 Dundas Street East, Toronto', 'Dundas Square Gardens'],
+    ['5251 Dundas St. W', 'Kipling Station Condos'],
+    ['115 McMahon Dr', 'Omega on the Park'],                // inside "113-117 McMahon Dr"
+    ['27 mcmahon drive', 'Saisons Condos'],                 // one of "25 & 27 McMahon Dr"
+    ['1203-825 Church St', 'The Milan Condominiums'],       // with a unit number in front
+    ['308 jarvis', 'JAC Condos'],                           // not finished yet
+  ]) {
+    await page.fill('#find', typed);
+    await page.keyboard.press('Enter');
+    await expect(h2, typed).toHaveText(name);
+  }
+  await page.locator('#find').focus();
+  const opts = await page.locator('#names option').evaluateAll((os) => os.map((o) => [(o as HTMLOptionElement).value, o.getAttribute('label') || '']));
+  expect(opts.some(([v, l]) => v === '251 Jarvis St' && l === 'Dundas Square Gardens · Downtown East')).toBe(true);   // offered while typing
+  await page.fill('#find', '99999 Nowhere St');
+  await page.keyboard.press('Enter');
+  await expect(page.locator('#note')).toContainText('Try a condo name or address');
+});
+
 // The map is dark when the site is, and its own Dark switch (Map style) is the site's choice too.
 test('Condo map: dark mode follows the site choice and the Dark switch changes it', async ({ page }) => {
   const state = () => page.evaluate(() => ({

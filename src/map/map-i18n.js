@@ -61,7 +61,7 @@ const EN={
   match:(n,a)=>n+' of '+a+' match',
   noSubway:'No subway within a 10 minute walk',noWalk:'Walking time not available',
   school:"School",park:"Park",mall:"Shopping centre",campus:"Campus",shopsDining:"Shops & dining",
-  notFound:q=>'Nothing found for "'+q+'". Try a district code like C01, a neighbourhood, a condo, a school or a park.',
+  notFound:q=>'Nothing found for "'+q+'". Try a condo name or address, a neighbourhood, a school or a park.',
   minimize:"Minimize the district details",close:"Close",showAgain:"Show the district details again",
   mapAria:"Map of Toronto real estate districts",panelAria:"District details",
 };
@@ -124,7 +124,7 @@ const ZH={
   match:(n,a)=>a+' 栋中 '+n+' 栋符合',
   noSubway:'步行 10 分钟内没有地铁站',noWalk:'无法提供步行时间',
   school:"学校",park:"公园",mall:"购物中心",campus:"校园",shopsDining:"购物餐饮",
-  notFound:q=>'找不到"'+q+'"。可试试区域代码（如 C01）、社区、公寓、学校或公园名称。',
+  notFound:q=>'找不到"'+q+'"。可试试公寓名称或地址、社区、学校或公园名称。',
   minimize:"收起区域详情",close:"关闭",showAgain:"重新显示区域详情",
   mapAria:"多伦多房地产区域地图",panelAria:"区域详情",
 };
@@ -187,7 +187,7 @@ const FR={
   match:(n,a)=>n+' sur '+a+' correspondent',
   noSubway:'Aucun métro à moins de 10 minutes à pied',noWalk:'Temps de marche non disponible',
   school:"École",park:"Parc",mall:"Centre commercial",campus:"Campus",shopsDining:"Boutiques et restos",
-  notFound:q=>'Aucun résultat pour « '+q+' ». Essayez un code de secteur comme C01, un quartier, un condo, une école ou un parc.',
+  notFound:q=>'Aucun résultat pour « '+q+' ». Essayez le nom ou l’adresse d’un condo, un quartier, une école ou un parc.',
   minimize:"Réduire les détails du secteur",close:"Fermer",showAgain:"Afficher de nouveau les détails du secteur",
   mapAria:"Carte des secteurs immobiliers de Toronto",panelAria:"Détails du secteur",
 };
