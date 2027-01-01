@@ -339,6 +339,7 @@ test('Condo map: a building with pictures shows a slideshow above "About"', asyn
   await page.setViewportSize({ width: 1024, height: 768 });
   await page.goto('/condo-map');
   await openCondo(page, 'Kipling Station Condos');
+  await expect(page.locator('#shbody .sh-stats').last()).toHaveText(/Type\s*Condo/);   // occupied since November 2026: a condo, not pre-construction
   const strip = page.getByRole('list', { name: 'Pictures of Kipling Station Condos' });
   await expect(strip.locator('img')).toHaveCount(13);
   expect(await page.evaluate(() => {                                    // between "Add to compare" and the "About" heading
