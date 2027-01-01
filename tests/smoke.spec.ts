@@ -374,6 +374,10 @@ test('Condo map: a building with pictures shows a slideshow above "About"', asyn
   for (const src of await more.evaluateAll(a => a.map(i => i.getAttribute('src') || i.getAttribute('data-src')!))) {
     expect((await request.get(src)).ok(), src).toBe(true);              // every picture in the set is there
   }
+  await openCondo(page, 'The Milan Condominiums');
+  await expect(page.getByRole('list', { name: 'Pictures of The Milan Condominiums' }).locator('img')).toHaveCount(11);
+  await expect(count).toHaveText('1 / 11');
+  for (let k = 1; k <= 11; k++) expect((await request.get('/map/pics/825-church-st/' + k + '.jpg')).ok(), 'The Milan Condominiums ' + k).toBe(true);
   await openCondo(page, 'Minto Plaza');                                 // a building without pictures has no slideshow
   await expect(page.locator('.sh-pics')).toHaveCount(0);
 });
