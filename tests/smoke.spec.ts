@@ -535,6 +535,9 @@ test('phone bottom bar: stays on screen, opens its lists and the full menu', asy
     expect(bb.y - (pb.y + pb.height)).toBeLessThanOrEqual(16);
     expect(pb.x).toBeGreaterThanOrEqual(8);                                   // in from both edges of the screen
     expect(pb.x + pb.width).toBeLessThanOrEqual(390 - 8);
+    expect(pb.width).toBeLessThan(300);                                       // as wide as its longest line, not the whole screen
+    const btn = (await page.locator('[data-bn-open="buyer"]').boundingBox())!;
+    expect(Math.abs(pb.x + pb.width / 2 - (btn.x + btn.width / 2))).toBeLessThanOrEqual(2);   // centred over its button
     await page.mouse.click(195, 40);
     await expect(panel).toBeHidden();
     expect(page.url()).toContain('/for-renters');
