@@ -583,6 +583,33 @@ test('phone bottom bar: stays on screen, opens its lists and the full menu', asy
   await expect(page.locator('body > header .logo')).not.toBeInViewport();
 });
 
+// Client reviews sit under "Recent Closing" on the home page, in all three languages.
+test('home page: testimonials follow Recent Closing, each with its stars', async ({ page }) => {
+  for (const [path, heading] of [['/', 'Testimonials'], ['/chinese/', '客户评价'], ['/french/', 'Témoignages']]) {
+    await page.goto(path);
+    const tm = page.locator('section.tm');
+    await expect(tm.locator('h2')).toHaveText(heading);
+    expect(await tm.evaluate(s => { let p = s.previousElementSibling; while (p && p.tagName !== 'SECTION') p = p.previousElementSibling; return !!p && p.classList.contains('recent-deals'); })).toBe(true);
+    await expect(tm.locator('.tm-slide')).toHaveCount(11);
+    await expect(tm.locator('.tm-slide .tm-stars')).toHaveText(Array(11).fill('★★★★★'));
+    await expect(tm.locator('.tm-slide .tm-score')).toHaveText(Array(11).fill('5/5'));
+    await expect(tm.locator('.tm-who strong')).toHaveText(['Navjyot S.', 'Alice C.', 'Jethro M.', 'David N.', 'Med Oussama N.', 'Olu O.', 'Gopi S.', 'Ricky T.', 'Nethanel C.', 'Olha V.', 'Shylan A.']);
+    await expect(tm).not.toContainText('Notable');
+    await expect(tm).not.toContainText('Punctuality');
+    // a slide show: one review at a time, moved by the arrows (and round again), with a counter
+    const shown = tm.locator('.tm-slide.is-active .tm-who strong');
+    await expect(tm.locator('.tm-slide.is-active')).toHaveCount(1);
+    await expect(shown).toHaveText('Navjyot S.');
+    await tm.locator('.tm-next').click();
+    await expect(shown).toHaveText('Alice C.');
+    await expect(tm.locator('.tm-count')).toHaveText('2 / 11');
+    await tm.locator('.tm-prev').click();
+    await tm.locator('.tm-prev').click();
+    await expect(shown).toHaveText('Shylan A.');
+    await expect(tm.locator('.tm-slide').nth(1)).toBeHidden();
+  }
+});
+
 // The move-in date prompt and an open list do not share the screen.
 test('phone bottom bar: an open list closes the move-in date prompt and holds it back', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });

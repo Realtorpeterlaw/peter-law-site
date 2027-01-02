@@ -1,0 +1,155 @@
+---
+// Client reviews, shown under "Recent Closing" on the home page (English, Chinese, French): one review at a time.
+// A cousin of the Recent Closing carousel, told apart on purpose: open (no box), centred, the review set in the
+// serif face, and a thin progress line with a counter where Recent Closing has dots.
+// The reviews stay in the clients' own words (English) on every language version.
+import { testimonials } from '../data/testimonials';
+
+export interface Props { lang?: 'en' | 'zh' | 'fr'; }
+const { lang = 'en' } = Astro.props;
+const L = {
+  en: { heading: 'Testimonials', sum: (n: number) => `5/5 · ${n} reviews`, stars: (s: number) => `${s} out of 5 stars`, more: 'Read more', less: 'Show less', prev: 'Previous review', next: 'Next review', region: 'Client reviews', locale: 'en-CA' },
+  zh: { heading: '客户评价', sum: (n: number) => `5/5 · ${n} 条评价`, stars: (s: number) => `${s} 星（满分 5 星）`, more: '展开全文', less: '收起', prev: '上一条评价', next: '下一条评价', region: '客户评价轮播', locale: 'zh-CN' },
+  fr: { heading: 'Témoignages', sum: (n: number) => `5/5 · ${n} avis`, stars: (s: number) => `${s} étoiles sur 5`, more: 'Lire la suite', less: 'Réduire', prev: 'Avis précédent', next: 'Avis suivant', region: 'Avis des clients', locale: 'fr-CA' },
+}[lang];
+const when = (iso: string) => new Date(iso + 'T12:00:00Z').toLocaleDateString(L.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const n = testimonials.length;
+---
+
+<section class="tm" aria-labelledby="tm-h">
+  <div class="wrap">
+    <header class="tm-head">
+      <h2 class="section-h" id="tm-h">{L.heading}</h2>
+      <p class="tm-sum"><span class="tm-stars" aria-hidden="true">★★★★★</span> {L.sum(n)}</p>
+    </header>
+    <div class="tm-show" data-rotate-ms="8000" tabindex="0" role="region" aria-roledescription="carousel" aria-label={L.region}>
+      <ul class="tm-track">
+        {testimonials.map((t, i) => (
+          <li class={'tm-slide' + (i === 0 ? ' is-active' : '')} aria-roledescription="slide" aria-label={`${i + 1} / ${n}`}>
+            <p class="tm-rate"><span class="tm-stars" role="img" aria-label={L.stars(t.stars)}>{'★'.repeat(t.stars)}</span> <span class="tm-score">{t.stars}/5</span></p>
+            {t.text && <blockquote class="tm-text" lang={lang === 'en' ? undefined : 'en'}>{t.text}</blockquote>}
+            {t.text && <button type="button" class="tm-more" aria-expanded="false" data-more={L.more} data-less={L.less} hidden>{L.more}</button>}
+            <p class="tm-who"><strong>{t.name}</strong><span>{when(t.date)}</span></p>
+          </li>
+        ))}
+      </ul>
+      <div class="tm-nav">
+        <button type="button" class="tm-arrow tm-prev" aria-label={L.prev}>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M9 1L3 7l6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <div class="tm-progress" aria-hidden="true"><span class="tm-bar" style={`width:${100 / n}%`}></span></div>
+        <span class="tm-count"><span class="tm-cur">1</span> / {n}</span>
+        <button type="button" class="tm-arrow tm-next" aria-label={L.next}>
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M5 1l6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script is:inline>
+  (function () {
+    var box = document.querySelector('.tm-show');
+    if (!box) return;
+    var slides = box.querySelectorAll('.tm-slide'), bar = box.querySelector('.tm-bar'), cur = box.querySelector('.tm-cur');
+    var at = 0, timer = null, held = false, ms = parseInt(box.getAttribute('data-rotate-ms') || '8000', 10);
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function show(i) {
+      at = (i + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('is-active', k === at); });
+      bar.style.width = ((at + 1) / slides.length * 100) + '%';
+      cur.textContent = String(at + 1);
+    }
+    function start() { if (timer || still || held) return; timer = setInterval(function () { show(at + 1); }, ms); }
+    function stop() { if (timer) { clearInterval(timer); timer = null; } }
+    function step(d) { fold(); held = false; show(at + d); stop(); start(); }
+    // "Read more" appears only on reviews too long for their lines; an opened review holds the show until the next move
+    function fit() {
+      slides.forEach(function (s) {
+        var t = s.querySelector('.tm-text'), b = s.querySelector('.tm-more');
+        if (t && b && !t.classList.contains('is-open')) b.hidden = t.scrollHeight <= t.clientHeight + 1;
+      });
+    }
+    function fold() {
+      box.querySelectorAll('.tm-text.is-open').forEach(function (t) {
+        t.classList.remove('is-open'); var b = t.nextElementSibling;
+        b.setAttribute('aria-expanded', 'false'); b.textContent = b.getAttribute('data-more');
+      });
+    }
+    box.querySelectorAll('.tm-more').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var open = b.getAttribute('aria-expanded') !== 'true';
+        b.setAttribute('aria-expanded', String(open));
+        b.previousElementSibling.classList.toggle('is-open', open);
+        b.textContent = b.getAttribute(open ? 'data-less' : 'data-more');
+        held = open; if (open) stop(); else start();
+      });
+    });
+    box.querySelector('.tm-prev').addEventListener('click', function () { step(-1); });
+    box.querySelector('.tm-next').addEventListener('click', function () { step(1); });
+    box.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); step(1); } else if (e.key === 'ArrowLeft') { e.preventDefault(); step(-1); }
+    });
+    var x0 = null, y0 = null;
+    box.addEventListener('touchstart', function (e) { var t = e.touches[0]; if (!t) return; x0 = t.clientX; y0 = t.clientY; stop(); }, { passive: true });
+    box.addEventListener('touchend', function (e) {
+      if (x0 === null) return; var t = e.changedTouches && e.changedTouches[0]; if (!t) { x0 = null; return; }
+      var dx = t.clientX - x0, dy = t.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) step(dx < 0 ? 1 : -1); else start();
+    }, { passive: true });
+    box.addEventListener('mouseenter', stop);
+    box.addEventListener('mouseleave', start);
+    box.addEventListener('focusin', stop);
+    box.addEventListener('focusout', function (e) { if (!box.contains(e.relatedTarget)) start(); });
+    window.addEventListener('resize', fit);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    fit(); start();
+  })();
+</script>
+
+<style>
+  .tm { padding: 8px 0 72px; }
+  .tm .wrap { max-width: 960px; }
+  .tm-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px; margin-bottom: 8px; }
+  .tm-head .section-h { margin: 0; }
+  .tm-sum { margin: 0; font-size: 15px; font-weight: 600; color: var(--ink); }
+  .tm-stars { color: var(--accent-gold); letter-spacing: 0.1em; }
+
+  .tm-show { border-top: 2px solid var(--ink); padding: 34px 0 0; }
+  .tm-show:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+  /* every review sits in the same cell, so the show is as tall as its tallest one and the page does not jump */
+  .tm-track { list-style: none; margin: 0; padding: 0; display: grid; }
+  .tm-slide { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; margin: 0; padding: 0 8px;
+              opacity: 0; visibility: hidden; transform: translateY(8px);
+              transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease), visibility 0s linear var(--dur-base); }
+  .tm-slide.is-active { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+  .tm-rate { margin: 0 0 18px; font-size: 22px; line-height: 1; }
+  .tm-score { margin-left: 8px; font-size: 14px; font-weight: 600; color: var(--dim); vertical-align: 3px; }
+  .tm-text { max-width: 760px; margin: 0 0 18px; padding: 0; border: 0; font-family: 'Fraunces', 'Fraunces Fallback', Georgia, serif; font-size: clamp(19px, 2.1vw, 24px); font-weight: 400;
+             line-height: 1.5; color: var(--ink); overflow-wrap: anywhere; }
+  .tm-text::before { content: '\201C'; }
+  .tm-text::after { content: '\201D'; }
+  .tm-text:not(.is-open) { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; overflow: hidden; }
+  .tm-more { margin: -8px 0 16px; padding: 6px 0; min-height: 32px; background: none; border: 0; font: inherit; font-size: 14px; font-weight: 600;
+             color: var(--indigo); text-decoration: underline; cursor: pointer; }
+  .tm-more[hidden] { display: none; }
+  .tm-more:focus-visible { outline: 2px solid var(--peri); outline-offset: 2px; }
+  .tm-who { display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: 2px 10px; margin: 0; font-size: 14px; color: var(--dim); }
+  .tm-who strong { font-size: 15px; font-weight: 600; color: var(--ink); }
+
+  .tm-nav { display: flex; align-items: center; gap: 14px; max-width: 420px; margin: 30px auto 0; }
+  .tm-arrow { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; padding: 0; background: none; border: 1px solid var(--rule);
+              border-radius: 999px; color: var(--ink-soft); cursor: pointer; transition: background var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease); }
+  .tm-arrow:hover { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+  .tm-arrow:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .tm-progress { flex: 1 1 auto; height: 2px; background: var(--rule); }
+  .tm-bar { display: block; height: 100%; background: var(--ink); transition: width var(--dur-base) var(--ease); }
+  .tm-count { flex: none; min-width: 52px; text-align: right; font-size: 13px; font-weight: 600; color: var(--dim); font-variant-numeric: tabular-nums; }
+  @media (max-width: 720px) {
+    .tm { padding: 0 0 52px; }
+    .tm-show { padding-top: 26px; }
+    .tm-text:not(.is-open) { -webkit-line-clamp: 7; }
+    .tm-nav { margin-top: 22px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .tm-slide, .tm-bar { transition: none; } }
+</style>
