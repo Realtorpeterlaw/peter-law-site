@@ -692,7 +692,7 @@ COMM.features.forEach(f=>{const p=f.properties,key=p.n.toLowerCase();if(names[ke
 const EXTRA={"leslieville":["E01","South Riverdale"],"liberty village":["C01","Niagara"],"king west":["C01","Niagara"],"cityplace":["C01","Waterfront Communities-The Island"],"yorkville":["C02","Annex"],"distillery district":["C08","Waterfront Communities-The Island"],"st. lawrence":["C08","Waterfront Communities-The Island"],"the junction":["W02","Junction Area"],"humber bay shores":["W06","Mimico (includes Humber Bay Shores)"],"north york centre":["C14","Willowdale East"],"scarborough town centre":["E09","Bendale"],"davisville":["C10","Mount Pleasant West"],"entertainment district":["C01","Waterfront Communities-The Island"],"chinatown":["C01","Kensington-Chinatown"],"greektown":["E03","Playter Estates-Danforth"],"koreatown":["C01","Palmerston-Little Italy"],"korea town":["C01","Palmerston-Little Italy"]};
 Object.assign(names,EXTRA);
 /* District codes (C01, W10...) are not offered as suggestions: they mean little to a visitor. Typing one still opens its district. */
-$("names").innerHTML=Object.keys(names).filter(k=>names[k][1]).sort().map(k=>'<option value="'+esc(k.replace(/\b[a-z]/g,m=>m.toUpperCase()))+'">').join("")+Object.keys(regPoly).map(k=>'<option value="'+esc(k.replace(/\b[a-z]/g,m=>m.toUpperCase()))+'">').join("");
+const nameOpts=Object.keys(names).filter(k=>names[k][1]).sort().concat(Object.keys(regPoly)).map(k=>[k.replace(/\b[a-z]/g,m=>m.toUpperCase()),""]);
 /* Places in the search box: every condominium, school and park. Each name points to its district;
    condos also to their pin. The small tag beside a name gives its kind and its district by name ("Condo · Downtown
    Core & West"), never by code. Names used in more than one district get the district's name added. */
@@ -724,12 +724,17 @@ function addrFind(q){const k=addrKey(q);if(!/^\d/.test(k))return null;if(ADDR[k]
   add("The Well",T.shopsDining+" \u00b7 "+dTag("C01"),{t:"m",ll:[43.6430,-79.3955]});
   /* everyday short names people type */
   const al={"candy loft":"candy factory lofts","candy lofts":"candy factory lofts","uoft":"university of toronto, st. george","u of t":"university of toronto, st. george","tmu":"toronto metropolitan university","toy factory":"toy factory lofts"};Object.keys(al).forEach(k=>{if(places[al[k]]&&!places[k])places[k]=places[al[k]]})})();
-/* the long list goes into the search suggestions the first time the box is used, not while the map loads */
-let placesListed=false;
-function listPlaces(){if(placesListed)return;placesListed=true;
-  $("names").insertAdjacentHTML("beforeend",ALIAS_OPTS.map(k=>'<option value="'+esc(k)+'">').join(""));
-  $("names").insertAdjacentHTML("beforeend",placeOpts.sort((a,b)=>a[0].localeCompare(b[0],"en")).map(o=>'<option value="'+esc(o[0])+'" label="'+esc(o[1])+'">').join(""))}
-$("find").addEventListener("focus",listPlaces,{once:true});
+/* Search suggestions. The full list is some 5,000 names and addresses: handed to the browser in one piece it froze
+   phones as soon as a letter was typed. So the list stays here, and the box is given only the few best matches for
+   what has been typed so far (names that start with it, then words that start with it, then any that contain it). */
+const SUG_MAX=12;let sugAll=null;
+function suggest(){const q=$("find").value.trim().toLowerCase();let out=[];
+  if(q.length>=2){if(!sugAll)sugAll=nameOpts.concat(ALIAS_OPTS.map(k=>[k,""]),placeOpts.sort((a,b)=>a[0].localeCompare(b[0],"en"))).map(o=>[o[0],o[1],o[0].toLowerCase()]);
+    const a=[],b=[],c=[];
+    for(const o of sugAll){const at=o[2].indexOf(q);if(at<0)continue;if(at===0){a.push(o);if(a.length>=SUG_MAX)break}else if(o[2][at-1]===" "||o[2][at-1]==="-")b.length<SUG_MAX&&b.push(o);else c.length<SUG_MAX&&c.push(o)}
+    out=a.concat(b,c).slice(0,SUG_MAX)}
+  $("names").innerHTML=out.map(o=>'<option value="'+esc(o[0])+'"'+(o[1]?' label="'+esc(o[1])+'"':"")+'>').join("")}
+$("find").addEventListener("input",suggest);
 /* open what was found: a condo zooms to its pin and is centred in the list; a school or park opens its
    district with that entry shown and glowing */
 function goPlace(t){

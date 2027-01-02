@@ -263,12 +263,17 @@ test('Condo map: compare two buildings side by side', async ({ page }) => {
 // District codes (C01, W10...) mean little to a visitor: the suggestions name the district instead.
 test('Condo map: search suggestions show no district codes; typing a code still works', async ({ page }) => {
   await page.goto('/condo-map');
-  await page.locator('#find').focus();                                // the long list is added on first use
-  const opts = await page.locator('#names option').evaluateAll((os) => os.map((o) => [(o as HTMLOptionElement).value, o.getAttribute('label') || '']));
-  expect(opts.length).toBeGreaterThan(2000);
-  expect(opts.filter(([v]) => /^[CEW]\d\d$/.test(v))).toHaveLength(0);                       // no bare codes
-  expect(opts.filter(([v, l]) => /(^|[^A-Za-z0-9])[CEW]\d\d($|[^A-Za-z0-9])/.test(l) || /\([CEW]\d\d\)$/.test(v))).toHaveLength(0);   // none in a tag or after a name
-  expect(opts.some(([v, l]) => v === 'Minto Plaza' && l === 'Condo · Downtown Core & West')).toBe(true);
+  // suggestions are the few best matches for what is typed (the full list of some 5,000 froze phones)
+  const typed = async (q: string) => { await page.fill('#find', q); return page.locator('#names option').evaluateAll((os) => os.map((o) => [(o as HTMLOptionElement).value, o.getAttribute('label') || ''])); };
+  expect(await typed('')).toHaveLength(0);
+  expect(await typed('m')).toHaveLength(0);                           // one letter: nothing yet
+  for (const q of ['mi', 'c0', 'downtown', 'king', 'condo', 'st']) {
+    const opts = await typed(q);
+    expect(opts.length, q).toBeLessThanOrEqual(12);
+    expect(opts.filter(([v]) => /^[CEW]\d\d$/.test(v)), q).toHaveLength(0);                       // no bare codes
+    expect(opts.filter(([v, l]) => /(^|[^A-Za-z0-9])[CEW]\d\d($|[^A-Za-z0-9])/.test(l) || /\([CEW]\d\d\)$/.test(v)), q).toHaveLength(0);   // none in a tag or after a name
+  }
+  expect((await typed('minto pl')).some(([v, l]) => v === 'Minto Plaza' && l === 'Condo · Downtown Core & West')).toBe(true);
   await page.fill('#find', 'C08');
   await page.keyboard.press('Enter');
   await expect(page.locator('#panel.open .badge')).toHaveText('C08');
@@ -312,9 +317,10 @@ test('Condo map: a street address finds its building, however it is typed', asyn
     await page.keyboard.press('Enter');
     await expect(h2, typed).toHaveText(name);
   }
-  await page.locator('#find').focus();
+  await page.fill('#find', '251 jar');                                 // offered while typing
   const opts = await page.locator('#names option').evaluateAll((os) => os.map((o) => [(o as HTMLOptionElement).value, o.getAttribute('label') || '']));
-  expect(opts.some(([v, l]) => v === '251 Jarvis St' && l === 'Dundas Square Gardens · Downtown East')).toBe(true);   // offered while typing
+  expect(opts.length).toBeLessThanOrEqual(12);
+  expect(opts.some(([v, l]) => v === '251 Jarvis St' && l === 'Dundas Square Gardens · Downtown East')).toBe(true);
   await page.fill('#find', '99999 Nowhere St');
   await page.keyboard.press('Enter');
   await expect(page.locator('#note')).toContainText('Try a condo name or address');
