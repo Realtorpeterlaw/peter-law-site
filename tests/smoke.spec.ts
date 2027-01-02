@@ -528,9 +528,13 @@ test('phone bottom bar: stays on screen, opens its lists and the full menu', asy
     await tapCentre(page, '[data-bn-open="buyer"]');
     const panel = page.locator('#bn-panel');
     await expect(panel.getByRole('link', { name: 'Buyer Guide' })).toBeVisible();
+    await page.waitForTimeout(250);                                    // the card's short rise
     const pb = (await panel.boundingBox())!;
     expect(pb.y).toBeGreaterThanOrEqual(0);
-    expect(Math.abs(pb.y + pb.height - bb.y)).toBeLessThanOrEqual(1.5);       // the list ends where the bar begins
+    expect(bb.y - (pb.y + pb.height)).toBeGreaterThanOrEqual(8);             // the list is a card floating just above the bar,
+    expect(bb.y - (pb.y + pb.height)).toBeLessThanOrEqual(16);
+    expect(pb.x).toBeGreaterThanOrEqual(8);                                   // in from both edges of the screen
+    expect(pb.x + pb.width).toBeLessThanOrEqual(390 - 8);
     await page.mouse.click(195, 40);
     await expect(panel).toBeHidden();
     expect(page.url()).toContain('/for-renters');
