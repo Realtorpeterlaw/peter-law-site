@@ -4,7 +4,11 @@
 import L from "leaflet";
 /* Map camera speed follows the site motion token --dur-slow (400ms) */
 const DUR_SLOW=(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--dur-slow'))||400)/1000;
-import {DISTRICTS,AGENT,DIST,COMM,DLABEL,STATIONS,PINS,REGIONS,STREETS,NEARBY,UNIS,GROCERY,SCHOOLS,MALLS,FACTS,PICS} from "./neighborhood-data.js";
+import {DISTRICTS,AGENT,DIST,COMM,DLABEL,STATIONS,PINS,REGIONS,STREETS,NEARBY,UNIS,GROCERY,SCHOOLS,MALLS,PICS} from "./neighborhood-data.js";
+/* Building facts come in their own file, fetched as the map starts, so this script stays small. Until they arrive (or if
+   they cannot be fetched) a building's sheet shows without them; a sheet or comparison already open is drawn again. */
+let FACTS=null;
+const factsReady=fetch("/map-facts.json").then(r=>r.ok?r.json():{}).catch(()=>({})).then(f=>{FACTS=f});
 import {T,ALIAS,ALIAS_OPTS,dName,spotLine} from "./map-i18n.js";
 
 const TYPE=T.types;
@@ -545,7 +549,8 @@ function sheetShow(id,i){
   const subs=shNear(STATIONS,ll,3,2.5,s=>[s[1],s[2]]),gro=shNear(GROCERY,ll,3,2,g=>[g[1],g[2]]),w=subs[0];
   shShown=[id,i];
   const stat=(l,v)=>v?'<div><small>'+l+'</small><b>'+v+'</b></div>':'';
-  const fx=cs.map(c=>FACTS[c[1].toLowerCase()]).find(Boolean)||[0,0,0,""],age=fx[2]?Math.max(0,new Date().getFullYear()-fx[2]):-1;
+  if(!FACTS)factsReady.then(()=>{if(shShown&&shShown[0]===id&&shShown[1]===i)sheetShow(id,i)});
+  const fx=cs.map(c=>(FACTS||{})[c[1].toLowerCase()]).find(Boolean)||[0,0,0,""],age=fx[2]?Math.max(0,new Date().getFullYear()-fx[2]):-1;
   const prime=stat(T.shAge,fx[2]?T.shYrs(age,fx[2]):"")+stat(T.shSuites,fx[1]?fx[1].toLocaleString("en-CA"):"")+stat(T.shStoreys,fx[0]||"");
   const amen=fx[4]?[...fx[4]].map(ch=>T.amen[SH_ABC.indexOf(ch)]).filter(Boolean):[];
   const near=(subs.length?shBlock("sub",T.shSubwayH,'<ul class="sh-list">'+subs.map(o=>shRow(LINE[o.x[3]],T.station(o.x[0]),T.shLine(o.x[3]),shDist(o.k))).join("")+'</ul>'):"")
@@ -588,7 +593,7 @@ const CMP_MAX=3,cmp=[];   /* [district, index in its list] */
 const CMP_IC=d=>'<svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path d="'+d+'" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const cmpAt=(id,i)=>cmp.findIndex(c=>c[0]===id&&c[1]===i);
 function cmpFacts(id,i){const p=PINS[id][i],d=DISTRICTS[id],cs=d.condos[i].split(";").map(x=>x.split("|")),kind=kindOf(cs),
-  fx=cs.map(c=>FACTS[c[1].toLowerCase()]).find(Boolean)||[0,0,0,"",""],w=shNear(STATIONS,[p[0],p[1]],1,2.5,s=>[s[1],s[2]])[0];
+  fx=cs.map(c=>(FACTS||{})[c[1].toLowerCase()]).find(Boolean)||[0,0,0,"",""],w=shNear(STATIONS,[p[0],p[1]],1,2.5,s=>[s[1],s[2]])[0];
   return{name:cs.every(c=>c[0]===cs[0][0])?cs[0][0]:cs.map(c=>c[0]).join(" & "),addr:[...new Set(cs.map(c=>c[1]))].join(" \u00b7 "),dist:id+" \u00b7 "+dName(id,d.name),type:T.kind[kind],
     suites:fx[1]?fx[1].toLocaleString("en-CA"):"",storeys:fx[0]?String(fx[0]):"",sub:w?T.station(w.x[0])+" \u00b7 "+T.shLine(w.x[3]):"",walk:w?shDist(w.k)+(p[2]?"":" ("+T.approx+")"):"",
     amen:fx[4]?[...fx[4]].map(ch=>SH_ABC.indexOf(ch)).filter(k=>T.amen[k]):[],pre:kind==="pre"}}
@@ -606,7 +611,7 @@ $("cmp").addEventListener("click",e=>{const x=e.target.closest("button[data-k]")
   if(x){const k=+x.dataset.k;cmp.splice(k,1);cmpDraw();const nx=$("cmp").querySelectorAll("button[data-k]")[Math.min(k,cmp.length-1)]||(!$("sheet").hidden&&$("shcmp"))||$("find");nx.focus({preventScroll:true});return}
   if(e.target.closest("#cmpgo")){if(cmp.length<2)note(T.cmpNeed);else cmpOpen()}});
 let cmpBack=null;
-function cmpOpen(){const B=cmp.map(c=>cmpFacts(c[0],c[1])),none='<span aria-hidden="true">\u2013</span><span class="vh">'+T.cmpNone+'</span>';let dif=0;
+function cmpOpen(){if(!FACTS){factsReady.then(cmpOpen);return}const B=cmp.map(c=>cmpFacts(c[0],c[1])),none='<span aria-hidden="true">\u2013</span><span class="vh">'+T.cmpNone+'</span>';let dif=0;
   const row=(label,cells,d)=>{if(d)dif++;return'<tr'+(d?' class="dif"':'')+'><th scope="row">'+label+(d?'<span class="vh"> ('+T.cmpDiffers+')</span>':'')+'</th>'+cells+'</tr>'};
   let h='<table class="cmpt" aria-labelledby="cmpv-h"><thead><tr><td></td>'+B.map(b=>'<th scope="col">'+esc(b.name)+'</th>').join("")+'</tr></thead><tbody>';
   [[T.cmpAddr,"addr",1],[T.cmpDist,"dist"],[T.shType,"type"],[T.shSuites,"suites"],[T.shStoreys,"storeys"],[T.cmpSub,"sub"],[T.cmpWalk,"walk"]].forEach(r=>{const v=B.map(b=>b[r[1]]);

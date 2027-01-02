@@ -274,6 +274,26 @@ test('Condo map: search suggestions show no district codes; typing a code still 
   await expect(page.locator('#panel.open .badge')).toHaveText('C08');
 });
 
+// Building facts are a file of their own (/map-facts.json), so the map's script stays under its size limit.
+test('Condo map: building facts load from their own file and still show on the sheet', async ({ page, request }) => {
+  const facts = await (await request.get('/map-facts.json')).json();
+  expect(Object.keys(facts).length).toBeGreaterThan(1900);
+  expect(facts['825 church st'].slice(0, 3)).toEqual([37, 316, 2014]);
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await page.goto('/condo-map');
+  const src = await page.locator('script[src*="MapDoc"]').getAttribute('src');
+  expect((await (await request.get(src!)).body()).length).toBeLessThan(600 * 1024);
+  await openCondo(page, 'The Milan Condominiums');
+  await expect(page.locator('#shbody .sh-stats').first()).toContainText('316');      // suites
+  await expect(page.locator('#shbody .sh-stats').first()).toContainText('37');       // storeys
+  // and when the file cannot be fetched, the sheet still opens, without the facts
+  await page.route('**/map-facts.json', (r) => r.abort());
+  await page.reload();
+  await openCondo(page, 'The Milan Condominiums');
+  await expect(page.locator('#sheet h2')).toHaveText('The Milan Condominiums');
+  await expect(page.locator('#shbody')).not.toContainText('316');
+});
+
 // A visitor who knows the address and not the building's name: the address finds the building.
 test('Condo map: a street address finds its building, however it is typed', async ({ page }) => {
   await page.setViewportSize({ width: 1024, height: 768 });
