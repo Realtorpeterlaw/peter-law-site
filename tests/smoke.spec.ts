@@ -465,9 +465,26 @@ test('Condo map: a building with pictures shows a slideshow above "About"', asyn
   await expect(count).toHaveText('1 / 11');
   for (let k = 1; k <= 11; k++) expect((await request.get('/map/pics/761-bay-st/' + k + '.jpg')).ok(), 'College Park South Tower ' + k).toBe(true);
   await openCondo(page, 'Exchange Condos');
-  await expect(page.getByRole('list', { name: 'Pictures of Exchange Condos' }).locator('img')).toHaveCount(11);
-  await expect(count).toHaveText('1 / 11');
-  for (let k = 1; k <= 11; k++) expect((await request.get('/map/pics/90-queens-wharf-rd/' + k + '.jpg')).ok(), 'Exchange Condos ' + k).toBe(true);
+  await expect(page.getByRole('list', { name: 'Pictures of Exchange Condos' }).locator('img')).toHaveCount(8);
+  await expect(count).toHaveText('1 / 8');
+  for (let k = 1; k <= 8; k++) expect((await request.get('/map/pics/90-queens-wharf-rd/' + k + '.jpg')).ok(), 'Exchange Condos ' + k).toBe(true);
+  expect((await request.get('/map/pics/90-queens-wharf-rd/9.jpg')).status()).toBe(404);   // three pictures were taken out
+  await openCondo(page, 'Time and Space Condos');
+  await expect(page.getByRole('list', { name: 'Pictures of Time and Space Condos' }).locator('img')).toHaveCount(8);
+  await expect(count).toHaveText('1 / 8');
+  for (let k = 1; k <= 8; k++) expect((await request.get('/map/pics/121-lower-sherbourne-st/' + k + '.jpg')).ok(), 'Time and Space Condos ' + k).toBe(true);
+  await openCondo(page, 'Nicholas Residences');
+  await expect(page.getByRole('list', { name: 'Pictures of Nicholas Residences' }).locator('img')).toHaveCount(7);
+  await expect(count).toHaveText('1 / 7');
+  for (let k = 1; k <= 7; k++) expect((await request.get('/map/pics/75-st-nicholas-st/' + k + '.jpg')).ok(), 'Nicholas Residences ' + k).toBe(true);
+  await openCondo(page, 'Alter');
+  await expect(page.getByRole('list', { name: 'Pictures of Alter' }).locator('img')).toHaveCount(7);
+  await expect(count).toHaveText('1 / 7');
+  for (let k = 1; k <= 7; k++) expect((await request.get('/map/pics/89-mcgill-st/' + k + '.jpg')).ok(), 'Alter ' + k).toBe(true);
+  await openCondo(page, 'Colours of Emerald City');
+  await expect(page.getByRole('list', { name: 'Pictures of Colours of Emerald City' }).locator('img')).toHaveCount(6);
+  await expect(count).toHaveText('1 / 6');
+  for (let k = 1; k <= 6; k++) expect((await request.get('/map/pics/52-forest-manor-rd/' + k + '.jpg')).ok(), 'Colours of Emerald City ' + k).toBe(true);
   await openCondo(page, 'Minto Plaza');                                 // a building without pictures has no slideshow
   await expect(page.locator('.sh-pics')).toHaveCount(0);
 });
