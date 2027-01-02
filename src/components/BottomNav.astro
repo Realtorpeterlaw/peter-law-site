@@ -72,10 +72,12 @@ const here = (k: string) => (cur === k ? 'true' : undefined);
       openKey = null;
       panel.hidden = true;
       scrim.hidden = true;
+      bar.classList.remove('has-open');
       openers.forEach(o => o.setAttribute('aria-expanded', 'false'));
+      document.dispatchEvent(new CustomEvent('bn:panel', { detail: { open: false } }));
       if (returnFocus && btn) btn.focus();
     }
-    function openPanel(key, btn) {
+    function openPanel(key, btn, byKeyboard) {
       // The links come from the full menu in the header, so they are always the same as there.
       const src = document.querySelector('#mobile-menu [data-nav="' + key + '"] .mobile-section-list');
       if (!src) return;
@@ -92,18 +94,21 @@ const here = (k: string) => (cur === k ? 'true' : undefined);
       const mid = bb.left + bb.width / 2 - rb.left, w = panel.offsetWidth;
       const left = Math.max(12, Math.min(mid - w / 2, rb.width - 12 - w));
       panel.style.setProperty('--bn-left', Math.round(left) + 'px');
-      panel.style.setProperty('--bn-at', Math.round(Math.max(24, Math.min(mid - left, w - 24))) + 'px');
       scrim.hidden = false;
       list.scrollTop = 0;
       openKey = key;
+      bar.classList.add('has-open');
       openers.forEach(o => o.setAttribute('aria-expanded', o === btn ? 'true' : 'false'));
-      // Keyboards and screen readers carry on from the first link in the list.
+      // The move-in date prompt steps aside while a list is open (ContactPopup listens for this).
+      document.dispatchEvent(new CustomEvent('bn:panel', { detail: { open: true } }));
+      // Opened from the keyboard (or a screen reader): carry on from the first link in the list.
+      // Opened by touch or mouse: focus stays on the button, so no focus outline appears on a link.
       const first = list.querySelector('a');
-      if (first) first.focus({ preventScroll: true });
+      if (byKeyboard && first) first.focus({ preventScroll: true });
     }
-    openers.forEach(btn => btn.addEventListener('click', () => {
+    openers.forEach(btn => btn.addEventListener('click', e => {
       const key = btn.getAttribute('data-bn-open');
-      if (openKey === key) closePanel(false); else openPanel(key, btn);
+      if (openKey === key) closePanel(false); else openPanel(key, btn, e.detail === 0);   // detail 0: Enter, Space or assistive technology
     }));
     // Closing: a tap anywhere else on the page, a link in the list, Escape, or keyboard focus leaving the bar.
     scrim.addEventListener('click', () => closePanel(false));
@@ -118,6 +123,7 @@ const here = (k: string) => (cur === k ? 'true' : undefined);
     const sync = () => {
       const on = document.body.classList.contains('mobile-menu-open');
       more.classList.toggle('is-open', on);
+      bar.classList.toggle('menu-open', on);
       const label = more.querySelector('.bn-label');
       if (label) label.textContent = on ? more.getAttribute('data-close') : more.getAttribute('data-more');
     };
@@ -130,7 +136,7 @@ const here = (k: string) => (cur === k ? 'true' : undefined);
   .bn { display: none; }
   @media (max-width: 900px) {
     .bn { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: var(--bn-h); z-index: 80;
-          background: var(--bg); border-top: 1px solid var(--rule); padding: 0 4px; }
+          background: var(--bg); border-top: 1px solid var(--rule); box-shadow: 0 -4px 16px rgba(36,40,69,.06); padding: 0 4px; }
     /* iPhone and iPad: sit at the bottom of the SMALLEST screen area (100svh, measured from the top) instead of
        the bottom edge. iPhone Safari (iOS 26) stops drawing fixed items in the strip its toolbar occupied once the
        toolbar hides on scroll, so a bar pinned to the bottom edge would vanish there. The ::after piece carries
@@ -142,28 +148,33 @@ const here = (k: string) => (cur === k ? 'true' : undefined);
     .bn-item { position: relative; flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
                margin: 5px 1px; padding: 0; background: none; border: 0; border-radius: 2px; cursor: pointer;
                font: inherit; color: var(--ink-soft); text-decoration: none; -webkit-tap-highlight-color: transparent; }
-    /* Open (a list, or the full menu): filled. The section the page belongs to: a short marker on the bar's top edge. */
-    .bn-item[aria-expanded="true"], .bn-item.is-open { color: var(--ink); background: var(--surface); }
-    .bn-item.is-current { color: var(--ink); }
-    .bn-item.is-current::before { content: ''; position: absolute; top: -5px; left: 50%; width: 28px; height: 3px; margin-left: -14px; background: var(--peri); }
+    /* One active style: a short marker on the bar's top edge, for the section the page belongs to and for an open
+       list or the open full menu. While something is open, only that button carries the marker. */
+    .bn-item[aria-expanded="true"], .bn-item.is-open, .bn-item.is-current { color: var(--ink); }
+    .bn-item[aria-expanded="true"]::before, .bn-item.is-open::before, .bn-item.is-current::before { content: ''; position: absolute; top: -5px; left: 50%; width: 28px; height: 3px; margin-left: -14px; background: var(--peri); }
+    .bn.has-open .bn-item.is-current:not([aria-expanded="true"])::before, .bn.menu-open .bn-item.is-current:not(.is-open)::before { content: none; }
+    .bn-item:focus { outline: none; }
     .bn-item:focus-visible { outline: 2px solid var(--peri); outline-offset: -2px; }
     .bn-icon { flex: none; display: block; }
     .bn-label { font-size: 11px; font-weight: 600; line-height: 1.2; letter-spacing: 0.01em; white-space: nowrap; }
     .bn-icon-close, .bn-item.is-open .bn-icon-more { display: none; }
     .bn-item.is-open .bn-icon-close { display: block; }
 
-    /* A list opens as a card floating just above the bar, with a small pointer to the button that opened it. */
+    /* A list opens as a card floating just above the bar: see-through paper over a blurred page, lifted by a soft shadow. */
     .bn-panel { position: absolute; left: var(--bn-left, 12px); width: max-content; min-width: 190px; max-width: calc(100% - 24px); bottom: calc(100% + 12px); display: flex; flex-direction: column;
                 max-height: calc(100vh - var(--bn-h) - 108px); max-height: calc(100svh - var(--bn-h) - 36px);
-                background: var(--bg); border: 1px solid var(--ink-soft); border-radius: 14px; padding: 12px 16px 4px; animation: bn-rise 0.16s ease-out; }
+                background: var(--paper); background: color-mix(in srgb, var(--paper) 92%, transparent); border: 0; border-radius: 14px; padding: 12px 16px 4px;
+                -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
+                box-shadow: 0 1px 2px rgba(36,40,69,.06), 0 12px 32px rgba(36,40,69,.16); animation: bn-rise 250ms cubic-bezier(.16,1,.3,1); }
     .bn-panel[hidden] { display: none; }
-    .bn-panel::after { content: ''; position: absolute; top: 100%; left: calc(var(--bn-at, 50%) - 7px); width: 12px; height: 12px; margin-top: -6px;
-                       background: var(--bg); border-right: 1px solid var(--ink-soft); border-bottom: 1px solid var(--ink-soft); transform: rotate(45deg); }
-    @keyframes bn-rise { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
-    @media (prefers-reduced-motion: reduce) { .bn-panel { animation: none; } }
-    /* Behind an open list: a veil in the page colour over the rest of the screen. It fades the page back
-       and takes the tap that closes the list. */
-    .bn-scrim { position: fixed; top: 0; left: 0; right: 0; bottom: 0; z-index: -1; background: var(--bg); opacity: 0.62; }
+    @keyframes bn-rise { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    @keyframes bn-veil { from { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .bn-panel, .bn-scrim { animation: none; } }
+    /* Behind an open list: a dark veil over the rest of the screen (ink at 28%; black at 45% in dark mode).
+       It dims the page and takes the tap that closes the list. It ends at the bar's top edge, so the bar stays clear. */
+    .bn-scrim { position: absolute; left: 0; right: 0; bottom: 100%; height: 200vh; z-index: -1; background: var(--ink); opacity: 0.28; animation: bn-veil 250ms ease-out; }
+    :global(html[data-theme="dark"]) .bn-scrim { background: black; opacity: 0.45; }
+    @media (prefers-color-scheme: dark) { :global(html:not([data-theme="light"])) .bn-scrim { background: black; opacity: 0.45; } }
     .bn-scrim[hidden] { display: none; }
     .bn-panel-title { margin: 0 0 2px; font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); }
     .bn-panel-list { list-style: none; margin: 0; padding: 0; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; }
@@ -173,10 +184,11 @@ const here = (k: string) => (cur === k ? 'true' : undefined);
     /* an arrow at the end of each row */
     .bn-panel-list :global(a::after) { content: ''; position: absolute; right: 6px; top: 50%; width: 7px; height: 7px; margin-top: -4px; border-top: 2px solid var(--dim); border-right: 2px solid var(--dim); transform: rotate(45deg); }
     .bn-panel-list :global(a:hover) { color: var(--indigo); }
+    .bn-panel-list :global(a:focus) { outline: none; }
     .bn-panel-list :global(a:focus-visible) { outline: 2px solid var(--peri); outline-offset: -2px; }
   }
   @media (max-width: 900px) and (hover: hover) {
-    .bn-item:hover { color: var(--ink); background: var(--surface); }
+    .bn-item:hover { color: var(--ink); }
   }
   @media (max-width: 900px) and (max-height: 480px) and (orientation: landscape) {
     .bn-item { flex-direction: row; gap: 6px; }

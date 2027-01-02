@@ -37,9 +37,17 @@ const T = {
       if (Date.now() - (+localStorage.getItem(KEY) || 0) < WEEK) return;
       if (sessionStorage.getItem('cpShown')) return;
     } catch (_) {}
-    var done = false;
+    var done = false, menuOpen = false, waiting = false;
+    // A list opened from the phone's bottom bar: the prompt closes, and does not appear while the list is open.
+    document.addEventListener('bn:panel', function (e) {
+      menuOpen = !!(e.detail && e.detail.open);
+      if (menuOpen) { if (done) el.hidden = true; }
+      else if (waiting) { waiting = false; show(); }
+    });
     function show() {
-      if (done) return; done = true;
+      if (done) return;
+      if (menuOpen) { waiting = true; return; }
+      done = true;
       el.hidden = false;
       requestAnimationFrame(function () { el.classList.add('cp-in'); });
       try { sessionStorage.setItem('cpShown', '1'); } catch (_) {}

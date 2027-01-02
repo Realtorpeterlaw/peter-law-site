@@ -538,9 +538,26 @@ test('phone bottom bar: stays on screen, opens its lists and the full menu', asy
     expect(pb.width).toBeLessThan(300);                                       // as wide as its longest line, not the whole screen
     const btn = (await page.locator('[data-bn-open="buyer"]').boundingBox())!;
     expect(Math.abs(pb.x + pb.width / 2 - (btn.x + btn.width / 2))).toBeLessThanOrEqual(2);   // centred over its button
+    // opened by touch: no focus outline on a link, one active marker (on Buyer), a dark veil, no border, a shadow
+    const look = await page.evaluate(() => {
+      const cs = (s: string, p?: string) => getComputedStyle(document.querySelector(s)!, p);
+      const act = document.activeElement as HTMLElement;
+      return { focusIn: !!act.closest('#bn-panel'), outline: getComputedStyle(act).outlineStyle,
+        marks: Array.from(document.querySelectorAll('.bn-item')).filter(b => getComputedStyle(b, '::before').content !== 'none').map(b => b.textContent!.trim()),
+        block: cs('[data-bn-open="buyer"]').backgroundColor, veil: cs('[data-bn-scrim]').opacity, border: cs('#bn-panel').borderTopWidth,
+        shadow: cs('#bn-panel').boxShadow !== 'none', tail: cs('#bn-panel', '::after').content, radius: cs('#bn-panel').borderTopLeftRadius };
+    });
+    expect(look).toEqual({ focusIn: false, outline: 'none', marks: ['Buyer'], block: 'rgba(0, 0, 0, 0)', veil: '0.28', border: '0px', shadow: true, tail: 'none', radius: '14px' });
     await page.mouse.click(195, 40);
     await expect(panel).toBeHidden();
     expect(page.url()).toContain('/for-renters');
+    // from the keyboard the first link takes focus and shows its outline
+    await page.locator('[data-bn-open="buyer"]').focus();
+    await page.keyboard.press('Enter');
+    await expect(panel.getByRole('link', { name: 'Buyer Guide' })).toBeFocused();
+    expect(await panel.getByRole('link', { name: 'Buyer Guide' }).evaluate(a => getComputedStyle(a).outlineStyle)).toBe('solid');
+    await page.keyboard.press('Escape');
+    await expect(panel).toBeHidden();
 
     // More opens the full menu and turns into Close; the same button closes it. The page stays where it was.
     await tapCentre(page, '[data-bn-more]');
@@ -556,6 +573,32 @@ test('phone bottom bar: stays on screen, opens its lists and the full menu', asy
   }
   // The header (logo) is no longer fixed on phones: it has scrolled away with the page
   await expect(page.locator('body > header .logo')).not.toBeInViewport();
+});
+
+// The move-in date prompt and an open list do not share the screen.
+test('phone bottom bar: an open list closes the move-in date prompt and holds it back', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.clock.install();
+  const prompt = page.locator('#contact-popup'), panel = page.locator('#bn-panel');
+  // the prompt is showing: opening a list closes it, and it stays closed afterwards
+  await page.goto('/for-renters');
+  await page.clock.fastForward(10500);
+  await expect(prompt).toBeVisible();
+  await tapCentre(page, '[data-bn-open="rental"]');
+  await expect(panel).toBeVisible();
+  await expect(prompt).toBeHidden();
+  await page.mouse.click(195, 40);
+  await expect(panel).toBeHidden();
+  await expect(prompt).toBeHidden();
+  // a list is open when the prompt's time comes: it waits, and shows once the list is closed
+  await page.evaluate(() => sessionStorage.clear());
+  await page.goto('/for-renters');
+  await tapCentre(page, '[data-bn-open="rental"]');
+  await page.clock.fastForward(10500);
+  await expect(panel).toBeVisible();
+  await expect(prompt).toBeHidden();
+  await page.mouse.click(195, 40);
+  await expect(prompt).toBeVisible();
 });
 
 test('desktop keeps its fixed header menu and has no bottom bar', async ({ page }) => {
