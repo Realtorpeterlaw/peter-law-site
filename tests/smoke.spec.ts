@@ -564,7 +564,8 @@ test('phone bottom bar: stays on screen, opens its lists and the full menu', asy
     await expect(page.locator('body')).toHaveClass(/mobile-menu-open/);
     await page.waitForTimeout(400);                                    // opening animation
     await expect(page.locator('[data-bn-more] .bn-label')).toHaveText('Close');
-    expect(await page.locator('[data-bn-more]').evaluate(b => getComputedStyle(b).boxShadow)).toContain('inset');   // Close sits in a red box
+    expect(await page.locator('[data-bn-more] .bn-icon-close').evaluate(b => getComputedStyle(b).outlineStyle)).toBe('solid');   // the X sits in a red box
+    expect(await page.locator('[data-bn-more]').evaluate(b => getComputedStyle(b).boxShadow)).toBe('none');                      // the button itself has none
     await expect(page.locator('#mobile-menu .mobile-section-btn').first()).toBeInViewport();
     await expect(bar).toBeInViewport();
     await tapCentre(page, '[data-bn-more]');
