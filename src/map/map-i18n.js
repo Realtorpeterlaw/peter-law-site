@@ -5,7 +5,7 @@ const L0=(document.documentElement.lang||"en").slice(0,2).toLowerCase();
 export const LANG=L0==="zh"?"zh":L0==="fr"?"fr":"en";
 
 const EN={
-  shAge:"Building age",shSuites:"Suites",shStoreys:"Storeys",shYrs:(n,y)=>(n<1?"New":n+(n===1?" yr":" yrs"))+" <small>("+y+")</small>",shBy:b=>"by "+b,
+  shAge:"Building age",shSuites:"Suites",shStoreys:"Storeys",shYrs:(n,y)=>(n<1?"New":n+(n===1?" yr":" yrs"))+" <small>("+y+")</small>",shBy:b=>"Built by, "+b,
   shAmen:"Amenities",amen:["Concierge", "Security guard", "Gym", "Pool", "Sauna", "Hot tub", "Spa", "Yoga", "Party room", "Meeting room", "Business centre", "Lounge", "Dining room", "Media room", "Games room", "Library", "Rooftop deck", "Outdoor patio", "BBQ", "Garden room", "Guest suites", "Kids play area", "Daycare", "Tennis", "Squash", "Basketball", "Bowling", "Golf simulator", "Art studio", "Wine room", "Restaurant", "Pet wash", "Parcel room", "Lockers", "Bike storage", "Shared laundry", "Car wash", "EV charging", "Car share", "Shuttle", "Parking", "Visitor parking"],
   shAmenNote:"As listed for the building. Confirm with the status certificate or building rules.",shAmenPre:"Planned by the developer; the list can change before completion.",
   shType:"Type",shSubway:"Subway",shStatus:"Status",shAbout:"About",shGuide:"Nearby guide",
@@ -130,7 +130,7 @@ const ZH={
 };
 
 const FR={
-  shAge:"\u00c2ge de l\u2019immeuble",shSuites:"Logements",shStoreys:"\u00c9tages",shYrs:(n,y)=>(n<1?"Neuf":n+(n===1?" an":" ans"))+" <small>("+y+")</small>",shBy:b=>"par "+b,
+  shAge:"\u00c2ge de l\u2019immeuble",shSuites:"Logements",shStoreys:"\u00c9tages",shYrs:(n,y)=>(n<1?"Neuf":n+(n===1?" an":" ans"))+" <small>("+y+")</small>",shBy:b=>"Construit par, "+b,
   shAmen:"Commodités",amen:["Concierge", "Agent de sécurité", "Gym", "Piscine", "Sauna", "Spa à remous", "Spa", "Yoga", "Salle de réception", "Salle de réunion", "Centre d’affaires", "Salon", "Salle à manger", "Salle multimédia", "Salle de jeux", "Bibliothèque", "Terrasse sur le toit", "Terrasse extérieure", "BBQ", "Salle jardin", "Suites pour invités", "Aire de jeux pour enfants", "Garderie", "Tennis", "Squash", "Basketball", "Quilles", "Simulateur de golf", "Atelier d’art", "Cellier", "Restaurant", "Station de lavage pour animaux", "Salle des colis", "Casiers", "Rangement pour vélos", "Buanderie commune", "Lave-auto", "Bornes de recharge", "Autopartage", "Navette", "Stationnement", "Stationnement visiteurs"],
   shAmenNote:"Selon la liste publiée pour l’immeuble. À confirmer dans le certificat d’information ou les règlements.",shAmenPre:"Prévues par le promoteur; la liste peut changer avant la fin des travaux.",
   shType:"Type",shSubway:"M\u00e9tro",shStatus:"\u00c9tat",shAbout:"\u00c0 propos",shGuide:"Guide du quartier",
