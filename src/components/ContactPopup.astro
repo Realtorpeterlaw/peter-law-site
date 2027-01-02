@@ -5,9 +5,9 @@
 interface Props { lang?: 'en' | 'zh' | 'fr'; }
 const { lang = 'en' } = Astro.props;
 const T = {
-  en: { text: 'Text me your move-in date, to get started.', link: 'Text me', linkAria: 'Text me on WhatsApp', avatar: 'Text Peter on WhatsApp', close: 'Close' },
-  zh: { text: '把您的入住日期发给我，我们马上开始。', link: '给我发消息', linkAria: '通过 WhatsApp 给我发消息', avatar: '通过 WhatsApp 给 Peter 发消息', close: '关闭' },
-  fr: { text: "Textez-moi votre date d'emménagement pour commencer.", link: 'Textez-moi', linkAria: 'Textez-moi sur WhatsApp', avatar: 'Écrire à Peter sur WhatsApp', close: 'Fermer' },
+  en: { text: "What's your move-in date? Budget?", link: 'CLICK HERE to get started', linkAria: 'Click here to get started on WhatsApp', avatar: 'Text Peter on WhatsApp', close: 'Close' },
+  zh: { text: '您的入住日期是？预算多少？', link: '点击这里开始', linkAria: '点击这里，通过 WhatsApp 开始', avatar: '通过 WhatsApp 给 Peter 发消息', close: '关闭' },
+  fr: { text: "Quelle est votre date d'emménagement? Votre budget?", link: 'CLIQUEZ ICI pour commencer', linkAria: 'Cliquez ici pour commencer sur WhatsApp', avatar: 'Écrire à Peter sur WhatsApp', close: 'Fermer' },
 }[lang];
 ---
 <div class="cp-rail">
