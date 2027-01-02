@@ -153,6 +153,9 @@ const here = (k: string) => (cur === k ? 'true' : undefined);
     .bn-item[aria-expanded="true"], .bn-item.is-open, .bn-item.is-current { color: var(--ink); }
     .bn-item[aria-expanded="true"]::before, .bn-item.is-open::before, .bn-item.is-current::before { content: ''; position: absolute; top: -5px; left: 50%; width: 28px; height: 3px; margin-left: -14px; background: var(--peri); }
     .bn.has-open .bn-item.is-current:not([aria-expanded="true"])::before, .bn.menu-open .bn-item.is-current:not(.is-open)::before { content: none; }
+    /* The full menu is open: Close stands out in a red box. */
+    .bn-item.is-open { color: var(--negative); box-shadow: inset 0 0 0 2px var(--negative); }
+    .bn-item.is-open::before { content: none; }   /* the box is its marker */
     .bn-item:focus { outline: none; }
     .bn-item:focus-visible { outline: 2px solid var(--peri); outline-offset: -2px; }
     .bn-icon { flex: none; display: block; }
